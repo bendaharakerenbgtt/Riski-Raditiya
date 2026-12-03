@@ -674,16 +674,63 @@ const InLiveIqData = {
       status: "Selesai & Tersedia di GitHub",
       summary: "Aplikasi edukasi Augmented Reality bertema 7 Keajaiban Dunia yang menggabungkan tracking marker MindAR/Zappar, rendering 3D Three.js, narasi audio maskot, mode 3D Explorer tanpa marker, dan kuis interaktif.",
       logo: "assets/projects/wonderland-ar/logo.png",
-      heroImage: "assets/projects/wonderland-ar/thumbnail.jpg",
+      heroImage: "assets/projects/wonderland-ar/book_cover.png",
       tags: ["React 19", "TypeScript", "Three.js", "MindAR / Zappar", "WebAR"],
       githubUrl: "https://github.com/bendaharakerenbgtt/7-keajaiban-dunia",
-      liveUrl: "",
+      liveUrl: "https://7m2g6.zappar-us.io/339204980682678932/",
+      apkUrl: "https://drive.google.com/drive/folders/1PNvjqD6HL57hhPv0TkXpAjAhxXWdOD8l",
       videoUrl: "",
       gallery: [
         {
-          url: "assets/projects/wonderland-ar/thumbnail.jpg",
-          caption: "Visual utama Wonderland AR bertema 7 Keajaiban Dunia (Piramida Giza, Borobudur, Petra, Ka'bah, dan lainnya).",
-          alt: "Visual Utama Wonderland AR"
+          url: "assets/projects/wonderland-ar/book_cover.png",
+          caption: "Cover buku pendamping AR bertema Sejarah 7 Keajaiban Dunia (WonderlandAR).",
+          alt: "Cover Buku Sejarah 7 Keajaiban Dunia"
+        },
+        {
+          url: "assets/projects/wonderland-ar/book_page.png",
+          caption: "Contoh halaman isi buku pendamping Candi Borobudur yang menjadi marker pemindaian AR.",
+          alt: "Halaman Buku Candi Borobudur"
+        },
+        {
+          url: "assets/projects/wonderland-ar/ui_menu.jpg",
+          caption: "Tampilan menu utama aplikasi mobile WonderlandAR dengan navigasi Scan AR, Kuis Penjelajah, dan Pengaturan.",
+          alt: "Menu Utama WonderlandAR",
+          isMobile: true
+        },
+        {
+          url: "assets/projects/wonderland-ar/ui_ar_giza.jpg",
+          caption: "Mode Scan AR memunculkan model 3D Piramida Agung Giza lengkap dengan narasi suara maskot dan pertanyaan interaktif.",
+          alt: "Live AR Scan Piramida Giza",
+          isMobile: true
+        },
+        {
+          url: "assets/projects/wonderland-ar/ui_guide.jpg",
+          caption: "Halaman Petunjuk Penjelajah sebelum memindai gambar pada buku 7 Keajaiban Dunia.",
+          alt: "Petunjuk Penjelajah WonderlandAR",
+          isMobile: true
+        },
+        {
+          url: "assets/projects/wonderland-ar/ui_quiz.jpg",
+          caption: "Fitur Kuis Penjelajah interaktif dengan umpan balik jawaban dan penjelasan sejarah.",
+          alt: "Kuis Penjelajah WonderlandAR",
+          isMobile: true
+        },
+        {
+          url: "assets/projects/wonderland-ar/ui_settings.jpg",
+          caption: "Pengaturan suara & narasi (BGM, SFX, narasi otomatis, dan kecepatan suara).",
+          alt: "Pengaturan Suara WonderlandAR",
+          isMobile: true
+        },
+        {
+          url: "assets/projects/wonderland-ar/ui_splash.jpg",
+          caption: "Splash screen pembuka aplikasi WonderlandAR.",
+          alt: "Splash Screen WonderlandAR",
+          isMobile: true
+        },
+        {
+          url: "assets/projects/wonderland-ar/3d_borobudur.png",
+          caption: "Preview model 3D Candi Borobudur yang digunakan pada scene Augmented Reality.",
+          alt: "Model 3D Candi Borobudur"
         },
         {
           url: "assets/projects/wonderland-ar/flowchart.png",
