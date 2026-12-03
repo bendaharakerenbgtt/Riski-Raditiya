@@ -719,6 +719,21 @@ body::after {
   font-weight: 600;
 }
 
+.ide-preview-pane .hero-portrait-frame::before,
+.ide-preview-pane .hero-portrait-frame::after {
+  display: none;
+}
+
+.ide-preview-pane .hero-portrait-frame img,
+.ide-preview-pane .hero-silhouette-img {
+  mask-image: none;
+  -webkit-mask-image: none;
+  object-fit: cover;
+  object-position: center top;
+  width: 100%;
+  max-height: clamp(360px, 56dvh, 520px);
+}
+
 /* VS Code Integrated Terminal Strip */
 .vscode-terminal-strip {
   background: var(--bg-secondary);
