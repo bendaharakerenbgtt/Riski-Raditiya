@@ -6,7 +6,7 @@
     id: {
       // Sidebar & Navigation
       sidebar_timeline_title: 'Timeline & Status',
-      sidebar_projects_count: '4 Proyek Nyata',
+      sidebar_projects_count: '5 Proyek Nyata',
       nav_hero: 'hero.tsx — Beranda',
       nav_about: 'about.md — Tentang Saya',
       nav_education: 'education.json — Pendidikan',
@@ -52,6 +52,8 @@
       proj_3_title: 'Web Polimedia Fasilitas',
       proj_3_desc: 'Platform peminjaman ruang dan fasilitas kampus yang membantu mengelola proses pengajuan hingga persetujuan secara lebih terstruktur.',
       proj_4_desc: 'Generator surat resmi organisasi mahasiswa dengan fitur live preview ukuran A4, edit dokumen langsung, dan ekspor ke PDF maupun DOCX.',
+      proj_5_title: 'Wonderland AR (7 Keajaiban Dunia)',
+      proj_5_desc: 'Aplikasi edukasi Augmented Reality interaktif bertema 7 Keajaiban Dunia dengan model 3D, narasi suara maskot, mode 3D Explorer, dan kuis.',
       proj_link: 'Lihat Cerita Proyek ↗',
 
       // Skills
@@ -132,7 +134,7 @@
     en: {
       // Sidebar & Navigation
       sidebar_timeline_title: 'Timeline & Status',
-      sidebar_projects_count: '4 Real Projects',
+      sidebar_projects_count: '5 Real Projects',
       nav_hero: 'hero.tsx — Home',
       nav_about: 'about.md — About Me',
       nav_education: 'education.json — Education',
@@ -178,6 +180,8 @@
       proj_3_title: 'Polimedia Facilities Portal',
       proj_3_desc: 'A campus facility and room booking platform designed to organize requests and manage multi-level approval workflows.',
       proj_4_desc: 'An official letter generator for student organizations, featuring an A4 live preview, direct document editing, and PDF/DOCX export.',
+      proj_5_title: 'Wonderland AR (7 Wonders of the World)',
+      proj_5_desc: 'An interactive Augmented Reality educational app featuring the 7 Wonders of the World with 3D models, mascot voice narration, 3D Explorer mode, and quizzes.',
       proj_link: 'Explore Project ↗',
 
       // Skills

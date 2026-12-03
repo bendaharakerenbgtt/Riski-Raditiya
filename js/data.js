@@ -663,6 +663,89 @@ const InLiveIqData = {
           }
         ]
       }
+    },
+    {
+      id: "wonderland-ar",
+      title: "Wonderland AR: Menjelajahi 7 Keajaiban Dunia Lewat WebAR & Model 3D",
+      subtitle: "Aplikasi edukasi Augmented Reality interaktif berbasis web dan Android untuk mengenal 7 Keajaiban Dunia dengan model 3D, narasi suara maskot, 3D Explorer, dan kuis.",
+      category: "Augmented Reality & Edukasi Interaktif",
+      featured: true,
+      year: "2026",
+      status: "Selesai & Tersedia di GitHub",
+      summary: "Aplikasi edukasi Augmented Reality bertema 7 Keajaiban Dunia yang menggabungkan tracking marker MindAR/Zappar, rendering 3D Three.js, narasi audio maskot, mode 3D Explorer tanpa marker, dan kuis interaktif.",
+      logo: "assets/projects/wonderland-ar/logo.png",
+      heroImage: "assets/projects/wonderland-ar/thumbnail.jpg",
+      tags: ["React 19", "TypeScript", "Three.js", "MindAR / Zappar", "WebAR"],
+      githubUrl: "https://github.com/bendaharakerenbgtt/7-keajaiban-dunia",
+      liveUrl: "",
+      videoUrl: "",
+      gallery: [
+        {
+          url: "assets/projects/wonderland-ar/thumbnail.jpg",
+          caption: "Visual utama Wonderland AR bertema 7 Keajaiban Dunia (Piramida Giza, Borobudur, Petra, Ka'bah, dan lainnya).",
+          alt: "Visual Utama Wonderland AR"
+        },
+        {
+          url: "assets/projects/wonderland-ar/flowchart.png",
+          caption: "Flowchart alur sistem aplikasi dari Splash Screen, Menu Utama, AR Scan, 3D Explorer, hingga Kuis.",
+          alt: "Flowchart Sistem Wonderland AR"
+        },
+        {
+          url: "assets/projects/wonderland-ar/usecase.png",
+          caption: "Use Case Diagram interaksi pengguna dengan fitur AR Scanner, 3D Explorer, Narasi Audio, dan Kuis.",
+          alt: "Use Case Diagram Wonderland AR"
+        }
+      ],
+      customStory: {
+        sections: [
+          {
+            id: "gambaran-besar",
+            tocTitle: "Gambaran Besar",
+            heading: "Gambaran Besar",
+            paragraphs: [
+              "<strong>Wonderland AR (7 Keajaiban Dunia)</strong> adalah aplikasi edukasi berbasis Augmented Reality yang dirancang untuk membuat pembelajaran sejarah dan arsitektur dunia terasa lebih hidup.",
+              "Alih-alih cuma membaca teks dan melihat gambar datar di buku, pengguna bisa mengarahkan kamera ke marker untuk memunculkan model 3D monumen keajaiban dunia secara real-time, lengkap dengan narasi audio dan maskot pemandu."
+            ]
+          },
+          {
+            id: "fitur-utama",
+            tocTitle: "Fitur Utama",
+            heading: "Fitur yang Dibangun",
+            paragraphs: [
+              "Aplikasi ini dikembangkan agar tetap bisa dinikmati baik lewat kamera AR maupun tanpa marker:"
+            ],
+            bullets: [
+              "<strong>AR Scan (MindAR &amp; Zappar):</strong> Memindai marker fisik/digital untuk memunculkan model 3D monumen keajaiban dunia langsung di atas permukaan.",
+              "<strong>Mode 3D Explorer:</strong> Menjelajahi dan memutar model 3D langsung dari browser tanpa perlu menyiapkan marker cetak.",
+              "<strong>Narasi Audio &amp; Maskot Interaktif:</strong> Dilengkapi maskot (Peta, Petualang, Teropong) dengan animasi ekspresi dan sistem <em>audio ducking</em> otomatis antara BGM dan voiceover.",
+              "<strong>Kuis Edukatif:</strong> Kuis interaktif untuk menguji pemahaman pengguna setelah mengeksplorasi setiap keajaiban dunia."
+            ]
+          },
+          {
+            id: "teknologi",
+            tocTitle: "Teknologi",
+            heading: "Teknologi & Arsitektur",
+            paragraphs: [
+              "Proyek ini memadukan pengembangan WebAR modern serta prototipe Android AR:"
+            ],
+            bullets: [
+              "<strong>WebAR Stack:</strong> React 19, TypeScript, Vite, Three.js untuk rendering 3D, serta MindAR &amp; Zappar Three.js untuk pelacakan marker di browser.",
+              "<strong>Android AR Prototype:</strong> Eksplorasi native menggunakan Vuforia Engine SDK dan Android Studio.",
+              "<strong>Perancangan Sistem:</strong> Dokumentasi lengkap menggunakan Flowchart, Use Case Diagram, dan Activity Diagram."
+            ]
+          },
+          {
+            id: "refleksi",
+            tocTitle: "Refleksi",
+            heading: "Refleksi",
+            paragraphs: [
+              "Mengerjakan proyek AR mengajarkanku banyak hal soal performa aset 3D di perangkat mobile—mulai dari optimasi ukuran model `.glb`, sinkronisasi audio dengan state React, sampai memastikan pengalaman pengguna tetap mulus meskipun kamera atau perangkat punya keterbatasan.",
+              "Proyek ini juga membuktikan bahwa teknologi multimedia (3D, audio, animasi, dan web) bisa digabung jadi satu produk edukasi yang menyenangkan."
+            ],
+            showMedia: true
+          }
+        ]
+      }
     }
   ],
 
@@ -695,7 +778,10 @@ function getProjectById(id) {
     'bendahara': 'bendahara-2026',
     'polimedia': 'polimedia-fasilitas',
     'gensurat': 'universal-surat',
-    'surat': 'universal-surat'
+    'surat': 'universal-surat',
+    '7-keajaiban': 'wonderland-ar',
+    '7-keajaiban-dunia': 'wonderland-ar',
+    'wonderland': 'wonderland-ar'
   };
 
   const targetId = aliasMap[cleanId] || cleanId;

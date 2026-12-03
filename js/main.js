@@ -449,6 +449,7 @@
       { label: 'Dana IMIP', sub: 'Studi Kasus — Keuangan LDK IMIP', badge: 'CASE', badgeClass: 'badge-ts', action: () => { window.location.href = 'project-detail.html?id=bendahara-2026'; } },
       { label: 'Web Polimedia Fasilitas', sub: 'Studi Kasus — Peminjaman Kampus', badge: 'CASE', badgeClass: 'badge-ts', action: () => { window.location.href = 'project-detail.html?id=polimedia-fasilitas'; } },
       { label: 'GenSurat', sub: 'Studi Kasus — Generator Surat Ormawa', badge: 'CASE', badgeClass: 'badge-ts', action: () => { window.location.href = 'project-detail.html?id=universal-surat'; } },
+      { label: 'Wonderland AR (7 Keajaiban Dunia)', sub: 'Studi Kasus — Aplikasi Edukasi WebAR 3D', badge: 'CASE', badgeClass: 'badge-ts', action: () => { window.location.href = 'project-detail.html?id=wonderland-ar'; } },
       { label: 'Toggle Explorer Sidebar', sub: 'Buka / Tutup Sidebar Kiri', badge: 'CMD', badgeClass: 'badge-tsx', action: () => { const btn = document.getElementById('explorer-toggle-btn'); if (btn) btn.click(); } },
       { label: 'Buka GitHub', sub: 'github.com/bendaharakerenbgtt', badge: 'EXT', badgeClass: 'badge-md', action: () => { window.open('https://github.com/bendaharakerenbgtt', '_blank', 'noopener,noreferrer'); } }
     ];
