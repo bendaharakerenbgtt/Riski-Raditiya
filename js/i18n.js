@@ -29,6 +29,7 @@
       about_p2: 'Aku adalah mahasiswa Teknologi Rekayasa Multimedia yang punya ketertarikan pada teknologi, pengetahuan, dan berbagai hal baru yang bisa dieksplorasi.',
       about_p3: 'Aku senang mengulik bagaimana sesuatu bekerja, mencari tahu alasan di baliknya, lalu mencoba menerapkan apa yang sudah dipelajari. Bagiku, belajar bukan sekadar tahu banyak hal, tetapi benar-benar memahami dan bisa menggunakannya.',
       about_p4: 'Lewat teknologi, eksperimen, dan berbagai proyek yang aku kerjakan, aku terus mencoba mengembangkan kemampuan dan memperluas wawasan. Aku juga percaya bahwa pengetahuan akan jauh lebih bermakna ketika nggak berhenti di diri sendiri, tetapi bisa dibagikan dan bermanfaat bagi orang lain.',
+      about_quote: 'Tetap penasaran. Pahami lebih dalam. Bangun dengan niat. Terus bertumbuh. Bagikan yang dipelajari.',
 
       // Education
       edu_title: 'Pendidikan',
@@ -157,6 +158,7 @@
       about_p2: "I'm a Multimedia Engineering Technology student with a strong interest in technology, knowledge, and exploring new ideas.",
       about_p3: "I enjoy figuring out how things work, understanding the reasons behind them, and finding ways to put what I've learned into practice. To me, learning isn't just about collecting information—it's about understanding things deeply and knowing how to apply them.",
       about_p4: 'Through technology, experiments, and the projects I work on, I keep developing my skills and broadening my perspective. I also believe knowledge becomes more meaningful when it does not stop with us, but is shared and made useful to others.',
+      about_quote: 'Stay curious. Understand deeply. Build intentionally. Keep growing. Share what you learn.',
 
       // Education
       edu_title: 'Education',
