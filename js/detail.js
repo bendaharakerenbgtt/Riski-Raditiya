@@ -148,11 +148,23 @@
     // Video Section
     let videoMarkup = '';
     if (project.videoUrl && project.videoUrl.trim() !== '') {
-      videoMarkup = `
-        <div class="detail-video-container">
-          <iframe src="${project.videoUrl}" title="Video Walkthrough ${project.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      `;
+      const isDirectVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(project.videoUrl.trim());
+      if (isDirectVideo) {
+        videoMarkup = `
+          <div class="detail-video-container detail-video-native">
+            <video controls playsinline preload="metadata" poster="${project.heroImage || ''}">
+              <source src="${project.videoUrl}" type="video/mp4">
+              Browser Anda tidak mendukung pemutaran video HTML5.
+            </video>
+          </div>
+        `;
+      } else {
+        videoMarkup = `
+          <div class="detail-video-container">
+            <iframe src="${project.videoUrl}" title="Video Walkthrough ${project.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        `;
+      }
     } else {
       videoMarkup = `
         <div class="detail-video-placeholder">

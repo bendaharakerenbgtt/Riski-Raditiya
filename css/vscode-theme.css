@@ -1502,3 +1502,34 @@ body::after {
   color: var(--text-primary);
   line-height: 1.55;
 }
+
+/* Secondary Outline Button (Download CV) */
+.btn-download-cv.btn-cv-outline {
+  background: var(--bg-tertiary) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--border-card) !important;
+  box-shadow: none !important;
+}
+
+.btn-download-cv.btn-cv-outline:hover {
+  background: #3a3d41 !important;
+  border-color: var(--accent) !important;
+}
+
+/* Native HTML5 Video Player inside Project Detail */
+.detail-video-container.detail-video-native {
+  padding-bottom: 0 !important;
+  height: auto !important;
+  background: #0e0e10;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.detail-video-container.detail-video-native video {
+  position: static !important;
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  background: #000000;
+}

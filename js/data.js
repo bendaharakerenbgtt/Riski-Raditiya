@@ -679,7 +679,7 @@ const InLiveIqData = {
       githubUrl: "https://github.com/bendaharakerenbgtt/7-keajaiban-dunia",
       liveUrl: "https://7m2g6.zappar-us.io/339204980682678932/",
       apkUrl: "https://drive.google.com/drive/folders/1PNvjqD6HL57hhPv0TkXpAjAhxXWdOD8l",
-      videoUrl: "",
+      videoUrl: "assets/projects/wonderland-ar/panduan-1menit.mp4",
       gallery: [
         {
           url: "assets/projects/wonderland-ar/book_cover.png",

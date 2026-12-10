@@ -21,6 +21,7 @@
       hero_desc_1: 'Mahasiswa Teknologi Rekayasa Multimedia yang senang mengeksplorasi teknologi, memahami cara kerja sesuatu, dan mencoba berbagai ide lewat proyek nyata.',
       hero_desc_2: 'Buatku, hal menarik bukan cuma soal hasil akhirnya, tapi juga proses mencari tahu bagaimana sesuatu bisa bekerja.',
       hero_cta: 'Lihat Karya',
+      hero_cv_cta: 'Unduh CV',
 
       // About
       about_title: 'Tentang Saya',
@@ -150,6 +151,7 @@
       hero_desc_1: 'A Multimedia Engineering Technology student who enjoys exploring technology, figuring out how things work, and bringing ideas to life through real-world projects.',
       hero_desc_2: "For me, it's not just about the final result. The process of figuring things out is just as interesting.",
       hero_cta: 'Explore My Work',
+      hero_cv_cta: 'Download CV',
 
       // About
       about_title: 'About Me',
@@ -286,6 +288,13 @@
 
     if (typeof window.updateTypewriterLang === 'function') {
       window.updateTypewriterLang(lang);
+    }
+
+    const cvBtn = document.getElementById('hero-cv-download-btn');
+    if (cvBtn) {
+      const cvFile = lang === 'en' ? 'CV_Riski_Raditiya_EN.pdf' : 'CV_Riski_Raditiya_ID.pdf';
+      cvBtn.setAttribute('href', `cv/${cvFile}`);
+      cvBtn.setAttribute('download', cvFile);
     }
 
     try {
