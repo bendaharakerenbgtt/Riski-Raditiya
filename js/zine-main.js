@@ -240,7 +240,9 @@
     });
   }
 
-  // 8. Interactive Project Category Filter
+  // 8. Interactive Project Category Filter + Sticky Horizontal Scroll
+  let resetHorizontalScroll = null;
+
   function initProjectFilter() {
     const buttons = Array.from(document.querySelectorAll('.proj-filter-btn'));
     const cards = Array.from(document.querySelectorAll('.swiss-card[data-cat]'));
@@ -254,8 +256,151 @@
           const match = filter === 'all' || card.getAttribute('data-cat') === filter;
           card.classList.toggle('is-hidden', !match);
         });
+        if (typeof resetHorizontalScroll === 'function') resetHorizontalScroll();
       });
     });
+  }
+
+  // 9. Multi-Layer Hero Scroll Parallax (Lightweight 60fps rAF)
+  function initHeroParallax() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hero = document.getElementById('hero');
+    const layers = Array.from(document.querySelectorAll('[data-parallax]'));
+    if (!hero || !layers.length) return;
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const y = window.scrollY;
+      if (y > hero.offsetHeight + 120) return;
+      layers.forEach((el) => {
+        const speed = parseFloat(el.getAttribute('data-parallax') || '0');
+        el.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`;
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+  }
+
+  // 10. Sliding Active Pill in Floating Navbar
+  function initNavSlider() {
+    const navList = document.getElementById('zine-nav-links');
+    const pill = document.getElementById('nav-slider-pill');
+    if (!navList || !pill) return;
+
+    const links = Array.from(navList.querySelectorAll('a[href^="#"]'));
+    const sections = links
+      .map((a) => ({ link: a, el: document.querySelector(a.getAttribute('href')) }))
+      .filter((item) => item.el);
+
+    function movePillTo(linkEl) {
+      if (!linkEl || window.innerWidth <= 1024) return;
+      const navRect = navList.getBoundingClientRect();
+      const linkRect = linkEl.getBoundingClientRect();
+      pill.style.width = `${linkRect.width}px`;
+      pill.style.transform = `translate3d(${linkRect.left - navRect.left}px, 0, 0)`;
+      pill.style.opacity = '1';
+    }
+
+    let activeLink = links[0];
+    links.forEach((link) => {
+      link.addEventListener('mouseenter', () => movePillTo(link));
+      link.addEventListener('click', () => { activeLink = link; movePillTo(link); });
+    });
+    navList.addEventListener('mouseleave', () => { if (activeLink) movePillTo(activeLink); });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const match = sections.find((s) => s.el === entry.target);
+            if (match) {
+              activeLink = match.link;
+              movePillTo(activeLink);
+            }
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    sections.forEach((s) => observer.observe(s.el));
+    window.addEventListener('resize', () => { if (activeLink) movePillTo(activeLink); });
+    window.setTimeout(() => { if (activeLink) movePillTo(activeLink); }, 120);
+  }
+
+  // 11. Interactive 3D Fanning Folders (Click to Open/Close)
+  function init3DFolders() {
+    const folders = Array.from(document.querySelectorAll('.zine-folder'));
+    if (!folders.length) return;
+
+    folders.forEach((folder) => {
+      function toggle() {
+        const wasOpen = folder.classList.contains('is-open');
+        folders.forEach((f) => {
+          f.classList.remove('is-open');
+          f.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          folder.classList.add('is-open');
+          folder.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      folder.addEventListener('click', toggle);
+      folder.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+  }
+
+  // 12. Sticky Horizontal Scroll Showcase for Projects (Desktop)
+  function initStickyHorizontalProjects() {
+    const outer = document.getElementById('projects-sticky-outer');
+    const track = document.getElementById('projects-horizontal-track');
+    const fill = document.getElementById('projects-progress-fill');
+    if (!outer || !track) return;
+
+    let ticking = false;
+
+    function updateHorizontal() {
+      ticking = false;
+      if (window.innerWidth <= 1024) {
+        track.style.transform = '';
+        return;
+      }
+
+      const rect = outer.getBoundingClientRect();
+      const scrollable = Math.max(1, outer.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const maxShift = Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+
+      track.style.transform = `translate3d(${-(progress * maxShift).toFixed(1)}px, 0, 0)`;
+      if (fill) fill.style.width = `${(progress * 100).toFixed(1)}%`;
+    }
+
+    resetHorizontalScroll = function () {
+      track.style.transform = 'translate3d(0, 0, 0)';
+      if (fill) fill.style.width = '0%';
+      window.requestAnimationFrame(updateHorizontal);
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateHorizontal);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateHorizontal);
+    updateHorizontal();
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -263,6 +408,10 @@
     initDraggableStickers();
     initPixelMysteryBlock();
     initProjectFilter();
+    initHeroParallax();
+    initNavSlider();
+    init3DFolders();
+    initStickyHorizontalProjects();
     initScrollReveal();
     initMobileMenu();
     initContactForm();

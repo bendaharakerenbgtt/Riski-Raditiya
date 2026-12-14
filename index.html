@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/zine-theme.css?v=zine4">
+  <link rel="stylesheet" href="css/zine-theme.css?v=zine5">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231638FF%22 stroke=%22%23111%22 stroke-width=%226%22/><text x=%2250%25%22 y=%2266%25%22 font-family=%22monospace%22 font-size=%2246%22 font-weight=%22bold%22 fill=%22%23FFE600%22 text-anchor=%22middle%22>RR</text></svg>">
 </head>
 <body>
@@ -28,7 +28,8 @@
       </a>
 
       <nav aria-label="Navigasi Utama">
-        <ul class="nav-links">
+        <ul class="nav-links" id="zine-nav-links">
+          <span class="nav-slider-pill" id="nav-slider-pill" aria-hidden="true"></span>
           <li><a href="#about" data-i18n="nav_short_about">Tentang</a></li>
           <li><a href="#education" data-i18n="nav_short_edu">Pendidikan</a></li>
           <li><a href="#projects" data-i18n="nav_short_proj">Karya</a></li>
@@ -122,20 +123,20 @@
             </div>
           </div>
 
-          <!-- Right Spider-Punk / Swing Girls Layered Poster -->
+          <!-- Right Spider-Punk / Swing Girls Layered Poster (Multi-Layer Parallax) -->
           <div class="hero-poster-stage">
-            <div class="spider-backing-red" aria-hidden="true"></div>
-            <div class="spider-backing-yellow" aria-hidden="true"></div>
+            <div class="spider-backing-red" data-parallax="0.16" aria-hidden="true"></div>
+            <div class="spider-backing-yellow" data-parallax="-0.12" aria-hidden="true"></div>
 
             <!-- Hand-drawn Neon Sparks SVG -->
-            <svg class="hero-doodle-svg doodle-spark-tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <svg class="hero-doodle-svg doodle-spark-tr" data-parallax="-0.24" viewBox="0 0 80 80" fill="none" aria-hidden="true">
               <path d="M40 4 L47 30 L74 36 L47 43 L40 72 L32 43 L6 36 L32 30 Z" fill="#C8FF00" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
             </svg>
-            <svg class="hero-doodle-svg doodle-bolt-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <svg class="hero-doodle-svg doodle-bolt-bl" data-parallax="0.22" viewBox="0 0 80 80" fill="none" aria-hidden="true">
               <path d="M46 6 L16 44 H38 L30 74 L64 34 H42 L46 6 Z" fill="#FFE600" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
             </svg>
 
-            <div class="poster-card-main">
+            <div class="poster-card-main" data-parallax="0.08">
               <img src="assets/zine/hero-popart.jpg" alt="Potret Pop-Art Zine Riski Raditiya" width="520" height="650">
             </div>
             <span class="poster-float-badge poster-float-badge--tl">ISSUE #2026 ★</span>
@@ -352,30 +353,119 @@
             </div>
           </article>
         </div>
+
+        <!-- Interactive 3D Fanning Folders (Organisasi, Kepanitiaan & Pengalaman) -->
+        <div class="folders-3d-wrap reveal-zine">
+          <div class="folders-3d-label">★ KLIK FOLDER UNTUK MEMBUKA ARSIP ORGANISASI &amp; PENGALAMAN ★</div>
+          <div class="folders-3d-grid">
+            <!-- Folder 1: LDK IMIP -->
+            <div class="zine-folder folder-theme-yellow" tabindex="0" role="button" aria-expanded="false">
+              <div class="folder-tab"></div>
+              <div class="folder-back"></div>
+              <div class="folder-cards">
+                <div class="folder-mini-card">
+                  <strong>Kepala Dept. Bendahara</strong>
+                  <span>LDK IMIP • 2026 – Sekarang</span>
+                </div>
+                <div class="folder-mini-card">
+                  <strong>Anggota Divisi Kaderisasi</strong>
+                  <span>LDK IMIP • 2025</span>
+                </div>
+                <div class="folder-mini-card">
+                  <strong>Sistem Kas Dana IMIP</strong>
+                  <span>Apps Script &amp; Google Sheets</span>
+                </div>
+              </div>
+              <div class="folder-front">
+                <span class="folder-front-hint">FOLDER #01 • 3 ARSIP</span>
+                <div class="folder-front-title">Organisasi<br>LDK IMIP</div>
+                <span class="folder-front-hint">Klik untuk buka ↗</span>
+              </div>
+            </div>
+
+            <!-- Folder 2: Kepanitiaan Kampus -->
+            <div class="zine-folder folder-theme-magenta" tabindex="0" role="button" aria-expanded="false">
+              <div class="folder-tab"></div>
+              <div class="folder-back"></div>
+              <div class="folder-cards">
+                <div class="folder-mini-card">
+                  <strong>Mentor Mahasiswa Baru</strong>
+                  <span>PKKMB Polimedia • 2025 &amp; 2026</span>
+                </div>
+                <div class="folder-mini-card">
+                  <strong>PJ Lomba Badminton</strong>
+                  <span>Olimpiade Polimedia • 2025</span>
+                </div>
+                <div class="folder-mini-card">
+                  <strong>Divisi Acara &amp; Koordinasi</strong>
+                  <span>Manajemen Jadwal &amp; Peserta</span>
+                </div>
+              </div>
+              <div class="folder-front">
+                <span class="folder-front-hint">FOLDER #02 • 3 ARSIP</span>
+                <div class="folder-front-title">Kepanitiaan<br>Kampus</div>
+                <span class="folder-front-hint">Klik untuk buka ↗</span>
+              </div>
+            </div>
+
+            <!-- Folder 3: Pengalaman & Akademik -->
+            <div class="zine-folder folder-theme-blue" tabindex="0" role="button" aria-expanded="false">
+              <div class="folder-tab"></div>
+              <div class="folder-back"></div>
+              <div class="folder-cards">
+                <div class="folder-mini-card">
+                  <strong>PKL Store Display &amp; SPG</strong>
+                  <span>Ramayana • 2023 (3 Bulan)</span>
+                </div>
+                <div class="folder-mini-card">
+                  <strong>IPK 3.60 / 4.00</strong>
+                  <span>D4 TRM Polimedia Jakarta</span>
+                </div>
+                <div class="folder-mini-card">
+                  <strong>5 Proyek Nyata</strong>
+                  <span>Web, Otomasi &amp; WebAR 3D</span>
+                </div>
+              </div>
+              <div class="folder-front">
+                <span class="folder-front-hint">FOLDER #03 • 3 ARSIP</span>
+                <div class="folder-front-title">PKL &amp; Sorotan<br>Akademik</div>
+                <span class="folder-front-hint">Klik untuk buka ↗</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- WORLD 4: PROJECTS — COMPACT 3-COL EDITORIAL DECK + INTERACTIVE FILTER -->
+    <!-- WORLD 4: PROJECTS — STICKY HORIZONTAL SCROLL SHOWCASE + INTERACTIVE FILTER -->
     <section class="world-projects" id="projects">
-      <div class="container">
-        <div class="editorial-header-bar reveal-zine">
-          <div>
-            <span class="zine-pill zine-pill--blue" style="margin-bottom: 0.65rem;">SELECTED WORK // 05 CASES</span>
-            <h2 class="editorial-title" data-i18n="proj_title">Karya &amp; Proyek</h2>
-          </div>
-          <div class="editorial-meta-col" data-i18n="proj_subtitle">
-            IDE YANG NGGAK BERHENTI DI KEPALA.<br>WEB • AUTOMATION • WEBAR 3D
-          </div>
-        </div>
+      <div class="projects-sticky-outer" id="projects-sticky-outer">
+        <div class="projects-sticky-stage">
+          <div class="container">
+            <div class="editorial-header-bar">
+              <div>
+                <span class="zine-pill zine-pill--blue" style="margin-bottom: 0.5rem;">SELECTED WORK // 05 CASES</span>
+                <h2 class="editorial-title" data-i18n="proj_title">Karya &amp; Proyek</h2>
+              </div>
+              <div class="editorial-meta-col" data-i18n="proj_subtitle">
+                IDE YANG NGGAK BERHENTI DI KEPALA.<br>WEB • AUTOMATION • WEBAR 3D
+              </div>
+            </div>
 
-        <div class="projects-filter-bar reveal-zine" role="tablist" aria-label="Filter Kategori Proyek">
-          <button type="button" class="proj-filter-btn active" data-filter="all">Semua (5)</button>
-          <button type="button" class="proj-filter-btn" data-filter="webapp">Web App</button>
-          <button type="button" class="proj-filter-btn" data-filter="automation">Otomasi &amp; Dokumen</button>
-          <button type="button" class="proj-filter-btn" data-filter="webar">WebAR &amp; 3D</button>
-        </div>
+            <div class="projects-filter-bar" role="tablist" aria-label="Filter Kategori Proyek">
+              <button type="button" class="proj-filter-btn active" data-filter="all">Semua (5)</button>
+              <button type="button" class="proj-filter-btn" data-filter="webapp">Web App</button>
+              <button type="button" class="proj-filter-btn" data-filter="automation">Otomasi &amp; Dokumen</button>
+              <button type="button" class="proj-filter-btn" data-filter="webar">WebAR &amp; 3D</button>
+            </div>
 
-        <div class="swiss-projects-grid reveal-zine">
+            <div class="projects-progress-wrap" aria-hidden="true">
+              <div class="projects-progress-track"><div class="projects-progress-fill" id="projects-progress-fill"></div></div>
+              <span class="projects-scroll-hint">SCROLL KE BAWAH UNTUK GESER KARYA →</span>
+            </div>
+
+            <div class="projects-horizontal-viewport">
+              <div class="swiss-projects-grid" id="projects-horizontal-track">
           <!-- Project 1: SoleCare -->
           <article class="swiss-card" data-cat="webapp" onclick="window.location.href='project-detail.html?id=solecare'">
             <div class="swiss-top-meta">
@@ -498,6 +588,9 @@
               <a href="project-detail.html?id=wonderland-ar" class="project-card-link" onclick="event.stopPropagation();" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
             </div>
           </article>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -779,8 +872,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=zine4"></script>
-  <script src="js/zine-main.js?v=zine4"></script>
-  <script src="js/i18n.js?v=zine4"></script>
+  <script src="js/data.js?v=zine5"></script>
+  <script src="js/zine-main.js?v=zine5"></script>
+  <script src="js/i18n.js?v=zine5"></script>
 </body>
 </html>
