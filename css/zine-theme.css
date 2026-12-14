@@ -2048,18 +2048,137 @@ button { font-family: inherit; cursor: pointer; }
   .projects-sticky-outer { min-height: auto; }
   .projects-sticky-stage { position: static; min-height: auto; padding: 3rem 0; }
   .swiss-projects-grid { display: grid; grid-template-columns: 1fr; transform: none !important; }
-  .swiss-card, .swiss-card.is-wide { flex: none; width: 100%; }
+  .swiss-card, .swiss-card.is-wide { flex: none; width: 100%; display: flex; flex-direction: column; }
   .projects-progress-wrap { display: none; }
   .nav-links { display: none; }
   .nav-menu-toggle { display: inline-flex; }
   .zine-detail-page .detail-toc-sidebar { position: static; }
+  .editorial-meta-col { text-align: left; }
 }
 
 @media (max-width: 640px) {
-  .world-hero { padding-top: 5.5rem; }
-  .drag-sticker { font-size: 0.72rem; padding: 0.34rem 0.62rem; }
-  .skills-playground-box { min-height: 360px; padding: 3rem 1rem 1.5rem 1rem; }
+  html { font-size: 13.5px; }
+  .container { padding: 0 1rem; }
+
+  /* Navbar */
+  .zine-nav-wrap { top: 8px; padding: 0 0.6rem; }
+  .zine-nav { padding: 0.4rem 0.65rem 0.4rem 0.75rem; gap: 0.4rem; }
+  .nav-brand { font-size: 0.9rem; gap: 0.4rem; }
+  .brand-stamp { width: 28px; height: 28px; font-size: 0.74rem; }
+  .nav-cv-btn { padding: 0.36rem 0.55rem; }
   .nav-cv-btn span { display: none; }
+  .lang-opt { padding: 0.2rem 0.42rem; font-size: 0.68rem; }
+
+  /* World 1: Hero */
+  .world-hero { padding: 5.2rem 0 2.5rem 0; }
+  .hero-grid { gap: 1.85rem; }
+  .hero-cutout-title { font-size: clamp(2.05rem, 9vw, 2.75rem); line-height: 1.04; }
+  .hero-role-strip { font-size: 0.82rem; padding: 0.28rem 0.65rem; }
+  .hero-cta-group { gap: 0.6rem; }
+  .hero-cta-group .btn-zine { flex: 1 1 calc(50% - 0.3rem); padding: 0.72rem 0.85rem; font-size: 0.86rem; }
+  .hero-stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .hero-stat-tag { flex-direction: column; align-items: flex-start; gap: 0.1rem; padding: 0.45rem 0.55rem; }
+  .hero-stat-tag strong { font-size: 1.05rem; }
+  .hero-stat-tag span { font-size: 0.68rem; }
+  .hero-poster-stage { padding: 0.5rem 0.75rem; }
+  .poster-card-main { max-width: 290px; }
+  .poster-float-badge--tl { top: 4px; left: 4px; font-size: 0.65rem; }
+  .poster-float-badge--br { bottom: 8px; right: 4px; font-size: 0.65rem; }
+  .doodle-spark-tr { top: -10px; right: 2px; width: 46px; }
+  .doodle-bolt-bl { bottom: -10px; left: 2px; width: 44px; }
+
+  /* World 2: About */
+  .world-about { padding: 2.75rem 0; }
+  .about-polaroid { max-width: 280px; margin: 0 auto; transform: rotate(-1deg); }
+  .who-we-are-box { padding: 1.25rem; }
+  .who-headline { font-size: 1.45rem; }
+  .torn-paper-band { padding: 1.25rem; margin-top: 1.75rem; }
+  .about-doodle-star, .about-doodle-arrow { display: none; }
+
+  /* World 3: Education + 3D Folders */
+  .world-edu { padding: 2.75rem 0 3.25rem 0; }
+  .pixel-title { font-size: 1.65rem; }
+  .pixel-hearts-row { flex-wrap: wrap; justify-content: center; gap: 0.35rem; font-size: 0.74rem; padding: 0.35rem 0.65rem; }
+  .px-mystery-wrap { margin-left: 0.25rem; }
+  .px-tree-l, .px-tree-r, .px-mushroom, .px-flower, .px-cloud-2 { display: none; }
+  .px-sun { width: 46px; top: 12px; right: 4%; }
+  .px-cloud-1 { width: 72px; top: 14px; left: 4%; }
+  .px-cloud-3 { width: 66px; top: 52px; right: 14%; }
+  .px-house { width: 64px; opacity: 0.85; }
+  .px-tower { width: 58px; opacity: 0.85; }
+  .postcard-card:nth-child(1), .postcard-card:nth-child(2) { transform: none; }
+  .postcard-photo { height: 155px; }
+  .postcard-body { flex-direction: column; gap: 0.65rem; }
+  .folders-3d-grid { gap: 2.5rem; }
+  .zine-folder { height: 170px; margin-top: 1.5rem; }
+  .zine-folder.is-open { margin-top: 6.5rem; }
+  .zine-folder.is-open .folder-mini-card:nth-child(1) { transform: translate(0, -96px) rotate(-3deg); }
+  .zine-folder.is-open .folder-mini-card:nth-child(2) { transform: translate(0, -60px) rotate(2deg); }
+  .zine-folder.is-open .folder-mini-card:nth-child(3) { transform: translate(0, -26px) rotate(-1deg); }
+
+  /* World 4: Projects */
+  .projects-sticky-stage { padding: 2.75rem 0; }
+  .projects-filter-bar { gap: 0.4rem; }
+  .proj-filter-btn { font-size: 0.7rem; padding: 0.32rem 0.7rem; }
+  .swiss-card { padding: 0.9rem; }
+  .project-card-title { font-size: 1.2rem; }
+
+  /* World 5: Skills Draggable Playground (Zero Face Overlap on Mobile!) */
+  .world-skills { padding: 2.75rem 0; }
+  .bebold-title { font-size: 2.2rem; }
+  .skills-playground-box {
+    min-height: auto;
+    padding: 3.2rem 0.9rem 1.25rem 0.9rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+  .skills-center-photo {
+    max-width: 100%;
+    margin-bottom: 0.75rem;
+    flex: 0 0 100%;
+  }
+  .drag-sticker {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    font-size: 0.76rem;
+    padding: 0.38rem 0.72rem;
+    transform: none;
+  }
+  .playground-hint { font-size: 0.66rem; padding: 0.24rem 0.6rem; top: 10px; left: 10px; }
+  .playground-reset-btn { font-size: 0.66rem; padding: 0.24rem 0.6rem; top: 10px; right: 10px; }
+
+  /* World 6: Services */
+  .world-services { padding: 2.75rem 0; }
+  .stencil-title { font-size: 1.95rem; }
+  .rubber-stamp-circle { width: 84px; height: 84px; font-size: 0.56rem; }
+  .rubber-stamp-circle strong { font-size: 0.68rem; }
+  .receipt-card { padding: 1.25rem 1rem; }
+  .terms-board { padding: 1.15rem; }
+
+  /* World 7: Contact */
+  .world-contact { padding: 2.75rem 0 2.5rem 0; }
+  .letstalk-mega { font-size: 2.3rem; }
+  .contact-signpost, .contact-cloud-r { display: none; }
+  .contact-cloud-l { width: 80px; top: 16px; }
+  .cv-boarding-pass { flex-direction: column; align-items: stretch; text-align: center; gap: 0.75rem; }
+  .contact-form-card { padding: 1.2rem; }
+  .footer-row { flex-direction: column; align-items: center; text-align: center; }
+
+  /* Detail Page Mobile */
+  .zine-detail-page { padding-top: 66px; }
+  .zine-detail-page .detail-title-with-logo { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .zine-detail-page .detail-article-section { padding: 1.15rem; }
+  .zine-detail-page .detail-links-group { width: 100%; }
+  .zine-detail-page .detail-ext-link { flex: 1 1 auto; justify-content: center; font-size: 0.8rem; }
+}
+
+@media (max-width: 390px) {
+  .nav-brand span:last-child { display: none; }
+  .hero-cta-group .btn-zine { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
