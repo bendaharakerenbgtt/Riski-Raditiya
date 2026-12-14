@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/zine-theme.css?v=zine3">
+  <link rel="stylesheet" href="css/zine-theme.css?v=zine4">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231638FF%22 stroke=%22%23111%22 stroke-width=%226%22/><text x=%2250%25%22 y=%2266%25%22 font-family=%22monospace%22 font-size=%2246%22 font-weight=%22bold%22 fill=%22%23FFE600%22 text-anchor=%22middle%22>RR</text></svg>">
 </head>
 <body>
@@ -255,6 +255,32 @@
           <rect x="5" y="2" width="10" height="2" fill="#FFF"/><rect x="3" y="4" width="16" height="2" fill="#FFF"/>
           <rect x="1" y="6" width="22" height="4" fill="#FFF"/><rect x="1" y="9" width="22" height="2" fill="#E0F2FE"/>
         </svg>
+        <!-- Pixel Hills along horizon -->
+        <svg class="px-el px-hills" viewBox="0 0 320 40" preserveAspectRatio="none" shape-rendering="crispEdges">
+          <rect x="0" y="28" width="320" height="12" fill="#3B9A30"/>
+          <rect x="20" y="20" width="60" height="8" fill="#3B9A30"/><rect x="32" y="14" width="36" height="6" fill="#3B9A30"/>
+          <rect x="130" y="18" width="76" height="10" fill="#3B9A30"/><rect x="148" y="10" width="40" height="8" fill="#3B9A30"/>
+          <rect x="240" y="22" width="64" height="6" fill="#3B9A30"/><rect x="256" y="16" width="32" height="6" fill="#3B9A30"/>
+        </svg>
+        <!-- Pixel House (Left) -->
+        <svg class="px-el px-house" viewBox="0 0 24 22" shape-rendering="crispEdges">
+          <rect x="4" y="2" width="16" height="2" fill="#DC2626"/><rect x="2" y="4" width="20" height="2" fill="#EF4444"/>
+          <rect x="0" y="6" width="24" height="2" fill="#B91C1C"/><rect x="2" y="8" width="20" height="14" fill="#FEF3C7"/>
+          <rect x="5" y="11" width="4" height="4" fill="#38BDF8"/><rect x="15" y="11" width="4" height="4" fill="#38BDF8"/>
+          <rect x="10" y="14" width="4" height="8" fill="#78350F"/><rect x="12" y="18" width="1" height="1" fill="#FFE600"/>
+        </svg>
+        <!-- Pixel Campus Tower (Right) -->
+        <svg class="px-el px-tower" viewBox="0 0 22 26" shape-rendering="crispEdges">
+          <rect x="10" y="0" width="2" height="6" fill="#111"/><rect x="12" y="1" width="6" height="3" fill="#FF2A5F"/>
+          <rect x="4" y="6" width="14" height="20" fill="#E2E8F0"/><rect x="2" y="6" width="18" height="3" fill="#475569"/>
+          <rect x="7" y="11" width="3" height="4" fill="#1E40FF"/><rect x="12" y="11" width="3" height="4" fill="#1E40FF"/>
+          <rect x="7" y="17" width="3" height="4" fill="#FFE600"/><rect x="12" y="17" width="3" height="4" fill="#FFE600"/>
+        </svg>
+        <!-- Pixel Flower -->
+        <svg class="px-el px-flower" viewBox="0 0 10 12" shape-rendering="crispEdges">
+          <rect x="4" y="6" width="2" height="6" fill="#15803D"/><rect x="3" y="2" width="4" height="4" fill="#FF2A5F"/>
+          <rect x="4" y="3" width="2" height="2" fill="#FFE600"/>
+        </svg>
         <!-- Pixel Trees -->
         <svg class="px-el px-tree-l" viewBox="0 0 16 20" shape-rendering="crispEdges">
           <rect x="6" y="13" width="4" height="7" fill="#78350F"/><rect x="5" y="2" width="6" height="2" fill="#15803D"/>
@@ -283,7 +309,11 @@
           <h2 class="pixel-title" data-i18n="edu_title">PENDIDIKAN</h2>
           <div class="pixel-hearts-row">
             <span class="heart-red">♥ ♥ ♥ ♥</span>
-            <span>♡ &nbsp;LEVEL UP JOURNEY</span>
+            <span>♡ &nbsp;LEVEL UP</span>
+            <span class="px-mystery-wrap">
+              <button type="button" class="px-mystery-btn" id="px-mystery-btn" title="Klik blok misteri!">?</button>
+              <span class="px-xp-badge" id="px-xp-badge">XP: 0</span>
+            </span>
           </div>
         </div>
 
@@ -325,11 +355,8 @@
       </div>
     </section>
 
-    <!-- WORLD 4: PROJECTS — SWISS EDITORIAL GRID + APPLE BOUNDING BOXES -->
+    <!-- WORLD 4: PROJECTS — COMPACT 3-COL EDITORIAL DECK + INTERACTIVE FILTER -->
     <section class="world-projects" id="projects">
-      <div class="projects-color-blob projects-blob-1" aria-hidden="true"></div>
-      <div class="projects-color-blob projects-blob-2" aria-hidden="true"></div>
-      <div class="projects-color-blob projects-blob-3" aria-hidden="true"></div>
       <div class="container">
         <div class="editorial-header-bar reveal-zine">
           <div>
@@ -341,9 +368,16 @@
           </div>
         </div>
 
+        <div class="projects-filter-bar reveal-zine" role="tablist" aria-label="Filter Kategori Proyek">
+          <button type="button" class="proj-filter-btn active" data-filter="all">Semua (5)</button>
+          <button type="button" class="proj-filter-btn" data-filter="webapp">Web App</button>
+          <button type="button" class="proj-filter-btn" data-filter="automation">Otomasi &amp; Dokumen</button>
+          <button type="button" class="proj-filter-btn" data-filter="webar">WebAR &amp; 3D</button>
+        </div>
+
         <div class="swiss-projects-grid reveal-zine">
           <!-- Project 1: SoleCare -->
-          <article class="swiss-card" onclick="window.location.href='project-detail.html?id=solecare'">
+          <article class="swiss-card" data-cat="webapp" onclick="window.location.href='project-detail.html?id=solecare'">
             <div class="swiss-top-meta">
               <span class="swiss-cat-pill" style="background: var(--yellow);">01 // UMKM OPS</span>
               <span>solecare.app</span>
@@ -367,7 +401,7 @@
           </article>
 
           <!-- Project 2: Dana IMIP -->
-          <article class="swiss-card" onclick="window.location.href='project-detail.html?id=bendahara-2026'">
+          <article class="swiss-card" data-cat="automation" onclick="window.location.href='project-detail.html?id=bendahara-2026'">
             <div class="swiss-top-meta">
               <span class="swiss-cat-pill" style="background: var(--magenta); color: #fff;">02 // FINANCE SYSTEM</span>
               <span>dana-imip.app</span>
@@ -391,7 +425,7 @@
           </article>
 
           <!-- Project 3: Web Polimedia Fasilitas -->
-          <article class="swiss-card" onclick="window.location.href='project-detail.html?id=polimedia-fasilitas'">
+          <article class="swiss-card" data-cat="webapp" onclick="window.location.href='project-detail.html?id=polimedia-fasilitas'">
             <div class="swiss-top-meta">
               <span class="swiss-cat-pill" style="background: var(--purple); color: #fff;">03 // CAMPUS PORTAL</span>
               <span>polimedia-fasilitas.app</span>
@@ -415,7 +449,7 @@
           </article>
 
           <!-- Project 4: GenSurat -->
-          <article class="swiss-card" onclick="window.location.href='project-detail.html?id=universal-surat'">
+          <article class="swiss-card" data-cat="automation" onclick="window.location.href='project-detail.html?id=universal-surat'">
             <div class="swiss-top-meta">
               <span class="swiss-cat-pill" style="background: var(--lime);">04 // DOCUMENT PWA</span>
               <span>gensurat.app</span>
@@ -439,7 +473,7 @@
           </article>
 
           <!-- Project 5 (Featured Wide): Wonderland AR -->
-          <article class="swiss-card is-wide" onclick="window.location.href='project-detail.html?id=wonderland-ar'">
+          <article class="swiss-card is-wide" data-cat="webar" onclick="window.location.href='project-detail.html?id=wonderland-ar'">
             <div class="bbox-frame">
               <span class="bbox-handle bbox-tl"></span><span class="bbox-handle bbox-tr"></span>
               <span class="bbox-handle bbox-bl"></span><span class="bbox-handle bbox-br"></span>
@@ -650,6 +684,21 @@
 
     <!-- WORLD 7: CONTACT — SUNNY SKY-TO-MEADOW "LET'S TALK" -->
     <section class="world-contact" id="contact">
+      <!-- Illustrated Sky Clouds, Rolling Meadow Hill & Depok Signpost -->
+      <svg class="contact-doodle contact-cloud-l" viewBox="0 0 120 50" fill="none" aria-hidden="true">
+        <path d="M22 40 H98 C108 40 114 34 114 26 C114 19 107 14 98 15 C95 6 84 2 74 6 C68 1 55 2 50 10 C42 7 32 12 31 20 C22 20 14 26 14 33 C14 37 18 40 22 40 Z" fill="#FFFFFF" stroke="#111" stroke-width="2.5"/>
+      </svg>
+      <svg class="contact-doodle contact-cloud-r" viewBox="0 0 120 50" fill="none" aria-hidden="true">
+        <path d="M22 40 H98 C108 40 114 34 114 26 C114 19 107 14 98 15 C95 6 84 2 74 6 C68 1 55 2 50 10 C42 7 32 12 31 20 C22 20 14 26 14 33 C14 37 18 40 22 40 Z" fill="#FFFFFF" stroke="#111" stroke-width="2.5"/>
+      </svg>
+      <svg class="contact-hill-svg" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60 Q 360 0 720 45 T 1440 30 L 1440 100 L 0 100 Z" fill="#4ADE80"/>
+      </svg>
+      <svg class="contact-doodle contact-signpost" viewBox="0 0 80 90" fill="none" aria-hidden="true">
+        <rect x="36" y="34" width="8" height="54" fill="#78350F" stroke="#111" stroke-width="2.5"/>
+        <path d="M10 14 H62 L74 25 L62 36 H10 Z" fill="#FFE600" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="17" y="29" font-family="monospace" font-size="11" font-weight="bold" fill="#111">DEPOK</text>
+      </svg>
       <svg class="contact-doodle contact-star-1" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path d="M32 4 L38 24 L58 30 L38 36 L32 58 L26 36 L6 30 L26 24 Z" fill="#FFE600" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
       </svg>
@@ -730,8 +779,8 @@
     </div>
   </footer>
 
-  <script src="js/data.js?v=zine2"></script>
-  <script src="js/zine-main.js?v=zine2"></script>
-  <script src="js/i18n.js?v=zine2"></script>
+  <script src="js/data.js?v=zine4"></script>
+  <script src="js/zine-main.js?v=zine4"></script>
+  <script src="js/i18n.js?v=zine4"></script>
 </body>
 </html>

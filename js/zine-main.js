@@ -225,9 +225,44 @@
     modal.classList.add('is-open');
   };
 
+  // 7. Interactive Pixel ? Mystery Block (Education)
+  function initPixelMysteryBlock() {
+    const btn = document.getElementById('px-mystery-btn');
+    const badge = document.getElementById('px-xp-badge');
+    if (!btn || !badge) return;
+    let xp = 0;
+
+    btn.addEventListener('click', () => {
+      xp += 100;
+      badge.textContent = xp >= 500 ? `MAX XP: ${xp}!` : `XP: +${xp}`;
+      btn.style.transform = 'translateY(-8px)';
+      window.setTimeout(() => { btn.style.transform = ''; }, 140);
+    });
+  }
+
+  // 8. Interactive Project Category Filter
+  function initProjectFilter() {
+    const buttons = Array.from(document.querySelectorAll('.proj-filter-btn'));
+    const cards = Array.from(document.querySelectorAll('.swiss-card[data-cat]'));
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.getAttribute('data-cat') === filter;
+          card.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     runTypewriter();
     initDraggableStickers();
+    initPixelMysteryBlock();
+    initProjectFilter();
     initScrollReveal();
     initMobileMenu();
     initContactForm();
