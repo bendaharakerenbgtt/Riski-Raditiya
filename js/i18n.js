@@ -5,6 +5,12 @@
   const TRANSLATIONS = {
     id: {
       // Sidebar & Navigation
+      nav_short_about: 'Tentang',
+      nav_short_edu: 'Pendidikan',
+      nav_short_proj: 'Karya',
+      nav_short_skills: 'Keahlian',
+      nav_short_serv: 'Layanan',
+      nav_short_contact: 'Kontak',
       sidebar_timeline_title: 'Timeline & Status',
       sidebar_projects_count: '5 Proyek Nyata',
       nav_hero: 'hero.tsx — Beranda',
@@ -17,11 +23,31 @@
       nav_cta: 'Mulai Diskusi Proyek',
 
       // Hero
+      hero_badge_open: 'Terbuka untuk Magang & Kolaborasi',
+      hero_hi: 'Halo, aku',
       hero_title: 'Halo, aku Riski Raditiya.',
       hero_desc_1: 'Mahasiswa Teknologi Rekayasa Multimedia yang senang mengeksplorasi teknologi, memahami cara kerja sesuatu, dan mencoba berbagai ide lewat proyek nyata.',
       hero_desc_2: 'Buatku, hal menarik bukan cuma soal hasil akhirnya, tapi juga proses mencari tahu bagaimana sesuatu bisa bekerja.',
       hero_cta: 'Lihat Karya',
       hero_cv_cta: 'Unduh CV',
+      hero_talk_cta: 'Ngobrol Yuk ↗',
+      stat_projects: 'Proyek Nyata',
+      stat_gpa: 'IPK Polimedia',
+      stat_focus: 'Fokus Eksplorasi',
+      about_who_lead: 'Aku membangun produk digital dari rasa penasaran — dari ide mentah sampai benar-benar dipakai.',
+      pill_1: 'Curiosity First',
+      pill_2: 'Design With Meaning',
+      pill_3: 'Built to Ship',
+      man_1_t: 'Penasaran',
+      man_1_d: 'Setiap proyek berawal dari pertanyaan sederhana: kenapa ini ribet, dan bagaimana cara kerjanya sebenarnya?',
+      man_2_t: 'Ngulik & Rancang',
+      man_2_d: 'Mengurai masalah jadi alur sistem yang jelas, antarmuka yang ramah, dan prototipe cepat yang bisa langsung diuji.',
+      man_3_t: 'Bikin Nyata',
+      man_3_d: 'Bukan cuma berhenti di kepala — di-deploy jadi aplikasi web, otomasi, atau pengalaman 3D/AR yang bermanfaat.',
+      drag_hint: '✋ Geser stikernya sesukamu!',
+      drag_reset: 'Reset Posisi',
+      cv_pass_title: 'Curriculum Vitae (ATS 1-Page)',
+      cv_pass_sub: 'PDF • Tersedia versi ID & EN',
 
       // About
       about_title: 'Tentang Saya',
@@ -135,6 +161,12 @@
 
     en: {
       // Sidebar & Navigation
+      nav_short_about: 'About',
+      nav_short_edu: 'Education',
+      nav_short_proj: 'Work',
+      nav_short_skills: 'Skills',
+      nav_short_serv: 'Services',
+      nav_short_contact: 'Contact',
       sidebar_timeline_title: 'Timeline & Status',
       sidebar_projects_count: '5 Real Projects',
       nav_hero: 'hero.tsx — Home',
@@ -147,11 +179,31 @@
       nav_cta: 'Start a Project',
 
       // Hero
+      hero_badge_open: 'Open to Internship & Collaboration',
+      hero_hi: "Hey, I'm",
       hero_title: "Hey, I'm Riski Raditiya.",
       hero_desc_1: 'A Multimedia Engineering Technology student who enjoys exploring technology, figuring out how things work, and bringing ideas to life through real-world projects.',
       hero_desc_2: "For me, it's not just about the final result. The process of figuring things out is just as interesting.",
       hero_cta: 'Explore My Work',
       hero_cv_cta: 'Download CV',
+      hero_talk_cta: "Let's Talk ↗",
+      stat_projects: 'Real Projects',
+      stat_gpa: 'Polimedia GPA',
+      stat_focus: 'Main Focus',
+      about_who_lead: 'I build digital products driven by curiosity — from raw ideas to tools people actually use.',
+      pill_1: 'Curiosity First',
+      pill_2: 'Design With Meaning',
+      pill_3: 'Built to Ship',
+      man_1_t: 'Curiosity',
+      man_1_d: 'Every project begins with a simple question: why is this clunky, and how does it actually work?',
+      man_2_t: 'Explore & Design',
+      man_2_d: 'Breaking problems into clear system flows, friendly interfaces, and fast prototypes ready to test.',
+      man_3_t: 'Ship It',
+      man_3_d: 'Never stuck as an idea — deployed as real web apps, automations, or 3D/AR experiences.',
+      drag_hint: '✋ Drag the stickers around!',
+      drag_reset: 'Reset Layout',
+      cv_pass_title: 'Curriculum Vitae (ATS 1-Page)',
+      cv_pass_sub: 'PDF • Available in ID & EN',
 
       // About
       about_title: 'About Me',
@@ -290,12 +342,11 @@
       window.updateTypewriterLang(lang);
     }
 
-    const cvBtn = document.getElementById('hero-cv-download-btn');
-    if (cvBtn) {
-      const cvFile = lang === 'en' ? 'CV_Riski_Raditiya_EN.pdf' : 'CV_Riski_Raditiya_ID.pdf';
+    const cvFile = lang === 'en' ? 'CV_Riski_Raditiya_EN.pdf' : 'CV_Riski_Raditiya_ID.pdf';
+    document.querySelectorAll('[data-cv-link], #hero-cv-download-btn').forEach((cvBtn) => {
       cvBtn.setAttribute('href', `cv/${cvFile}`);
       cvBtn.setAttribute('download', cvFile);
-    }
+    });
 
     try {
       localStorage.setItem('portfolio_lang', lang);

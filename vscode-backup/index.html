@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Portofolio Riski Raditiya — Mahasiswa Teknologi Rekayasa Multimedia, Digital Product Builder & UI/UX Explorer.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portofolio Riski Raditiya — Digital Product Builder">
+  <meta property="og:description" content="Mahasiswa Teknologi Rekayasa Multimedia yang merancang alur sistem dan mengubah ide menjadi aplikasi web yang benar-benar dipakai.">
+  <meta property="og:url" content="https://bendaharakerenbgtt.github.io/Riski-Raditiya/">
+  <meta property="og:image" content="https://bendaharakerenbgtt.github.io/Riski-Raditiya/assets/projects/solecare/01_beranda_pc.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Portofolio Riski Raditiya — Digital Product Builder">
+  <meta name="twitter:description" content="Mahasiswa Teknologi Rekayasa Multimedia yang merancang alur sistem dan mengubah ide menjadi aplikasi web yang benar-benar dipakai.">
+  <meta name="twitter:image" content="https://bendaharakerenbgtt.github.io/Riski-Raditiya/assets/projects/solecare/01_beranda_pc.png">
+  <title>Portofolio Riski Raditiya</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=vscode1">
+  <link rel="stylesheet" href="css/vscode-theme.css?v=vscode12">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23007acc%22/><text x=%2250%25%22 y=%2266%25%22 font-family=%22monospace%22 font-size=%2248%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>RR</text></svg>">
+</head>
+<body>
+
+  <!-- VS Code Window Title Bar -->
+  <header class="vscode-titlebar" role="banner">
+    <div class="vscode-titlebar-left">
+      <div class="vscode-window-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <nav class="vscode-menu-items" aria-label="Menu Cepat VS Code">
+        <a href="#hero">File</a>
+        <a href="#about">Edit</a>
+        <a href="#education">Selection</a>
+        <a href="#projects">View</a>
+        <a href="#skills">Go</a>
+        <a href="#contact">Run</a>
+      </nav>
+    </div>
+
+    <button type="button" class="vscode-command-bar" id="vscode-command-trigger" aria-label="Buka Command Palette (Ctrl+P)" title="Cari cepat (Ctrl+P / Ctrl+K)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span>Portofolio Riski Raditiya</span>
+      <kbd class="command-kbd">Ctrl+P</kbd>
+    </button>
+
+    <div class="vscode-titlebar-right">
+      <div class="lang-switcher" role="group" aria-label="Pilih Bahasa / Select Language">
+        <button type="button" class="lang-opt active" data-lang="id">ID</button>
+        <button type="button" class="lang-opt" data-lang="en">EN</button>
+      </div>
+      <button class="mobile-menu-toggle" type="button" aria-label="Buka Explorer Mobile">
+        <svg viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (VS Code Explorer Mobile) -->
+  <div class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Explorer Navigasi Mobile">
+    <div class="mobile-drawer-header">
+      <span class="nav-brand-pill" style="font-family: var(--font-mono);">EXPLORER: RISKI-RADITIYA</span>
+      <button class="mobile-drawer-close" type="button" aria-label="Tutup explorer">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#hero" data-i18n="nav_hero">hero.tsx — Beranda</a></li>
+      <li><a href="#about" data-i18n="nav_about">about.md — Tentang Saya</a></li>
+      <li><a href="#education" data-i18n="nav_education">education.json — Pendidikan</a></li>
+      <li><a href="#projects" data-i18n="nav_projects">projects.config.ts — Karya</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">skills.yaml — Keahlian</a></li>
+      <li><a href="#services" data-i18n="nav_services">services.json — Layanan</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">contact.env — Hubungi Saya</a></li>
+    </ul>
+    <div class="mobile-drawer-cta">
+      <a href="#contact" class="btn-download-cv mobile-drawer-btn">
+        <span data-i18n="nav_cta">Mulai Diskusi Proyek</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- VS Code Workbench Shell -->
+  <div class="vscode-shell">
+    <!-- Leftmost Activity Bar -->
+    <aside class="vscode-activity-bar" aria-label="Activity Bar">
+      <div class="activity-group">
+        <button type="button" id="explorer-toggle-btn" class="activity-btn" title="Buka / Tutup Explorer" aria-label="Buka atau tutup Explorer Sidebar" aria-expanded="false" aria-controls="vscode-sidebar">
+          <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
+        </button>
+        <a href="#projects" class="activity-btn" title="Karya & Proyek" aria-label="Karya dan Proyek">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </a>
+        <a href="https://github.com/bendaharakerenbgtt" target="_blank" rel="noopener noreferrer" class="activity-btn" title="Source Control (GitHub)" aria-label="GitHub Repository">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg>
+        </a>
+        <a href="#skills" class="activity-btn" title="Extensions (Keahlian)" aria-label="Keahlian Utama">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        </a>
+      </div>
+      <div class="activity-group">
+        <a href="#contact" class="activity-btn" title="Kontak (iqirrt@gmail.com)" aria-label="Kontak">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Explorer Sidebar (Closed by Default) -->
+    <aside class="vscode-sidebar collapsed" id="vscode-sidebar" aria-label="Explorer Sidebar">
+      <div>
+        <div class="sidebar-header">
+          <span>Explorer</span>
+          <span>•••</span>
+        </div>
+        <div class="explorer-group-title">
+          <span>▾</span>
+          <span>RISKI-RADITIYA</span>
+        </div>
+        <ul class="explorer-tree">
+          <li class="explorer-folder">▾ src/</li>
+          <li><a href="#hero" class="explorer-file-link active" data-section="hero"><span class="file-badge badge-tsx">TSX</span><span>hero.tsx</span></a></li>
+          <li><a href="#about" class="explorer-file-link" data-section="about"><span class="file-badge badge-md">MD</span><span>about.md</span></a></li>
+          <li><a href="#education" class="explorer-file-link" data-section="education"><span class="file-badge badge-json">{ }</span><span>education.json</span></a></li>
+          <li><a href="#projects" class="explorer-file-link" data-section="projects"><span class="file-badge badge-ts">TS</span><span>projects.config.ts</span></a></li>
+          <li><a href="#skills" class="explorer-file-link" data-section="skills"><span class="file-badge badge-yml">YML</span><span>skills.yaml</span></a></li>
+          <li><a href="#services" class="explorer-file-link" data-section="services"><span class="file-badge badge-json">{ }</span><span>services.json</span></a></li>
+          <li><a href="#contact" class="explorer-file-link" data-section="contact"><span class="file-badge badge-env">ENV</span><span>contact.env</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-outline">
+        <div class="sidebar-outline-title" data-i18n="sidebar_timeline_title">Timeline &amp; Status</div>
+        <div class="outline-item"><span class="outline-dot-live"></span><span>2024 • Polimedia</span></div>
+        <div class="outline-item"><span style="color: var(--syn-comment);">✓</span><span>2021 • SMK Perintis 1</span></div>
+        <div class="outline-item"><span style="color: var(--syn-var);">★</span><span data-i18n="sidebar_projects_count">5 Proyek Nyata</span></div>
+      </div>
+    </aside>
+
+    <!-- Main Editor Pane -->
+    <div class="vscode-editor-area">
+      <!-- Sticky Tabs + Breadcrumb Bar -->
+      <div class="vscode-editor-topbar">
+        <nav class="vscode-tabs-bar" aria-label="Editor File Tabs">
+          <a href="#hero" class="vscode-tab active" data-section="hero"><span class="file-badge badge-tsx">TSX</span>hero.tsx</a>
+          <a href="#about" class="vscode-tab" data-section="about"><span class="file-badge badge-md">MD</span>about.md</a>
+          <a href="#education" class="vscode-tab" data-section="education"><span class="file-badge badge-json">{ }</span>education.json</a>
+          <a href="#projects" class="vscode-tab" data-section="projects"><span class="file-badge badge-ts">TS</span>projects.config.ts</a>
+          <a href="#skills" class="vscode-tab" data-section="skills"><span class="file-badge badge-yml">YML</span>skills.yaml</a>
+          <a href="#services" class="vscode-tab" data-section="services"><span class="file-badge badge-json">{ }</span>services.json</a>
+          <a href="#contact" class="vscode-tab" data-section="contact"><span class="file-badge badge-env">ENV</span>contact.env</a>
+        </nav>
+        <div class="vscode-breadcrumbs" id="vscode-breadcrumbs">
+          <span>Riski-Raditiya</span>
+          <span>›</span>
+          <span>src</span>
+          <span>›</span>
+          <span class="breadcrumb-active" id="breadcrumb-file">hero.tsx</span>
+          <span>›</span>
+          <span id="breadcrumb-symbol">RiskiRaditiya</span>
+        </div>
+      </div>
+
+      <main id="main-content">
+    
+    <!-- 1. HERO SECTION (hero.tsx) -->
+    <section class="hero-section ide-section-wrap" id="hero" aria-label="Pengenalan Utama">
+      <div class="hero-container">
+        <div class="hero-grid">
+          <!-- Left Column: Code Definition + Information & Actions -->
+          <div class="hero-text-content">
+            <div class="ide-hero-code" aria-hidden="true">
+              <div class="ide-code-line"><span class="ide-ln">1</span><span><span class="syn-cmt">// src/pages/hero.tsx</span></span></div>
+              <div class="ide-code-line"><span class="ide-ln">2</span><span><span class="syn-kw">export const</span> <span class="syn-type">Profile</span> <span class="syn-p">=</span> <span class="syn-p">{</span> <span class="syn-var">name</span><span class="syn-p">:</span> <span class="syn-str">"Riski Raditiya"</span><span class="syn-p">,</span> <span class="syn-var">campus</span><span class="syn-p">:</span> <span class="syn-str">"Polimedia"</span> <span class="syn-p">};</span></span></div>
+            </div>
+
+            <h1 class="hero-main-title" data-i18n="hero_title">Halo, aku Riski Raditiya.</h1>
+            
+            <!-- Typewriter Headline -->
+            <div class="hero-typewriter-container">
+              <span class="typewriter-text" id="hero-typewriter-text">Suka Ngulik &amp; Terus Belajar</span>
+            </div>
+
+            <p class="hero-description" data-i18n="hero_desc_1">
+              Mahasiswa Teknologi Rekayasa Multimedia yang senang mengeksplorasi teknologi, memahami cara kerja sesuatu, dan mencoba berbagai ide lewat proyek nyata.
+            </p>
+            <p class="hero-description" style="margin-top: -1.35rem;" data-i18n="hero_desc_2">
+              Buatku, hal menarik bukan cuma soal hasil akhirnya, tapi juga proses mencari tahu bagaimana sesuatu bisa bekerja.
+            </p>
+
+            <!-- Action Row (Lihat Karya & Unduh CV) -->
+            <div class="hero-action-row">
+              <a href="#projects" class="btn-download-cv">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+                <span data-i18n="hero_cta">Lihat Karya</span>
+              </a>
+              <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" class="btn-download-cv btn-cv-outline" id="hero-cv-download-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="hero_cv_cta">Unduh CV</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: VS Code Preview Pane (Portrait) -->
+          <div class="hero-artwork-container">
+            <div class="ide-preview-pane">
+              <div class="ide-preview-header">
+                <span>PREVIEW: riski-portrait.jpg</span>
+              </div>
+              <div class="hero-portrait-frame">
+                <img src="assets/images/hero-riski-dark.jpg" alt="Riski Raditiya mengenakan jas almamater Polimedia" width="500" height="650" class="hero-silhouette-img" style="object-fit: cover; object-position: center top;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ME SECTION -->
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-common-header">
+          <div class="ide-section-comment">// src/pages/about.md</div>
+          <h2 class="section-title" id="about-title" data-i18n="about_title">Tentang Saya</h2>
+          <p class="section-subtitle" data-i18n="about_subtitle">
+            Selalu Ada Hal Baru untuk Dipelajari.
+          </p>
+        </div>
+
+        <!-- Bio Narrative Card & Visual Spotlight -->
+        <div class="about-hero-grid">
+          <div class="about-bio-text about-bio-card">
+            <p class="about-intro-p" data-i18n="about_p1">
+              Rasa penasaran sering jadi awal dari sesuatu yang menarik.
+            </p>
+            <p class="about-intro-p" data-i18n="about_p2">
+              Aku adalah mahasiswa Teknologi Rekayasa Multimedia yang punya ketertarikan pada teknologi, pengetahuan, dan berbagai hal baru yang bisa dieksplorasi.
+            </p>
+            <p class="about-intro-p" data-i18n="about_p3">
+              Aku senang mengulik bagaimana sesuatu bekerja, mencari tahu alasan di baliknya, lalu mencoba menerapkan apa yang sudah dipelajari. Bagiku, belajar bukan sekadar tahu banyak hal, tetapi benar-benar memahami dan bisa menggunakannya.
+            </p>
+            <p class="about-intro-p" data-i18n="about_p4">
+              Lewat teknologi, eksperimen, dan berbagai proyek yang aku kerjakan, aku terus mencoba mengembangkan kemampuan dan memperluas wawasan. Aku juga percaya bahwa pengetahuan akan jauh lebih bermakna ketika nggak berhenti di diri sendiri, tetapi bisa dibagikan dan bermanfaat bagi orang lain.
+            </p>
+            <blockquote class="about-philosophy-quote" data-i18n="about_quote">
+              Tetap penasaran. Pahami lebih dalam. Bangun dengan niat. Terus bertumbuh. Bagikan yang dipelajari.
+            </blockquote>
+          </div>
+
+          <!-- Visual Observer Showcase -->
+          <div class="about-visual-showcase">
+            <div class="fan-visual-wrapper">
+              <img src="assets/images/about-vscode-markdown.svg" alt="VS Code Split Editor dan Markdown Preview about.md" width="420" height="340">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 5. EDUCATION SECTION (2-Col Desktop / Stacked Mobile) -->
+    <section class="education-section" id="education" aria-labelledby="edu-title">
+      <div class="container">
+        <div class="section-common-header">
+          <div class="ide-section-comment">// src/data/education.json</div>
+          <h2 class="section-title" id="edu-title" data-i18n="edu_title">Pendidikan</h2>
+          <p class="section-subtitle" data-i18n="edu_subtitle">
+            Perjalanan Belajar — Setiap pengalaman punya perannya sendiri dalam membentuk kemampuan dan cara pandangku.
+          </p>
+        </div>
+
+        <div class="education-grid">
+          <!-- Left Column: VS Code Git Graph Academic Timeline -->
+          <div class="education-visual-col">
+            <img src="assets/images/edu-vscode-git-graph.svg" alt="VS Code Source Control Git Graph Perjalanan Pendidikan" width="380" height="380">
+          </div>
+
+          <!-- Right Column: Education Timeline Cards -->
+          <div class="education-timeline-col">
+            <div class="edu-card">
+              <div class="edu-card-body">
+                <div class="edu-thumb-wrapper">
+                  <img src="assets/images/foto_polimedia.jpg?v=2" alt="Gedung Kampus Politeknik Negeri Media Kreatif Jakarta" class="edu-thumb-img" loading="lazy">
+                  <div class="edu-logo-floating">
+                    <img src="assets/images/logo_polimedia.png?v=2" alt="Logo Politeknik Negeri Media Kreatif" class="edu-logo-img">
+                  </div>
+                </div>
+                <div class="edu-info">
+                  <div class="edu-top-row">
+                    <span class="edu-status-badge" data-i18n="edu_1_status">Sedang Berjalan</span>
+                    <span class="edu-period" data-i18n="edu_1_period">2024 – Sekarang</span>
+                  </div>
+                  <h3 class="edu-degree" data-i18n="edu_1_degree">Teknologi Rekayasa Multimedia</h3>
+                  <div class="edu-institution" data-i18n="edu_1_inst">Politeknik Negeri Media Kreatif (Polimedia)</div>
+                  <div class="edu-meta-badge" data-i18n="edu_1_meta">Diploma IV (Sarjana Terapan) • Kampus Jakarta</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="edu-card">
+              <div class="edu-card-body">
+                <div class="edu-thumb-wrapper">
+                  <img src="assets/images/foto_smk_2.jpg?v=2" alt="Gedung Kampus SMK Perintis 1 Depok" class="edu-thumb-img" loading="lazy">
+                  <div class="edu-logo-floating">
+                    <img src="assets/images/logo_perintis.png?v=2" alt="Logo SMK Perintis 1 Depok" class="edu-logo-img">
+                  </div>
+                </div>
+                <div class="edu-info">
+                  <div class="edu-top-row">
+                    <span class="edu-status-badge edu-status-alumni" data-i18n="edu_2_status">Lulus</span>
+                    <span class="edu-period" data-i18n="edu_2_period">2021 – 2024</span>
+                  </div>
+                  <h3 class="edu-degree" data-i18n="edu_2_degree">Bisnis Daring dan Pemasaran (BDP)</h3>
+                  <div class="edu-institution" data-i18n="edu_2_inst">SMK Perintis 1 Depok</div>
+                  <div class="edu-meta-badge" data-i18n="edu_2_meta">Sekolah Menengah Kejuruan • Kota Depok</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROJECTS SECTION (3x2 Grid Desktop / Single Col Mobile) -->
+    <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-common-header">
+          <div class="ide-section-comment">// src/config/projects.config.ts</div>
+          <h2 class="section-title" id="projects-title" data-i18n="proj_title">Karya &amp; Proyek</h2>
+          <p class="section-subtitle" data-i18n="proj_subtitle">
+            Ide yang Nggak Berhenti di Kepala. Mulai dari sistem informasi, otomasi dokumen, sampai aplikasi web untuk kebutuhan nyata.
+          </p>
+        </div>
+
+        <div class="projects-6grid">
+          <!-- Project 1: Solecare -->
+          <div class="project-card" style="cursor: pointer;" onclick="window.location.href='project-detail.html?id=solecare'">
+            <div class="project-thumbnail-wrapper has-browser-frame">
+              <div class="browser-mockup-bar" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">solecare.app</span>
+              </div>
+              <img src="assets/projects/solecare/01_beranda_pc.png" alt="Tampilan Aplikasi SoleCare" width="600" height="380" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <div class="project-title-row">
+                  <img src="assets/projects/solecare/logo.jpg" alt="Logo SoleCare" class="project-logo-badge" width="32" height="32" loading="lazy">
+                  <h3 class="project-title">SoleCare</h3>
+                </div>
+                <p class="project-desc-short" data-i18n="proj_1_desc">Sistem pengelolaan laundry dan perawatan sepatu. Dilengkapi tracking resi, cetak nota PDF, dan pemantauan status pengerjaan agar operasional lebih mudah dikelola.</p>
+                <div class="project-tags">
+                  <span class="project-tag">
+                    <svg viewBox="-11.5 -10.23174 23 20.46348" width="13" height="13" fill="none"><circle cx="0" cy="0" r="2.05" fill="#61dafb"/><g stroke="#61dafb" stroke-width="1"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>
+                    <span>React 18</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="#E5252A"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9.5 8.5h-2v3H6V8h3.5c1.4 0 2 .9 2 1.75 0 1-.7 1.75-2 1.75zm5.5 3H12V8h3c1.7 0 2.5 1.1 2.5 3.25S16.7 14.5 15 14.5zm4.5-4h-2.5v1.5h2v1.5h-2v2.5H15V8h4.5v1.5z"/></svg>
+                    <span>jsPDF</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13"><path fill="#0F9D58" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/><path fill="#FFF" d="M19 11H5V9h14v2zm0 4H5v-2h14v2zm-8 4H5v-2h6v2zm8 0h-6v-2h6v2zM19 7H5V5h14v2z"/></svg>
+                    <span>Sheets</span>
+                  </span>
+                </div>
+              </div>
+              <a href="project-detail.html?id=solecare" class="project-action-link" onclick="event.stopPropagation();" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
+            </div>
+          </div>
+
+          <!-- Project 2: Dana IMIP (Bendahara2026) -->
+          <div class="project-card" style="cursor: pointer;" onclick="window.location.href='project-detail.html?id=bendahara-2026'">
+            <div class="project-thumbnail-wrapper has-browser-frame">
+              <div class="browser-mockup-bar" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">dana-imip.app</span>
+              </div>
+              <img src="assets/projects/dana-imip/01_dashboard_pc.png" alt="Dashboard Aplikasi Dana IMIP" width="600" height="380" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <div class="project-title-row">
+                  <img src="assets/projects/dana-imip/logo.png" alt="Logo Dana IMIP" class="project-logo-badge" width="32" height="32" loading="lazy">
+                  <h3 class="project-title">Dana IMIP</h3>
+                </div>
+                <p class="project-desc-short" data-i18n="proj_2_desc">Sistem informasi keuangan untuk organisasi LDK IMIP. Membantu pencatatan transaksi, penyimpanan bukti pembayaran, pengelolaan kas anggota, hingga pembuatan dokumen laporan secara otomatis.</p>
+                <div class="project-tags">
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="#E44D26"><path d="M3 2l1.8 20.2 7.2 2 7.2-2L21 2H3zm14.4 6.3h-7.6l.2 2.3h7.2l-.6 6.7-4.6 1.3-4.6-1.3-.3-3.6h2.2l.2 1.9 2.5.7 2.5-.7.3-3H6.8L6.2 6.1h11.4l-.2 2.2z"/></svg>
+                    <span>HTML/JS</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13"><path fill="#4285F4" d="M4 3h16c.55 0 1 .45 1 1v16c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1z"/><path fill="#FFF" d="M9.5 8.5L6 12l3.5 3.5 1.4-1.4L8.8 12l2.1-2.1L9.5 8.5zm5 0l-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 3.5-3.5-3.5-3.5z"/></svg>
+                    <span>Apps Script</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13"><path fill="#0F9D58" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/><path fill="#FFF" d="M19 11H5V9h14v2zm0 4H5v-2h14v2zm-8 4H5v-2h6v2zm8 0h-6v-2h6v2zM19 7H5V5h14v2z"/></svg>
+                    <span>Google Sheets</span>
+                  </span>
+                </div>
+              </div>
+              <a href="project-detail.html?id=bendahara-2026" class="project-action-link" onclick="event.stopPropagation();" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
+            </div>
+          </div>
+
+          <!-- Project 3: Polimedia Fasilitas -->
+          <div class="project-card" style="cursor: pointer;" onclick="window.location.href='project-detail.html?id=polimedia-fasilitas'">
+            <div class="project-thumbnail-wrapper has-browser-frame">
+              <div class="browser-mockup-bar" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">polimedia-fasilitas.app</span>
+              </div>
+              <img src="assets/projects/polimedia-fasilitas/01_landing_pc.png" alt="Portal Polimedia Fasilitas" width="600" height="380" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <div class="project-title-row">
+                  <img src="assets/projects/polimedia-fasilitas/logo.svg" alt="Logo Polimedia Fasilitas" class="project-logo-badge" width="32" height="32" loading="lazy">
+                  <h3 class="project-title" data-i18n="proj_3_title">Web Polimedia Fasilitas</h3>
+                </div>
+                <p class="project-desc-short" data-i18n="proj_3_desc">Platform peminjaman ruang dan fasilitas kampus yang membantu mengelola proses pengajuan hingga persetujuan secara lebih terstruktur.</p>
+                <div class="project-tags">
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 0a12 12 0 1 0 12 12A12.014 12.014 0 0 0 12 0zm5.1 16.5l-6-7.8v7.8H9.5V7.5h1.6l6 7.8V7.5h1.6v9z"/></svg>
+                    <span>Next.js 16</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="#336791"><path d="M12 2C6.5 2 2 6.5 2 12c0 3.6 1.9 6.7 4.8 8.4V17c-.9-.6-1.5-1.7-1.5-2.9 0-1.9 1.6-3.5 3.5-3.5h.7c.3-.8.9-1.5 1.7-1.9-.3-.5-.5-1.1-.5-1.7 0-1.9 1.6-3.5 3.5-3.5s3.5 1.6 3.5 3.5c0 .6-.2 1.2-.5 1.7.8.4 1.4 1.1 1.7 1.9h.7c1.9 0 3.5 1.6 3.5 3.5 0 1.2-.6 2.3-1.5 2.9v3.4c2.9-1.7 4.8-4.8 4.8-8.4 0-5.5-4.5-10-10-10z"/></svg>
+                    <span>PostgreSQL</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="#3068B7"><path d="M3 4h18v3.5L8.5 16.5H21V20H3v-3.5L15.5 7.5H3V4z"/></svg>
+                    <span>Zod</span>
+                  </span>
+                </div>
+              </div>
+              <a href="project-detail.html?id=polimedia-fasilitas" class="project-action-link" onclick="event.stopPropagation();" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
+            </div>
+          </div>
+
+          <!-- Project 4: GenSurat -->
+          <div class="project-card" style="cursor: pointer;" onclick="window.location.href='project-detail.html?id=universal-surat'">
+            <div class="project-thumbnail-wrapper has-browser-frame">
+              <div class="browser-mockup-bar" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">gensurat.app</span>
+              </div>
+              <img src="assets/projects/gensurat/01_editor_spz_pc.png" alt="Editor Live Preview GenSurat" width="600" height="380" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <div class="project-title-row">
+                  <img src="assets/projects/gensurat/logo.png" alt="Logo GenSurat" class="project-logo-badge" width="32" height="32" loading="lazy">
+                  <h3 class="project-title">GenSurat</h3>
+                </div>
+                <p class="project-desc-short" data-i18n="proj_4_desc">Generator surat resmi organisasi mahasiswa dengan fitur live preview ukuran A4, edit dokumen langsung, dan ekspor ke PDF maupun DOCX.</p>
+                <div class="project-tags">
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="#E44D26"><path d="M3 2l1.8 20.2 7.2 2 7.2-2L21 2H3zm14.4 6.3h-7.6l.2 2.3h7.2l-.6 6.7-4.6 1.3-4.6-1.3-.3-3.6h2.2l.2 1.9 2.5.7 2.5-.7.3-3H6.8L6.2 6.1h11.4l-.2 2.2z"/></svg>
+                    <span>HTML5</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="#264DE4"><path d="M3 2l1.8 20.2 7.2 2 7.2-2L21 2H3zm14.4 6.3h-7.6l.2 2.3h7.2l-.6 6.7-4.6 1.3-4.6-1.3-.3-3.6h2.2l.2 1.9 2.5.7 2.5-.7.3-3H6.8L6.2 6.1h11.4l-.2 2.2z"/></svg>
+                    <span>CSS3</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13"><rect width="24" height="24" fill="#F7DF1E" rx="3"/><path d="M7 17.5c1 .5 2.2.8 3.2.1.8-.5 1-1.6 1-3.6V7h-2v7c0 .8-.2 1.2-.7 1.4-.4.1-.9.1-1.5-.1v2.2zm7.6-.2c1.2.6 2.5.9 3.8.3 1.2-.6 1.6-1.8 1.6-3 0-2.3-2.3-2.6-3.5-3.1-.7-.3-1-.6-1-1.1 0-.6.5-1 1.3-1 .8 0 1.6.3 2.1.6l.8-1.7c-.8-.5-1.8-.7-2.9-.7-1.8 0-3.3 1.1-3.3 2.9 0 2.2 2.3 2.5 3.5 3 .7.3 1 .6 1 1.1 0 .7-.6 1.1-1.5 1.1-.9 0-1.9-.4-2.5-.8l-.9 1.6z"/></svg>
+                    <span>JavaScript</span>
+                  </span>
+                </div>
+              </div>
+              <a href="project-detail.html?id=universal-surat" class="project-action-link" onclick="event.stopPropagation();" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
+            </div>
+          </div>
+
+          <!-- Project 5: Wonderland AR (7 Keajaiban Dunia) -->
+          <div class="project-card" style="cursor: pointer;" onclick="window.location.href='project-detail.html?id=wonderland-ar'">
+            <div class="project-thumbnail-wrapper has-browser-frame">
+              <div class="browser-mockup-bar" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">wonderland-ar.app</span>
+              </div>
+              <img src="assets/projects/wonderland-ar/book_cover.png" alt="Cover Buku Wonderland AR 7 Keajaiban Dunia" width="600" height="380" loading="lazy" decoding="async" style="object-fit: cover; object-position: center 22%;">
+            </div>
+            <div class="project-body">
+              <div class="project-header-row">
+                <div class="project-title-row">
+                  <img src="assets/projects/wonderland-ar/logo.png" alt="Logo Wonderland AR" class="project-logo-badge" width="32" height="32" loading="lazy">
+                  <h3 class="project-title" data-i18n="proj_5_title">Wonderland AR (7 Keajaiban Dunia)</h3>
+                </div>
+                <p class="project-desc-short" data-i18n="proj_5_desc">Aplikasi edukasi Augmented Reality interaktif bertema 7 Keajaiban Dunia dengan model 3D, narasi suara maskot, mode 3D Explorer, dan kuis.</p>
+                <div class="project-tags">
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="#61DAFB"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.6" transform="rotate(120 12 12)"/></svg>
+                    <span>React 19</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#ffffff" stroke-width="1.8"><polygon points="12 2 22 19 2 19"/><polygon points="12 9 17 19 7 19"/></svg>
+                    <span>Three.js</span>
+                  </span>
+                  <span class="project-tag">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#4EC9B0" stroke-width="1.8"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+                    <span>WebAR / MindAR</span>
+                  </span>
+                </div>
+              </div>
+              <a href="project-detail.html?id=wonderland-ar" class="project-action-link" onclick="event.stopPropagation();" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SKILLS SECTION (3-Col Desktop / Stacked Mobile) -->
+    <section class="skills-section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-common-header">
+          <div class="ide-section-comment">// src/config/skills.yaml</div>
+          <h2 class="section-title" id="skills-title" data-i18n="skills_title">Keahlian Utama</h2>
+          <p class="section-subtitle" data-i18n="skills_subtitle">
+            Hal-Hal yang Sering Aku Kerjakan — Kemampuan yang terus aku kembangkan lewat proses belajar, eksperimen, dan pengerjaan berbagai proyek.
+          </p>
+        </div>
+
+        <div class="skills-3col-grid">
+          <!-- Left Column (3 Skills) -->
+          <div class="skill-list-col">
+            <div class="skill-item">
+              <div class="skill-meta">
+                <span data-i18n="skill_1">Perancangan Sistem &amp; Alur Bisnis</span>
+                <span class="skill-pct">88%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill-bar" data-pct="88%" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-meta">
+                <span data-i18n="skill_2">UI/UX &amp; Antarmuka Web</span>
+                <span class="skill-pct">85%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill-bar" data-pct="85%" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-meta">
+                <span data-i18n="skill_3">AI-Assisted Web Development</span>
+                <span class="skill-pct">90%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill-bar" data-pct="90%" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Column (VS Code Extensions Hub Visual) -->
+          <div class="skills-center-visual">
+            <img src="assets/images/skills-vscode-extensions.svg" alt="VS Code Extensions dan Stack Keahlian Utama" width="380" height="380">
+          </div>
+
+          <!-- Right Column (3 Skills) -->
+          <div class="skill-list-col">
+            <div class="skill-item">
+              <div class="skill-meta">
+                <span data-i18n="skill_4">Google Workspace &amp; Otomasi Data</span>
+                <span class="skill-pct">86%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill-bar" data-pct="86%" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-meta">
+                <span data-i18n="skill_5">Deployment &amp; Iterasi Produk</span>
+                <span class="skill-pct">82%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill-bar" data-pct="82%" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-meta">
+                <span data-i18n="skill_6">Desain Grafis &amp; Video Editing (Canva, CapCut)</span>
+                <span class="skill-pct">70%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill-bar" data-pct="70%" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7.5 SERVICES & PRICING SECTION (services.json) -->
+    <section class="services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-common-header">
+          <div class="ide-section-comment">// src/config/services.json</div>
+          <h2 class="section-title" id="services-title" data-i18n="serv_title">Tiga Cara Kerja Sama</h2>
+          <p class="section-subtitle" data-i18n="serv_subtitle">
+            Ada Ide yang Mau Dibikin Nyata? Aku terbuka untuk membantu kebutuhan website dan aplikasi web, mulai dari halaman promosi sederhana sampai sistem dengan alur kerja khusus.
+          </p>
+        </div>
+
+        <div class="pricing-3grid">
+          <!-- Tier 1: Single Page -->
+          <article class="pricing-card">
+            <div class="pricing-header">
+              <div class="pricing-tier-tag">01 // SINGLE_PAGE</div>
+              <h3 class="pricing-title">Single Page</h3>
+              <p class="pricing-desc" data-i18n="serv_1_desc">Cocok buat kamu yang butuh landing page untuk memperkenalkan produk, bisnis, acara, atau layanan dengan tampilan menarik dan informatif.</p>
+            </div>
+            <div class="pricing-price-block">
+              <span class="pricing-prefix" data-i18n="serv_1_prefix">Mulai dari</span>
+              <div class="pricing-amount">Rp 100.000</div>
+            </div>
+            <ul class="pricing-features">
+              <li data-i18n="serv_1_f1">Satu halaman lengkap dengan desain responsif untuk HP dan laptop.</li>
+              <li data-i18n="serv_1_f2">Estimasi pengerjaan 1–2 minggu.</li>
+              <li data-i18n="serv_1_f3">Optimasi performa dan SEO dasar, termasuk Open Graph untuk tampilan saat link dibagikan.</li>
+              <li data-i18n="serv_1_f4">Tombol CTA yang terhubung ke WhatsApp, email, atau formulir.</li>
+              <li data-i18n="serv_1_f5">Garansi perbaikan bug selama 30 hari setelah rilis.</li>
+            </ul>
+            <a href="#contact" class="pricing-cta-btn" data-i18n="serv_1_cta">Mulai Single Page ↗</a>
+          </article>
+
+          <!-- Tier 2: Full Build (Featured) -->
+          <article class="pricing-card is-featured">
+            <div class="pricing-featured-badge" data-i18n="serv_2_badge">Paling Diminati</div>
+            <div class="pricing-header">
+              <div class="pricing-tier-tag">02 // FULL_BUILD</div>
+              <h3 class="pricing-title">Full Build</h3>
+              <p class="pricing-desc" data-i18n="serv_2_desc">Butuh lebih dari sekadar website? Layanan ini cocok buat kamu yang ingin membangun website multi-halaman atau aplikasi web dengan fitur dan alur kerja sesuai kebutuhan bisnis maupun organisasi.</p>
+            </div>
+            <div class="pricing-price-block">
+              <span class="pricing-prefix" data-i18n="serv_2_prefix">Mulai dari</span>
+              <div class="pricing-amount">Rp 550.000</div>
+            </div>
+            <ul class="pricing-features">
+              <li data-i18n="serv_2_f1">Website multi-halaman atau sistem operasional (3–6 minggu).</li>
+              <li data-i18n="serv_2_f2">Perancangan alur sistem dan struktur data sebelum pengembangan.</li>
+              <li data-i18n="serv_2_f3">Database fleksibel, mulai dari Google Sheets &amp; Apps Script hingga PostgreSQL.</li>
+              <li data-i18n="serv_2_f4">Dukungan ekspor laporan PDF/DOCX atau dashboard admin.</li>
+              <li data-i18n="serv_2_f5">Bantuan deployment agar aplikasi bisa diakses secara online.</li>
+              <li data-i18n="serv_2_f6">Garansi perbaikan bug selama 60 hari setelah serah terima.</li>
+            </ul>
+            <a href="#contact" class="pricing-cta-btn is-primary" data-i18n="serv_2_cta">Diskusi Full Build ↗</a>
+          </article>
+
+          <!-- Tier 3: Retainer -->
+          <article class="pricing-card">
+            <div class="pricing-header">
+              <div class="pricing-tier-tag">03 // RETAINER</div>
+              <h3 class="pricing-title" data-i18n="serv_3_title">Pendampingan Bulanan</h3>
+              <p class="pricing-desc" data-i18n="serv_3_desc">Website sudah jadi, tapi masih butuh perawatan atau pengembangan? Layanan ini cocok untuk menjaga sistem tetap berjalan sekaligus menyesuaikannya dengan kebutuhan baru.</p>
+            </div>
+            <div class="pricing-price-block">
+              <span class="pricing-prefix" data-i18n="serv_3_prefix">Biaya bulanan</span>
+              <div class="pricing-amount">Rp 450.000<span class="pricing-period" data-i18n="serv_3_period">/bulan</span></div>
+            </div>
+            <ul class="pricing-features">
+              <li data-i18n="serv_3_f1">Alokasi 4 hari kerja efektif per bulan.</li>
+              <li data-i18n="serv_3_f2">Pembaruan konten, fitur ringan, dan peningkatan UX secara berkala.</li>
+              <li data-i18n="serv_3_f3">Respons pada minggu yang sama melalui email atau WhatsApp.</li>
+              <li data-i18n="serv_3_f4">Pengecekan performa dan backup data rutin.</li>
+              <li data-i18n="serv_3_f5">Layanan bisa dijeda atau dihentikan dengan pemberitahuan 14–30 hari sebelumnya.</li>
+            </ul>
+            <a href="#contact" class="pricing-cta-btn" data-i18n="serv_3_cta">Bahas Retainer ↗</a>
+          </article>
+        </div>
+
+        <!-- Clear Terms & Conditions Box -->
+        <div class="pricing-terms-box">
+          <div class="terms-header">
+            <span class="terms-comment" data-i18n="terms_comment">// KETENTUAN KERJA SAMA — Biar dari Awal Sama-Sama Jelas</span>
+          </div>
+          <div class="terms-grid">
+            <div class="term-item">
+              <strong data-i18n="term_1_title">01. Pembayaran</strong>
+              <p data-i18n="term_1_desc">DP 40–50% dibayarkan di awal sebelum pengerjaan dimulai. Pelunasan dilakukan setelah sistem selesai diuji bersama dan siap dirilis.</p>
+            </div>
+            <div class="term-item">
+              <strong data-i18n="term_2_title">02. Revisi</strong>
+              <p data-i18n="term_2_desc">Setiap paket sudah termasuk 2–3 kali revisi minor, seperti perubahan teks, warna, dan penyesuaian layout. Penambahan fitur besar di luar kesepakatan awal akan dibahas terpisah.</p>
+            </div>
+            <div class="term-item">
+              <strong data-i18n="term_3_title">03. Domain &amp; Server</strong>
+              <p data-i18n="term_3_desc">Aku bisa membantu deployment menggunakan layanan hosting gratis seperti GitHub Pages atau Cloudflare Pages. Untuk domain berbayar (.com/.id) maupun VPS, biayanya ditanggung klien.</p>
+            </div>
+            <div class="term-item">
+              <strong data-i18n="term_4_title">04. Materi &amp; Hak Milik</strong>
+              <p data-i18n="term_4_desc">Klien menyiapkan logo, teks, dan data awal yang dibutuhkan agar pengerjaan sesuai target. Setelah pembayaran lunas, seluruh kode dan aset proyek menjadi hak milik klien.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT SECTION (2-Col Desktop / Stacked Mobile) -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-common-header">
+          <div class="ide-section-comment">// .env.contact</div>
+          <h2 class="section-title" id="contact-title" data-i18n="contact_title">Hubungi Saya</h2>
+          <p class="section-subtitle" data-i18n="contact_subtitle">
+            Punya Ide atau Proyek yang Mau Didiskusikan? Nggak harus sudah punya konsep matang, kita bisa mulai dari diskusi sederhana.
+          </p>
+        </div>
+
+        <div class="contact-2col-grid">
+          <!-- Left Column: VS Code REST Client & Direct Contacts -->
+          <div class="contact-left-visual">
+            <div class="contact-phone-stage" aria-hidden="true" style="max-width: 340px; aspect-ratio: 340 / 230;">
+              <svg viewBox="0 0 340 230" width="100%" height="100%">
+                <defs>
+                  <radialGradient id="httpAura" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#007acc" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#1e1e1e" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="170" cy="115" rx="160" ry="105" fill="url(#httpAura)" />
+                <rect x="12" y="14" width="316" height="202" rx="8" fill="#1e1e1e" stroke="#3c3c3c" stroke-width="1.5" />
+                <rect x="12" y="14" width="316" height="28" rx="8" fill="#252526" />
+                <rect x="12" y="34" width="316" height="8" fill="#252526" />
+                <circle cx="28" cy="28" r="3.8" fill="#ff5f56" />
+                <circle cx="41" cy="28" r="3.8" fill="#ffbd2e" />
+                <circle cx="54" cy="28" r="3.8" fill="#27c93f" />
+                <text x="72" y="32" fill="#9cdcfe" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600">contact.http — REST Client</text>
+                <g font-family="ui-monospace, Consolas, monospace" font-size="10.5">
+                  <text x="26" y="66" fill="#555555">1</text>
+                  <text x="46" y="66" fill="#6a9955"># Direct Collaboration Request</text>
+                  <text x="26" y="88" fill="#555555">2</text>
+                  <text x="46" y="88" fill="#569cd6" font-weight="700">POST</text>
+                  <text x="80" y="88" fill="#ce9178">mailto:iqirrt@gmail.com</text>
+                  <text x="26" y="110" fill="#555555">3</text>
+                  <text x="46" y="110" fill="#9cdcfe">Location:</text>
+                  <text x="114" y="110" fill="#d4d4d4">Jakarta, Indonesia</text>
+                  <text x="26" y="132" fill="#555555">4</text>
+                  <text x="46" y="132" fill="#9cdcfe">Status:</text>
+                  <text x="102" y="132" fill="#4ec9b0">Open to Collaborate</text>
+                </g>
+                <!-- Response Pill -->
+                <rect x="26" y="156" width="288" height="42" rx="6" fill="#252526" stroke="#007acc" stroke-width="1.2" />
+                <circle cx="44" cy="177" r="4.5" fill="#27c93f">
+                  <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite" />
+                </circle>
+                <text x="58" y="181" fill="#d4d4d4" font-family="ui-monospace, Consolas, monospace" font-size="10.5">HTTP/1.1 <tspan fill="#4ec9b0" font-weight="700">200 OK</tspan> — Ready</text>
+              </svg>
+            </div>
+
+            <!-- Direct Contact Cards -->
+            <div class="contact-info-list">
+              <a href="mailto:iqirrt@gmail.com" class="contact-info-item">
+                <span class="contact-info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <span class="contact-info-content">
+                  <span class="contact-info-label">Email</span>
+                  <span class="contact-info-val">iqirrt@gmail.com</span>
+                </span>
+              </a>
+
+              <div class="contact-info-item contact-info-static">
+                <span class="contact-info-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="contact-info-content">
+                  <span class="contact-info-label" data-i18n="contact_location_label">Lokasi</span>
+                  <span class="contact-info-val">Jakarta, Indonesia</span>
+                </span>
+              </div>
+
+              <div class="contact-socials-row" aria-label="Tautan Sosial Media">
+                <a href="https://github.com/bendaharakerenbgtt" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/iqrl__" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Instagram" title="Instagram">
+                  <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/riski-raditiya-6370462b7/" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Glass Form Card -->
+          <div class="contact-form-card">
+            <form class="contact-form" action="#" method="POST">
+              <div class="form-group">
+                <label for="contact-name" class="form-label" data-i18n="contact_form_name">Nama Lengkap</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="Nama kamu..." data-i18n-placeholder="contact_form_name_ph" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label" data-i18n="contact_form_email">Alamat Email</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="email@domain.com..." data-i18n-placeholder="contact_form_email_ph" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label" data-i18n="contact_form_msg">Pesan</label>
+                <textarea id="contact-message" class="form-textarea" placeholder="Ceritakan sedikit tentang ide atau kebutuhan proyekmu..." data-i18n-placeholder="contact_form_msg_ph" required></textarea>
+              </div>
+
+              <button type="submit" class="btn-send-message">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span data-i18n="contact_form_send">Kirim Pesan</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-left">
+          <span data-i18n="footer_copy">&copy; 2026 Riski Raditiya.</span>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#hero">hero.tsx</a></li>
+          <li><a href="#about">about.md</a></li>
+          <li><a href="#projects">projects.config.ts</a></li>
+          <li><a href="#contact">contact.env</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+    </div><!-- /.vscode-editor-area -->
+  </div><!-- /.vscode-shell -->
+
+  <!-- Bottom VS Code Status Bar -->
+  <footer class="vscode-statusbar" aria-label="VS Code Status Bar">
+    <div class="statusbar-left">
+      <span class="statusbar-item">⎇ main*</span>
+      <span class="statusbar-item statusbar-hide-mobile">⊗ 0 &nbsp;⚠ 0</span>
+      <span class="statusbar-item statusbar-hide-mobile">● Portfolio Live</span>
+    </div>
+    <div class="statusbar-right">
+      <span class="statusbar-item" id="statusbar-cursor">Ln 1, Col 1</span>
+      <span class="statusbar-item statusbar-hide-mobile">Spaces: 2</span>
+      <span class="statusbar-item statusbar-hide-mobile">UTF-8</span>
+      <span class="statusbar-item" id="statusbar-lang">TypeScript JSX</span>
+      <span class="statusbar-socials" aria-label="Sosial Media">
+        <a href="https://github.com/bendaharakerenbgtt" target="_blank" rel="noopener noreferrer" class="statusbar-social-link" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/iqrl__" target="_blank" rel="noopener noreferrer" class="statusbar-social-link" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/riski-raditiya-6370462b7/" target="_blank" rel="noopener noreferrer" class="statusbar-social-link" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- VS Code Workspace Trust / Welcome Floating Notification -->
+  <aside class="vscode-trust-toast" id="vscode-trust-toast" role="dialog" aria-label="Workspace Trust Notification">
+    <div class="trust-toast-header">
+      <div class="trust-toast-title-wrap">
+        <svg class="trust-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polyline points="9 12 11 14 15 10"></polyline>
+        </svg>
+        <span class="trust-toast-title" data-i18n="trust_title">Selamat datang di Workspace Riski Raditiya</span>
+      </div>
+      <button type="button" class="trust-toast-close" id="trust-toast-close" aria-label="Tutup notifikasi">✕</button>
+    </div>
+    <p class="trust-toast-body" data-i18n="trust_body">
+      Apakah Anda memercayai pembuat folder ini untuk menjelajahi seluruh karya, eksperimen, dan dokumentasi di dalamnya?
+    </p>
+    <div class="trust-toast-actions">
+      <button type="button" class="trust-btn-primary" id="trust-btn-accept" data-i18n="trust_accept">Ya, Saya Percaya</button>
+      <a href="#projects" class="trust-btn-secondary" id="trust-btn-projects" data-i18n="trust_projects">Lihat Karya</a>
+    </div>
+  </aside>
+
+  <!-- VS Code Command Palette (Ctrl+P / Ctrl+K) -->
+  <div class="vscode-palette-backdrop" id="vscode-palette-backdrop" aria-hidden="true">
+    <div class="vscode-palette-modal" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="palette-input-wrap">
+        <span class="palette-prefix">&gt;</span>
+        <input type="text" id="vscode-palette-input" class="palette-input" placeholder="Ketik nama file, proyek, atau aksi (misal: proyek, solecare, kontak)..." autocomplete="off">
+        <button type="button" class="palette-esc-btn" id="vscode-palette-close" aria-label="Tutup Command Palette">ESC</button>
+      </div>
+      <ul class="palette-results" id="vscode-palette-results" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js?v=vscode5"></script>
+  <script src="js/theme-transition.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
