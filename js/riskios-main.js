@@ -1,6 +1,6 @@
 /* ==========================================================================
-   RiskiOS — Lightweight Window Manager, Mobile iOS Sheets & Interactions
-   Zero WebGL, zero heavy timers, GPU translate3d drag only.
+   RiskiOS — Lightweight Window Manager, Desktop Icons, Marquee, Context Menu
+   & Mobile iOS Sheets. Zero WebGL, zero heavy blur, GPU translate3d only.
    ========================================================================== */
 (function () {
   'use strict';
@@ -12,8 +12,12 @@
   let topZ = 20;
   let activeLang = 'id';
   const dragState = new WeakMap();
+  const iconPos = new WeakMap();
+  const pendingTimers = new WeakMap();
 
   const isMobile = () => window.innerWidth <= MOBILE_BP;
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const HASH_MAP = {
     '#projects': 'win-projects',
@@ -27,15 +31,41 @@
   };
 
   const DEFAULT_LAYOUT = {
-    'win-projects': { left: 118, top: 58, width: 650, height: 560, open: true },
-    'win-about': { left: 790, top: 58, width: 490, height: 560, open: true },
-    'win-services': { left: 170, top: 76, width: 820, height: 545, open: false },
-    'win-contact': { left: 260, top: 88, width: 660, height: 510, open: false }
+    'win-projects': { left: 124, top: 54, width: 650, height: 575, open: true },
+    'win-about': { left: 794, top: 54, width: 495, height: 575, open: true },
+    'win-services': { left: 170, top: 72, width: 820, height: 550, open: false },
+    'win-contact': { left: 260, top: 82, width: 660, height: 515, open: false }
   };
 
   function getActiveLang() {
     const lang = document.documentElement.getAttribute('lang');
     return lang === 'en' ? 'en' : 'id';
+  }
+
+  function clearPendingTimer(el) {
+    const t = pendingTimers.get(el);
+    if (t) {
+      window.clearTimeout(t);
+      pendingTimers.delete(el);
+    }
+  }
+
+  function setHomeInert(locked) {
+    const home = document.getElementById('mobile-ios-home');
+    if (!home) return;
+    home.setAttribute('aria-hidden', locked ? 'true' : 'false');
+    if (locked) {
+      home.setAttribute('inert', '');
+    } else {
+      home.removeAttribute('inert');
+    }
+  }
+
+  function clearUrlHash() {
+    if (!window.location.hash) return;
+    try {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (e) {}
   }
 
   /* ------------------------------------------------------------------------
@@ -94,6 +124,15 @@
           btn.classList.toggle('is-active', isOpen && frontWin === win);
         }
       });
+
+      const maxBtn = win.querySelector('[data-max-window]');
+      if (maxBtn) {
+        const label = maxBtn.getAttribute('data-max-label') || win.getAttribute('data-window') || 'jendela';
+        maxBtn.setAttribute(
+          'aria-label',
+          win.classList.contains('is-maximized') ? `Kembalikan ukuran ${label}` : `Perbesar ${label}`
+        );
+      }
     });
 
     windows.forEach((win) => {
@@ -101,7 +140,7 @@
     });
 
     document.querySelectorAll('.os-menu-btn[data-open-window]').forEach((btn) => {
-      btn.classList.toggle('is-active', frontWin && btn.getAttribute('data-open-window') === frontWin.id);
+      btn.classList.toggle('is-active', Boolean(frontWin && btn.getAttribute('data-open-window') === frontWin.id));
     });
 
     const activeLabel = document.getElementById('os-active-app');
@@ -113,30 +152,30 @@
   function applyDesktopGeometry(win, cfg) {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const availW = Math.max(360, vw - 128);
+    const availW = Math.max(360, vw - 140);
     const availH = Math.max(320, vh - TOPBAR_H - DOCK_RESERVE);
 
     if (win.id === 'win-projects' && vw >= 1024) {
       const projW = Math.min(cfg.width, Math.round(availW * 0.56));
       const projH = Math.min(cfg.height, availH);
-      win.style.left = '112px';
-      win.style.top = `${TOPBAR_H + 16}px`;
+      win.style.left = '122px';
+      win.style.top = `${TOPBAR_H + 14}px`;
       win.style.width = `${projW}px`;
       win.style.height = `${projH}px`;
     } else if (win.id === 'win-about' && vw >= 1024) {
       const projW = Math.min(DEFAULT_LAYOUT['win-projects'].width, Math.round(availW * 0.56));
       const gap = 16;
-      const aboutLeft = 112 + projW + gap;
+      const aboutLeft = 122 + projW + gap;
       const aboutW = Math.min(cfg.width, Math.max(340, vw - aboutLeft - 16));
       const aboutH = Math.min(cfg.height, availH);
       win.style.left = `${aboutLeft}px`;
-      win.style.top = `${TOPBAR_H + 16}px`;
+      win.style.top = `${TOPBAR_H + 14}px`;
       win.style.width = `${aboutW}px`;
       win.style.height = `${aboutH}px`;
     } else {
-      const w = Math.min(cfg.width, Math.max(320, vw - 136));
+      const w = Math.min(cfg.width, Math.max(320, vw - 148));
       const h = Math.min(cfg.height, availH);
-      const left = Math.max(112, Math.min(cfg.left, vw - w - 16));
+      const left = Math.max(122, Math.min(cfg.left, vw - w - 16));
       const top = Math.max(TOPBAR_H + 12, Math.min(cfg.top, vh - DOCK_RESERVE - h));
       win.style.left = `${left}px`;
       win.style.top = `${top}px`;
@@ -155,9 +194,18 @@
     syncIndicators();
   }
 
+  function hideContextMenu() {
+    const menu = document.getElementById('os-context-menu');
+    if (menu) menu.hidden = true;
+  }
+
   function openWindow(id) {
     const win = document.getElementById(id);
     if (!win) return;
+
+    hideContextMenu();
+    clearPendingTimer(win);
+    win.classList.remove('is-minimizing', 'is-closing');
 
     if (isMobile()) {
       document.querySelectorAll('.os-window.is-mobile-open').forEach((other) => {
@@ -167,27 +215,65 @@
       win.classList.remove('is-minimized');
       win.classList.add('is-mobile-open');
       document.body.style.overflow = 'hidden';
+      setHomeInert(true);
       const backBtn = win.querySelector('.os-mobile-back');
       if (backBtn) backBtn.focus({ preventScroll: true });
       return;
     }
 
     const wasHidden = win.hidden;
+    const wasMin = win.classList.contains('is-minimized');
     win.hidden = false;
     win.classList.remove('is-minimized');
     if (wasHidden && DEFAULT_LAYOUT[id]) {
       applyDesktopGeometry(win, DEFAULT_LAYOUT[id]);
+    } else if (wasMin) {
+      const pos = dragState.get(win) || { x: 0, y: 0 };
+      win.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0px)`;
     }
     focusWindow(win);
+
+    if ((wasHidden || wasMin) && !prefersReducedMotion()) {
+      win.classList.add('is-opening');
+      pendingTimers.set(win, window.setTimeout(() => {
+        win.classList.remove('is-opening');
+      }, 200));
+    }
   }
 
   function closeWindow(id) {
     const win = document.getElementById(id);
     if (!win) return;
-    win.classList.remove('is-mobile-open', 'is-maximized', 'is-minimized');
-    win.hidden = true;
-    document.body.style.overflow = '';
-    syncIndicators();
+
+    clearPendingTimer(win);
+
+    if (isMobile()) {
+      win.classList.remove('is-mobile-open', 'is-maximized', 'is-minimized', 'is-closing', 'is-minimizing');
+      win.hidden = true;
+      document.body.style.overflow = '';
+      setHomeInert(false);
+      clearUrlHash();
+      syncIndicators();
+      return;
+    }
+
+    if (prefersReducedMotion()) {
+      win.classList.remove('is-maximized', 'is-minimized');
+      win.hidden = true;
+      syncIndicators();
+      return;
+    }
+
+    const pos = dragState.get(win) || { x: 0, y: 0 };
+    win.classList.add('is-closing');
+    win.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0px) scale(0.92)`;
+
+    pendingTimers.set(win, window.setTimeout(() => {
+      win.classList.remove('is-closing', 'is-maximized', 'is-minimized');
+      win.hidden = true;
+      win.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0px)`;
+      syncIndicators();
+    }, 155));
   }
 
   function minimizeWindow(id) {
@@ -197,9 +283,26 @@
       closeWindow(id);
       return;
     }
-    win.classList.add('is-minimized');
-    win.classList.remove('is-active');
-    syncIndicators();
+
+    clearPendingTimer(win);
+
+    if (prefersReducedMotion()) {
+      win.classList.add('is-minimized');
+      win.classList.remove('is-active');
+      syncIndicators();
+      return;
+    }
+
+    const pos = dragState.get(win) || { x: 0, y: 0 };
+    win.classList.add('is-minimizing');
+    win.style.transform = `translate3d(${pos.x}px, ${pos.y + 180}px, 0px) scale(0.26)`;
+
+    pendingTimers.set(win, window.setTimeout(() => {
+      win.classList.remove('is-minimizing', 'is-active');
+      win.classList.add('is-minimized');
+      win.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0px)`;
+      syncIndicators();
+    }, 225));
   }
 
   function toggleMaximize(id) {
@@ -210,10 +313,12 @@
   }
 
   function resetDesktopLayout() {
+    hideContextMenu();
     document.querySelectorAll('.os-window[data-window]').forEach((win) => {
+      clearPendingTimer(win);
       const cfg = DEFAULT_LAYOUT[win.id];
       if (!cfg) return;
-      win.classList.remove('is-maximized', 'is-minimized', 'is-mobile-open');
+      win.classList.remove('is-maximized', 'is-minimized', 'is-mobile-open', 'is-closing', 'is-minimizing');
       win.hidden = !cfg.open;
       applyDesktopGeometry(win, cfg);
     });
@@ -232,7 +337,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Smooth Pointer Dragging (translate3d, viewport clamped)
+     Smooth Window Dragging (translate3d, viewport clamped)
      ------------------------------------------------------------------------ */
   function setupDragging() {
     document.querySelectorAll('.os-window').forEach((win) => {
@@ -242,7 +347,10 @@
       dragState.set(win, { x: 0, y: 0 });
 
       win.addEventListener('pointerdown', () => {
-        if (!isMobile()) focusWindow(win);
+        if (!isMobile()) {
+          hideContextMenu();
+          focusWindow(win);
+        }
       });
 
       bar.addEventListener('pointerdown', (e) => {
@@ -268,7 +376,7 @@
           const nx = current.x + dx;
           const ny = current.y + dy;
           win.style.transform = `translate3d(${nx}px, ${ny}px, 0px)`;
-          dragState.set(win, { x: nx, y: ny, pending: true });
+          dragState.set(win, { x: nx, y: ny });
         }
 
         function onUp(ev) {
@@ -290,6 +398,217 @@
         toggleMaximize(win.id);
       });
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     Desktop Icon Select, Drag-to-Move, Marquee & Right-Click Context Menu
+     ------------------------------------------------------------------------ */
+  function clearIconSelection() {
+    document.querySelectorAll('.os-desktop-icons .os-icon-btn.is-selected').forEach((el) => {
+      el.classList.remove('is-selected');
+    });
+  }
+
+  function alignDesktopIcons() {
+    hideContextMenu();
+    document.querySelectorAll('.os-desktop-icons .os-icon-btn').forEach((icon) => {
+      iconPos.set(icon, { x: 0, y: 0 });
+      icon.style.transform = 'translate3d(0px, 0px, 0px)';
+    });
+  }
+
+  function activateDesktopIcon(icon) {
+    const winId = icon.getAttribute('data-open-window');
+    if (winId) {
+      openWindow(winId);
+      return;
+    }
+    if (icon.tagName === 'A' && icon.href) {
+      if (icon.hasAttribute('download')) {
+        const a = document.createElement('a');
+        a.href = icon.getAttribute('href');
+        a.download = icon.getAttribute('download') || '';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else {
+        window.open(icon.href, '_blank', 'noopener,noreferrer');
+      }
+    }
+  }
+
+  function setupDesktopIcons() {
+    const icons = document.querySelectorAll('.os-desktop-icons .os-icon-btn');
+    icons.forEach((icon) => {
+      iconPos.set(icon, { x: 0, y: 0 });
+      let didDrag = false;
+
+      icon.addEventListener('pointerdown', (e) => {
+        if (isMobile() || e.button !== 0) return;
+        hideContextMenu();
+        didDrag = false;
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const base = iconPos.get(icon) || { x: 0, y: 0 };
+        const rect = icon.getBoundingClientRect();
+        const minDx = -rect.left + 8;
+        const maxDx = window.innerWidth - rect.right - 8;
+        const minDy = TOPBAR_H + 8 - rect.top;
+        const maxDy = window.innerHeight - DOCK_RESERVE - rect.bottom;
+
+        icon.setPointerCapture(e.pointerId);
+
+        function onMove(ev) {
+          const rawDx = ev.clientX - startX;
+          const rawDy = ev.clientY - startY;
+          if (!didDrag && Math.hypot(rawDx, rawDy) > 5) {
+            didDrag = true;
+            clearIconSelection();
+            icon.classList.add('is-selected', 'is-dragging');
+          }
+          if (!didDrag) return;
+          const dx = Math.max(minDx, Math.min(maxDx, rawDx));
+          const dy = Math.max(minDy, Math.min(maxDy, rawDy));
+          const nx = base.x + dx;
+          const ny = base.y + dy;
+          icon.style.transform = `translate3d(${nx}px, ${ny}px, 0px)`;
+          iconPos.set(icon, { x: nx, y: ny });
+        }
+
+        function onUp(ev) {
+          if (icon.hasPointerCapture(ev.pointerId)) {
+            icon.releasePointerCapture(ev.pointerId);
+          }
+          icon.classList.remove('is-dragging');
+          icon.removeEventListener('pointermove', onMove);
+          icon.removeEventListener('pointerup', onUp);
+          icon.removeEventListener('pointercancel', onUp);
+        }
+
+        icon.addEventListener('pointermove', onMove);
+        icon.addEventListener('pointerup', onUp);
+        icon.addEventListener('pointercancel', onUp);
+      });
+
+      icon.addEventListener('click', (e) => {
+        if (isMobile()) return;
+        if (didDrag) {
+          e.preventDefault();
+          didDrag = false;
+          return;
+        }
+        // Single-click selects; clicking an already-selected icon opens it cleanly
+        if (icon.classList.contains('is-selected')) {
+          return;
+        }
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        clearIconSelection();
+        icon.classList.add('is-selected');
+      });
+
+      icon.addEventListener('dblclick', (e) => {
+        if (isMobile()) return;
+        e.preventDefault();
+        activateDesktopIcon(icon);
+      });
+
+      icon.addEventListener('keydown', (e) => {
+        if (isMobile()) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateDesktopIcon(icon);
+        }
+      });
+    });
+  }
+
+  function setupMarqueeAndContextMenu() {
+    const desktop = document.getElementById('os-desktop');
+    const marquee = document.getElementById('os-marquee');
+    const menu = document.getElementById('os-context-menu');
+    if (!desktop) return;
+
+    // Rubber-band marquee selection on empty desktop
+    if (marquee) {
+      desktop.addEventListener('pointerdown', (e) => {
+        if (isMobile() || e.button !== 0) return;
+        if (e.target.closest('.os-window, .os-icon-btn, .os-dock-wrap, .os-context-menu, .ios-home')) {
+          return;
+        }
+
+        hideContextMenu();
+        clearIconSelection();
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let active = false;
+
+        function onMove(ev) {
+          const w = Math.abs(ev.clientX - startX);
+          const h = Math.abs(ev.clientY - startY);
+          if (!active && (w > 4 || h > 4)) {
+            active = true;
+            marquee.hidden = false;
+          }
+          if (!active) return;
+
+          const left = Math.min(startX, ev.clientX);
+          const top = Math.min(startY, ev.clientY);
+          marquee.style.left = `${left}px`;
+          marquee.style.top = `${top}px`;
+          marquee.style.width = `${w}px`;
+          marquee.style.height = `${h}px`;
+
+          const mRect = { left, top, right: left + w, bottom: top + h };
+          document.querySelectorAll('.os-desktop-icons .os-icon-btn').forEach((icon) => {
+            const r = icon.getBoundingClientRect();
+            const hit = !(r.right < mRect.left || r.left > mRect.right || r.bottom < mRect.top || r.top > mRect.bottom);
+            icon.classList.toggle('is-selected', hit);
+          });
+        }
+
+        function onUp() {
+          marquee.hidden = true;
+          document.removeEventListener('pointermove', onMove);
+          document.removeEventListener('pointerup', onUp);
+        }
+
+        document.addEventListener('pointermove', onMove);
+        document.addEventListener('pointerup', onUp);
+      });
+    }
+
+    // Right-click desktop context menu
+    if (menu) {
+      desktop.addEventListener('contextmenu', (e) => {
+        if (isMobile()) return;
+        if (e.target.closest('.os-window, .os-dock-wrap')) return;
+        e.preventDefault();
+        menu.hidden = false;
+        const mw = menu.offsetWidth || 215;
+        const mh = menu.offsetHeight || 220;
+        const x = Math.min(e.clientX, window.innerWidth - mw - 10);
+        const y = Math.min(e.clientY, window.innerHeight - mh - 10);
+        menu.style.left = `${Math.max(8, x)}px`;
+        menu.style.top = `${Math.max(TOPBAR_H + 6, y)}px`;
+      });
+
+      document.getElementById('ctx-align-icons')?.addEventListener('click', alignDesktopIcons);
+      document.getElementById('ctx-reset-layout')?.addEventListener('click', resetDesktopLayout);
+      document.getElementById('ctx-toggle-lang')?.addEventListener('click', () => {
+        hideContextMenu();
+        const target = getActiveLang() === 'id' ? 'en' : 'id';
+        const btn = document.querySelector(`.os-topbar .lang-opt[data-lang="${target}"]`);
+        if (btn) btn.click();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.hidden && !e.target.closest('#os-context-menu')) {
+          hideContextMenu();
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -463,8 +782,14 @@
     updateClock();
     window.setInterval(updateClock, 15000);
 
-    // Wire open triggers (topbar menu, desktop icons, dock, iOS icons)
+    // Wire desktop icon behaviors before generic open triggers so single-click selects on desktop
+    if (document.querySelector('.os-desktop-icons')) {
+      setupDesktopIcons();
+    }
+
+    // Wire open triggers (topbar menu, dock, iOS icons, context menu)
     document.querySelectorAll('[data-open-window]').forEach((btn) => {
+      if (btn.closest('.os-desktop-icons')) return;
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-open-window');
         if (id) openWindow(id);
@@ -487,9 +812,10 @@
       resetBtn.addEventListener('click', resetDesktopLayout);
     }
 
-    // Keyboard Escape closes lightbox or mobile sheet
+    // Keyboard Escape closes context menu, lightbox, or mobile sheet
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      hideContextMenu();
       const lb = document.getElementById('riskios-lightbox');
       if (lb && !lb.hidden) {
         lb.hidden = true;
@@ -502,9 +828,9 @@
       }
     });
 
-    // Only run desktop layout manager on index page with OS windows
     if (document.querySelector('.os-window[data-window]')) {
       setupDragging();
+      setupMarqueeAndContextMenu();
       setupProjectFilter();
       setupAboutTabs();
       setupServicePrefill();
@@ -513,22 +839,31 @@
 
       if (!isMobile()) {
         resetDesktopLayout();
+        const hashTarget = HASH_MAP[(window.location.hash || '').toLowerCase()];
+        if (hashTarget) {
+          openWindow(hashTarget);
+        }
       } else {
-        // Ensure clean home screen start on mobile
+        // Mobile ALWAYS lands cleanly on the iOS Home Screen (ignore stale #projects hash on load/refresh)
         document.querySelectorAll('.os-window[data-window]').forEach((w) => {
           w.classList.remove('is-mobile-open');
+          w.hidden = true;
         });
+        setHomeInert(false);
+        clearUrlHash();
       }
 
-      // Hash deep-link support (e.g. from project-detail.html back links)
-      const hashTarget = HASH_MAP[(window.location.hash || '').toLowerCase()];
-      if (hashTarget) {
-        openWindow(hashTarget);
-      }
+      window.addEventListener('hashchange', () => {
+        if (isMobile()) return;
+        const hashTarget = HASH_MAP[(window.location.hash || '').toLowerCase()];
+        if (hashTarget) openWindow(hashTarget);
+      });
 
       window.addEventListener('resize', () => {
+        hideContextMenu();
         if (!isMobile()) {
           document.body.style.overflow = '';
+          setHomeInert(false);
           document.querySelectorAll('.os-window.is-mobile-open').forEach((w) => {
             w.classList.remove('is-mobile-open');
           });
