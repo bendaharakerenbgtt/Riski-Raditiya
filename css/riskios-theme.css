@@ -2475,6 +2475,21 @@ body[data-wallpaper="midnight"] .os-wallpaper {
 }
 
 /* Accessible Image Lightbox */
+.image-lightbox-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overscroll-behavior: contain;
+}
+
+.image-lightbox-modal.is-open {
+  display: flex;
+}
+
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
@@ -2487,14 +2502,23 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   padding: 20px;
 }
 
+.image-lightbox-modal .lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(15, 20, 26, 0.86);
+  padding: 0;
+}
+
 .lightbox-backdrop[hidden] {
   display: none;
 }
 
 .lightbox-dialog {
   position: relative;
-  max-width: min(1000px, 95vw);
-  max-height: 92vh;
+  z-index: 2;
+  max-width: min(1040px, 94vw);
+  max-height: 90vh;
   background: var(--os-paper);
   border: 2px solid var(--os-border);
   border-radius: 12px;
@@ -2517,6 +2541,10 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   border: 2px solid var(--os-border);
   font-weight: 700;
   font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
