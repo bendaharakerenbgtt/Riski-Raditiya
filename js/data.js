@@ -860,7 +860,7 @@ const InLiveIqData = {
       role: "3D Artist & Technical Director",
       tags: ["Blender 3D", "Python Scripting", "Cycles Render", "Motion Ad"],
       heroImage: "assets/projects/indo-nih/poster_1080p.jpg",
-      videoUrl: "assets/projects/indo-nih/commercial_15s.mp4",
+      videoUrl: "assets/projects/indo-nih/luxury_plottwist_v2.mp4",
       gallery: [
         {
           url: "assets/projects/indo-nih/poster_1080p.jpg",
