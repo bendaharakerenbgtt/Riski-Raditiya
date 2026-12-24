@@ -12,7 +12,7 @@
       nav_short_serv: 'Layanan',
       nav_short_contact: 'Kontak',
       sidebar_timeline_title: 'Timeline & Status',
-      sidebar_projects_count: '5 Proyek Nyata',
+      sidebar_projects_count: '6 Proyek Nyata',
       nav_hero: 'hero.tsx — Beranda',
       nav_about: 'about.md — Tentang Saya',
       nav_education: 'education.json — Pendidikan',
@@ -82,6 +82,7 @@
       proj_4_desc: 'Generator surat ormawa dengan live preview A4 & ekspor PDF/DOCX.',
       proj_5_title: 'Wonderland AR (7 Keajaiban Dunia)',
       proj_5_desc: 'Aplikasi edukasi WebAR 3D interaktif lengkap dengan narasi suara, buku pendamping, & kuis.',
+      proj_6_desc: 'Sistem peminjaman inventaris organisasi dengan katalog stok real-time, upload KTM ke Drive, & lacak status.',
       proj_link: 'Lihat Cerita Proyek ↗',
 
       // Skills
@@ -168,7 +169,7 @@
       nav_short_serv: 'Services',
       nav_short_contact: 'Contact',
       sidebar_timeline_title: 'Timeline & Status',
-      sidebar_projects_count: '5 Real Projects',
+      sidebar_projects_count: '6 Real Projects',
       nav_hero: 'hero.tsx — Home',
       nav_about: 'about.md — About Me',
       nav_education: 'education.json — Education',
@@ -238,6 +239,7 @@
       proj_4_desc: 'Student-org letter generator with A4 live preview & PDF/DOCX export.',
       proj_5_title: 'Wonderland AR (7 Wonders of the World)',
       proj_5_desc: 'Interactive 3D WebAR educational app with mascot narration, companion book & quizzes.',
+      proj_6_desc: 'Organization inventory lending system with real-time stock catalog, Drive ID upload & live status tracking.',
       proj_link: 'Explore Project ↗',
 
       // Skills

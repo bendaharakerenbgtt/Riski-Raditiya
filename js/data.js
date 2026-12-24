@@ -793,6 +793,63 @@ const InLiveIqData = {
           }
         ]
       }
+    },
+    {
+      id: "pinjam-imip",
+      title: "PinjamIMIP",
+      subtitle: "Sistem peminjaman inventaris dan alat organisasi berbasis web mobile-first dengan kompresi foto KTM otomatis ke Google Drive dan pelacakan status pengajuan.",
+      category: "Otomasi",
+      logo: "assets/projects/pinjam-imip/logo.png",
+      year: "2026",
+      role: "System Designer & Developer",
+      tags: ["HTML5/CSS3", "JavaScript", "Google Apps Script", "Google Drive", "Vercel"],
+      heroImage: "assets/projects/pinjam-imip/01_katalog_pc.png",
+      gallery: [
+        {
+          url: "assets/projects/pinjam-imip/01_katalog_pc.png",
+          caption: "Halaman katalog inventaris publik PinjamIMIP — pencarian real-time, filter kategori, dan status ketersediaan alat."
+        }
+      ],
+      metrics: [
+        { value: "1-Klik", label: "ACC & Update Stok Otomatis" },
+        { value: "Auto", label: "Kompresi Foto KTM di Browser" },
+        { value: "PWA", label: "Mobile-First & Siap Dipasang" }
+      ],
+      content: {
+        overview: "PinjamIMIP adalah prototipe aplikasi web mobile-first yang dirancang untuk merapikan alur peminjaman inventaris dan alat organisasi di LDK IMIP. Mulai dari katalog ketersediaan barang real-time, formulir peminjaman dengan unggah bukti KTM, sampai pelacakan status dan panel admin logistik.",
+        why: "Sebelumnya peminjaman barang organisasi sering mengandalkan chat manual yang rawan tercecer, bentrok jadwal, dan menyulitkan pengecekan stok aktif. PinjamIMIP dibuat agar peminjam bisa cek alat yang tersedia sendiri, sementara pengurus logistik punya satu dashboard terstruktur untuk menyetujui dan melacak pengembalian.",
+        development: {
+          narrative: "Sistem ini dibangun dengan antarmuka ringan berbasis HTML, CSS, dan JavaScript yang terhubung ke Google Sheets dan Google Drive melalui Google Apps Script sebagai backend tanpa biaya server.",
+          stackReason: "Kombinasi Google Sheets + Apps Script + Drive dipilih supaya organisasi tidak perlu menyewa server bulanan, dan pengurus tetap mudah memantau data barang maupun bukti KTM langsung dari Google Workspace.",
+          struggle: "Tantangan utama ada pada ukuran foto KTM dari kamera HP yang besar dan rawan membuat proses unggah lambat. Solusinya adalah kompresi gambar otomatis langsung di browser sebelum dikirim ke Google Drive.",
+          tradeoffs: [
+            {
+              decision: "Google Sheets & Apps Script sebagai backend",
+              reason: "Gratis, transparan bagi pengurus organisasi, dan mudah dipelihara tanpa biaya VPS."
+            },
+            {
+              decision: "Kompresi foto KTM di sisi klien",
+              reason: "Menghemat kuota peminjam dan mempercepat proses submit formulir dari perangkat mobile."
+            }
+          ]
+        },
+        outcome: {
+          summary: "Seluruh alur utama—katalog publik, pengajuan pinjam, cek status lewat WhatsApp atau ID Pinjam, serta panel admin 1-klik ACC/Tolak/Kembalikan—berhasil dibangun siap pakai. Proyek ini saat ini berstatus prototipe yang belum digunakan secara penuh untuk operasional harian.",
+          features: [
+            "Katalog inventaris interaktif dengan pencarian real-time, filter kategori, dan badge status ketersediaan.",
+            "Formulir peminjaman lengkap dengan validasi jadwal serta kompresi & unggah foto KTM ke Google Drive.",
+            "Halaman Lacak Pengajuan menggunakan Nomor WhatsApp atau ID Pinjam.",
+            "Panel admin logistik dengan aksi 1-klik ACC (otomatis kurangi stok), Tolak, dan Tandai Dikembalikan.",
+            "Tombol WhatsApp otomatis dengan format pesan sesuai status pengajuan.",
+            "Panduan setup database Google Sheets & Drive yang ringkas."
+          ]
+        },
+        reflection: {
+          learnings: "Merancang PinjamIMIP mengasah pemahaman soal alur transaksi inventaris (pinjam, validasi jadwal, pengurangan & pengembalian stok otomatis) sekaligus optimasi media di sisi browser.",
+          tradeoffsLeft: "Karena menggunakan Apps Script publik dengan spreadsheet sebagai database, performa akan lebih cocok untuk skala organisasi kecil-menengah dibanding transaksi tinggi serentak.",
+          futurePlan: "Jika ke depan digunakan aktif, integrasi notifikasi WhatsApp otomatis dan kalender bentrok jadwal visual per barang bisa menjadi peningkatan berikutnya."
+        }
+      }
     }
   ],
 
@@ -828,7 +885,9 @@ function getProjectById(id) {
     'surat': 'universal-surat',
     '7-keajaiban': 'wonderland-ar',
     '7-keajaiban-dunia': 'wonderland-ar',
-    'wonderland': 'wonderland-ar'
+    'wonderland': 'wonderland-ar',
+    'pinjamip': 'pinjam-imip',
+    'pinjam': 'pinjam-imip'
   };
 
   const targetId = aliasMap[cleanId] || cleanId;
