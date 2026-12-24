@@ -30,6 +30,33 @@
     '#kontak': 'win-contact'
   };
 
+  const WALLPAPERS = [
+    { key: 'sage', label: 'Sage Hills' },
+    { key: 'sunset', label: 'Warm Sunset' },
+    { key: 'sky', label: 'Daylight Sky' },
+    { key: 'midnight', label: 'Midnight Slate' }
+  ];
+
+  function applyWallpaper(key) {
+    const found = WALLPAPERS.find((w) => w.key === key) || WALLPAPERS[0];
+    document.body.setAttribute('data-wallpaper', found.key);
+    const btn = document.getElementById('ctx-cycle-wallpaper');
+    if (btn) {
+      btn.textContent = `Ganti Wallpaper: ${found.label}`;
+    }
+    try {
+      localStorage.setItem('riskios_wallpaper', found.key);
+    } catch (e) {}
+  }
+
+  function cycleWallpaper() {
+    hideContextMenu();
+    const cur = document.body.getAttribute('data-wallpaper') || WALLPAPERS[0].key;
+    const idx = WALLPAPERS.findIndex((w) => w.key === cur);
+    const next = WALLPAPERS[(idx + 1) % WALLPAPERS.length];
+    applyWallpaper(next.key);
+  }
+
   const DEFAULT_LAYOUT = {
     'win-projects': { left: 124, top: 54, width: 650, height: 575, open: true },
     'win-about': { left: 794, top: 54, width: 495, height: 575, open: true },
@@ -596,6 +623,7 @@
 
       document.getElementById('ctx-align-icons')?.addEventListener('click', alignDesktopIcons);
       document.getElementById('ctx-reset-layout')?.addEventListener('click', resetDesktopLayout);
+      document.getElementById('ctx-cycle-wallpaper')?.addEventListener('click', cycleWallpaper);
       document.getElementById('ctx-toggle-lang')?.addEventListener('click', () => {
         hideContextMenu();
         const target = getActiveLang() === 'id' ? 'en' : 'id';
@@ -781,6 +809,13 @@
   document.addEventListener('DOMContentLoaded', () => {
     updateClock();
     window.setInterval(updateClock, 15000);
+
+    try {
+      const savedWp = localStorage.getItem('riskios_wallpaper');
+      applyWallpaper(savedWp || WALLPAPERS[0].key);
+    } catch (e) {
+      applyWallpaper(WALLPAPERS[0].key);
+    }
 
     // Wire desktop icon behaviors before generic open triggers so single-click selects on desktop
     if (document.querySelector('.os-desktop-icons')) {

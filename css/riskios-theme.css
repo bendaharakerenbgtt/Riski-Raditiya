@@ -126,6 +126,30 @@ a {
   pointer-events: none;
 }
 
+body[data-wallpaper="sunset"] .os-wallpaper {
+  background-color: #FDE6D2;
+  background-image:
+    radial-gradient(ellipse at 20% 25%, rgba(255, 248, 236, 0.9) 0%, transparent 50%),
+    radial-gradient(ellipse at 82% 18%, rgba(251, 191, 146, 0.72) 0%, transparent 48%),
+    linear-gradient(170deg, #FEF3E2 0%, #F7C7A5 48%, #D99B9B 100%);
+}
+
+body[data-wallpaper="sky"] .os-wallpaper {
+  background-color: #DBEAFE;
+  background-image:
+    radial-gradient(ellipse at 72% 20%, rgba(255, 255, 255, 0.88) 0%, transparent 46%),
+    radial-gradient(ellipse at 22% 72%, rgba(191, 219, 254, 0.75) 0%, transparent 52%),
+    linear-gradient(175deg, #EFF6FF 0%, #BFDBFE 52%, #93C5FD 100%);
+}
+
+body[data-wallpaper="midnight"] .os-wallpaper {
+  background-color: #0F172A;
+  background-image:
+    radial-gradient(ellipse at 78% 22%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+    radial-gradient(ellipse at 18% 78%, rgba(45, 212, 191, 0.16) 0%, transparent 48%),
+    linear-gradient(165deg, #0F172A 0%, #1E293B 55%, #134E4A 100%);
+}
+
 /* ==========================================================================
    Top Menu Bar (Desktop)
    ========================================================================== */
@@ -135,7 +159,7 @@ a {
   left: 0;
   right: 0;
   height: var(--os-topbar-h);
-  z-index: 500;
+  z-index: 600;
   background: var(--os-paper);
   border-bottom: 2px solid var(--os-border);
   display: flex;
@@ -506,13 +530,15 @@ a {
   left: 0 !important;
   width: 100vw !important;
   max-width: 100vw !important;
-  height: calc(100vh - var(--os-topbar-h) - var(--os-dock-h) - 24px) !important;
-  max-height: calc(100vh - var(--os-topbar-h) - var(--os-dock-h) - 24px) !important;
+  height: calc(100vh - var(--os-topbar-h)) !important;
+  max-height: calc(100vh - var(--os-topbar-h)) !important;
   border-radius: 0;
   border-left: 0;
   border-right: 0;
+  border-bottom: 0;
   box-shadow: none;
   transform: none !important;
+  z-index: 560 !important;
 }
 
 .os-window-bar {
@@ -555,16 +581,23 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 0;
   transition: transform 0.1s ease;
   color: #1A1F24;
 }
 
 .os-dot-sym {
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
   opacity: 0;
   transition: opacity 0.1s ease;
+}
+
+.os-dot-sym svg {
+  display: block;
 }
 
 .os-traffic-lights:hover .os-dot-sym,
