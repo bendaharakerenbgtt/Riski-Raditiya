@@ -129,24 +129,24 @@ a {
 body[data-wallpaper="sunset"] .os-wallpaper {
   background-color: #FDE6D2;
   background-image:
-    radial-gradient(ellipse at 20% 25%, rgba(255, 248, 236, 0.9) 0%, transparent 50%),
-    radial-gradient(ellipse at 82% 18%, rgba(251, 191, 146, 0.72) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(250, 240, 230, 0.16) 0%, rgba(250, 240, 230, 0.06) 55%, rgba(26, 31, 36, 0.14) 100%),
+    url('../assets/os/wallpaper-sunset.jpg'),
     linear-gradient(170deg, #FEF3E2 0%, #F7C7A5 48%, #D99B9B 100%);
 }
 
 body[data-wallpaper="sky"] .os-wallpaper {
   background-color: #DBEAFE;
   background-image:
-    radial-gradient(ellipse at 72% 20%, rgba(255, 255, 255, 0.88) 0%, transparent 46%),
-    radial-gradient(ellipse at 22% 72%, rgba(191, 219, 254, 0.75) 0%, transparent 52%),
+    linear-gradient(180deg, rgba(248, 250, 252, 0.18) 0%, rgba(248, 250, 252, 0.06) 55%, rgba(26, 31, 36, 0.12) 100%),
+    url('../assets/os/wallpaper-sky.jpg'),
     linear-gradient(175deg, #EFF6FF 0%, #BFDBFE 52%, #93C5FD 100%);
 }
 
 body[data-wallpaper="midnight"] .os-wallpaper {
   background-color: #0F172A;
   background-image:
-    radial-gradient(ellipse at 78% 22%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
-    radial-gradient(ellipse at 18% 78%, rgba(45, 212, 191, 0.16) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.04) 55%, rgba(15, 23, 42, 0.2) 100%),
+    url('../assets/os/wallpaper-midnight.jpg'),
     linear-gradient(165deg, #0F172A 0%, #1E293B 55%, #134E4A 100%);
 }
 
