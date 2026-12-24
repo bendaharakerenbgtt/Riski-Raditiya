@@ -850,6 +850,117 @@ const InLiveIqData = {
           futurePlan: "Jika ke depan digunakan aktif, integrasi notifikasi WhatsApp otomatis dan kalender bentrok jadwal visual per barang bisa menjadi peningkatan berikutnya."
         }
       }
+    },
+    {
+      id: "indo-nih-3d",
+      title: "Indo Nih — 3D Product Commercial",
+      subtitle: "Visualisasi 3D produk minuman, studio lighting Cycles, dan animasi iklan komersial 15 detik yang dibangun dengan Blender dan Python scripting.",
+      category: "3D & AR",
+      year: "2026",
+      role: "3D Artist & Technical Director",
+      tags: ["Blender 3D", "Python Scripting", "Cycles Render", "Motion Ad"],
+      heroImage: "assets/projects/indo-nih/poster_1080p.jpg",
+      videoUrl: "assets/projects/indo-nih/commercial_15s.mp4",
+      gallery: [
+        {
+          url: "assets/projects/indo-nih/poster_1080p.jpg",
+          caption: "Render poster 1080p Indo Nih — komposisi produk botol & studio lighting dramatis di Blender Cycles."
+        }
+      ],
+      metrics: [
+        { value: "1080p", label: "Render Poster Produk Studio" },
+        { value: "15 dtk", label: "Video Iklan Komersial 720p" },
+        { value: "Python", label: "Otomasi Scene & Kamera Blender" }
+      ],
+      content: {
+        overview: "Indo Nih adalah proyek eksplorasi 3D product visualization dan iklan komersial singkat yang dibuat menggunakan Blender dengan bantuan Python scripting untuk membangun panggung, pencahayaan, dan pergerakan kamera secara terprogram.",
+        why: "Sebagai mahasiswa Teknologi Rekayasa Multimedia, aku ingin memahami alur produksi iklan produk 3D dari nol—mulai dari modeling botol dan tekstur label, pengaturan pencahayaan studio, sampai rendering animasi komersial yang sinkron dengan ritme audio.",
+        development: {
+          narrative: "Scene dibangun di Blender melalui kombinasi modeling manual dan script Python (membangun stage, material, keyframe kamera, serta komposisi poster) sehingga iterasi sudut pandang dan variasi iklan bisa diuji dengan cepat.",
+          stackReason: "Blender Cycles dipilih karena hasil refleksi kaca/cairan dan bayangan studio yang realistis, sementara Python API membantu otomasi setup berulang.",
+          struggle: "Tantangan terbesar ada pada keterbatasan performa laptop saat merender animasi dengan material transparan dan pencahayaan kompleks. Solusinya adalah mengoptimasi sample count, resolusi animasi 720p untuk video 15 detik, dan mempertahankan 1080p penuh untuk poster showcase.",
+          tradeoffs: [
+            {
+              decision: "Render poster 1080p + video iklan 720p (15 detik)",
+              reason: "Menjaga waktu render tetap masuk akal di laptop tanpa mengorbankan ketajaman visual utama."
+            },
+            {
+              decision: "Scripting Python untuk staging & animasi",
+              reason: "Memudahkan eksperimen ulang komposisi kamera dan durasi scene secara presisi."
+            }
+          ]
+        },
+        outcome: {
+          summary: "Menghasilkan poster showcase 1080p berkualitas studio dan video iklan komersial 15 detik siap tayang yang memperlihatkan perpaduan 3D modeling, texturing, lighting, dan motion storytelling.",
+          features: [
+            "Model 3D botol & kemasan produk lengkap dengan label kustom dan material PBR.",
+            "Setup pencahayaan studio dramatis dan komposisi panggung iklan.",
+            "Animasi iklan komersial 15 detik dengan pergerakan kamera dinamis.",
+            "Pipeline semi-otomatis berbasis Python scripting di Blender."
+          ]
+        },
+        reflection: {
+          learnings: "Proyek ini memperkuat pemahaman tentang hubungan antara material, pencahayaan, komposisi kamera, dan efisiensi waktu render dalam produksi multimedia 3D.",
+          tradeoffsLeft: "Beberapa detail simulasi cairan dan partikel disederhanakan agar tetap realistis dirender pada perangkat lokal.",
+          futurePlan: "Eksplorasi lanjutan ke integrasi audio foley lebih detail dan ekspor aset ringan untuk WebGL/WebAR."
+        }
+      }
+    },
+    {
+      id: "cluster-32-serpens",
+      title: "Cluster 32 Serpens",
+      subtitle: "Microsite web interaktif bertema rasi bintang Serpens sebagai hadiah penutup PKKMB Polimedia, lengkap dengan kanvas langit malam dan musik ambient.",
+      category: "Web App",
+      year: "2026",
+      role: "Creator & Frontend Developer",
+      tags: ["HTML5 Canvas", "Vanilla JS", "CSS3", "Web Audio"],
+      heroImage: "assets/projects/32serpens/01_constellation_pc.png",
+      githubUrl: "https://github.com/bendaharakerenbgtt/32Serpens-copy",
+      demoUrl: "https://bendaharakerenbgtt.github.io/32Serpens-copy/",
+      gallery: [
+        {
+          url: "assets/projects/32serpens/01_constellation_pc.png",
+          caption: "Tampilan rasi bintang interaktif Cluster 32 Serpens dengan 27 titik bintang yang dapat dijelajahi."
+        }
+      ],
+      metrics: [
+        { value: "27", label: "Titik Bintang Interaktif" },
+        { value: "Canvas", label: "Animasi Langit Malam Ringan" },
+        { value: "Audio", label: "Musik Ambient & Kontrol Mute" }
+      ],
+      content: {
+        overview: "Cluster 32 Serpens adalah microsite storytelling interaktif yang kubuat sebagai kenang-kenangan penutup PKKMB untuk mahasiswa baru Cluster 32 (Serpens). Pengunjung diajak melewati kutipan pembuka menuju peta rasi bintang interaktif dengan iringan musik ambient. Versi publik ini (32Serpens-copy) menggunakan data demo anonim untuk menjaga privasi peserta.",
+        why: "Daripada sekadar mengirim pesan perpisahan panjang di grup chat, aku ingin membuat pengalaman digital kecil yang personal, tenang, dan berkesan bagi teman-teman baru yang baru memulai perjalanan kuliah.",
+        development: {
+          narrative: "Dibangun sepenuhnya dengan HTML5 Canvas, CSS3, dan Vanilla JavaScript tanpa framework berat agar bisa langsung dibuka mulus dari HP masing-masing peserta.",
+          stackReason: "Canvas 2D jauh lebih ringan dibanding WebGL untuk efek bintang berkelap-kelip dan garis rasi interaktif, sehingga baterai dan performa HP tetap aman.",
+          struggle: "Menyelaraskan posisi teks cerita di atas/bawah rasi bintang agar tetap proporsional di berbagai rasio layar HP dan laptop, sekaligus menangani kebijakan autoplay audio browser.",
+          tradeoffs: [
+            {
+              decision: "Versi demo anonim di repositori publik",
+              reason: "Menampilkan teknis visual & interaksi secara terbuka tanpa mempublikasikan nama asli, pesan personal, atau foto dokumentasi peserta."
+            },
+            {
+              decision: "Pure HTML5 Canvas & Vanilla JS",
+              reason: "Loading sangat cepat dan mudah di-deploy statis di GitHub Pages."
+            }
+          ]
+        },
+        outcome: {
+          summary: "Microsite berhasil selesai tepat waktu dan dibagikan sebagai penutup rangkaian PKKMB. Kini versi showcase publik tersedia di GitHub lengkap dengan 27 bintang demo interaktif.",
+          features: [
+            "Kanvas langit malam interaktif dengan 27 bintang rasi Serpens.",
+            "Alur cerita bertahap dengan efek typewriter dan transisi halus.",
+            "Kontrol musik ambient (mute/unmute) di pojok kanan atas.",
+            "Versi repositori publik yang sudah dibersihkan dari data pribadi peserta."
+          ]
+        },
+        reflection: {
+          learnings: "Belajar bahwa karya web yang sederhana tapi punya arah visual & cerita yang kuat sering kali jauh lebih berkesan dibanding halaman penuh fitur rumit.",
+          tradeoffsLeft: "Efek partikel langit dibatasi agar tetap stabil di perangkat mobile dengan spesifikasi menengah.",
+          futurePlan: "Menjadikan template storytelling rasi bintang ini modular agar mudah dipakai ulang untuk event komunitas atau perayaan kelulusan lain."
+        }
+      }
     }
   ],
 
@@ -887,7 +998,11 @@ function getProjectById(id) {
     '7-keajaiban-dunia': 'wonderland-ar',
     'wonderland': 'wonderland-ar',
     'pinjamip': 'pinjam-imip',
-    'pinjam': 'pinjam-imip'
+    'pinjam': 'pinjam-imip',
+    'indo-nih': 'indo-nih-3d',
+    'botol': 'indo-nih-3d',
+    '32serpens': 'cluster-32-serpens',
+    'serpens': 'cluster-32-serpens'
   };
 
   const targetId = aliasMap[cleanId] || cleanId;
