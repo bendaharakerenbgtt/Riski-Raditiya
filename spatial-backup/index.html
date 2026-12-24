@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riski Raditiya — Creative Technologist, Web &amp; Spatial AR</title>
+  <meta name="description" content="Portofolio Riski Raditiya — Mahasiswa D4 Teknologi Rekayasa Multimedia Polimedia. Membangun aplikasi web, otomasi dokumen, dan WebAR 3D.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bendaharakerenbgtt.github.io/Riski-Raditiya/">
+  <meta property="og:title" content="Riski Raditiya — Minimalist Spatial 3D Portfolio">
+  <meta property="og:description" content="Creative Technologist — Web &amp; Spatial AR. 5 proyek nyata, siap magang IT &amp; kolaborasi proyek.">
+  <meta property="og:image" content="https://bendaharakerenbgtt.github.io/Riski-Raditiya/assets/images/hero-riski-dark.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/spatial-theme.css?v=sp1">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%2309090D%22 stroke=%22%2338BDF8%22 stroke-width=%224%22/><text x=%2250%25%22 y=%2266%25%22 font-family=%22monospace%22 font-size=%2244%22 font-weight=%22bold%22 fill=%22%23F8FAFC%22 text-anchor=%22middle%22>RR</text></svg>">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Architectural Top Nav -->
+  <header class="sp-nav" role="banner">
+    <div class="sp-nav-inner">
+      <a href="#hero" class="sp-brand" aria-label="Beranda Riski Raditiya">
+        <span class="sp-brand-mark">RR</span>
+        <span>Riski Raditiya</span>
+      </a>
+
+      <div class="sp-nav-right">
+        <nav aria-label="Navigasi Utama">
+          <ul class="sp-nav-links">
+            <li><a href="#projects" data-i18n="nav_short_proj">Karya</a></li>
+            <li><a href="#about" data-i18n="nav_short_about">Tentang</a></li>
+            <li><a href="#services" data-i18n="nav_short_serv">Layanan</a></li>
+            <li><a href="#contact" data-i18n="nav_short_contact">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <div class="sp-nav-controls">
+          <div class="lang-pill" role="group" aria-label="Pilih Bahasa">
+            <button type="button" class="lang-opt active" data-lang="id">ID</button>
+            <button type="button" class="lang-opt" data-lang="en">EN</button>
+          </div>
+          <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" class="sp-nav-cv" data-cv-link>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="hero_cv_cta">CV</span>
+          </a>
+          <button type="button" class="sp-menu-btn" id="sp-menu-toggle" aria-label="Buka Menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sp-mobile-drawer" id="sp-mobile-drawer" aria-label="Navigasi Mobile">
+    <a href="#projects" data-i18n="nav_short_proj">Karya</a>
+    <a href="#about" data-i18n="nav_short_about">Tentang</a>
+    <a href="#services" data-i18n="nav_short_serv">Layanan</a>
+    <a href="#contact" data-i18n="nav_short_contact">Kontak</a>
+  </nav>
+
+  <main>
+    <!-- 1. HERO — MINIMALIST SPATIAL 3D (THREE.JS INTERACTIVE SCULPTURE) -->
+    <section class="sp-hero" id="hero">
+      <div class="sp-hero-main">
+        <div>
+          <div class="sp-hero-kicker">
+            <span class="sp-dot"></span>
+            <span data-i18n="hero_badge_open">Terbuka untuk Magang &amp; Kolaborasi</span>
+          </div>
+
+          <h1 class="sp-hero-title">
+            RISKI<br>RADITIYA
+          </h1>
+
+          <div class="sp-hero-role">
+            <span id="hero-typewriter-text">Creative Technologist — Web &amp; Spatial AR</span>
+            <span class="sp-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="sp-hero-desc" data-i18n="hero_desc_1">
+            Mahasiswa D4 Teknologi Rekayasa Multimedia Polimedia — membangun aplikasi web, sistem otomasi, dan WebAR 3D yang benar-benar dipakai.
+          </p>
+
+          <div class="sp-hero-cta">
+            <a href="#projects" class="sp-btn sp-btn--primary">
+              <span data-i18n="hero_cta">Lihat Karya</span> ↓
+            </a>
+            <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" class="sp-btn sp-btn--ghost" id="hero-cv-download-btn" data-cv-link>
+              <span data-i18n="hero_cv_cta">Unduh CV</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Three.js Sculpture -->
+        <div class="sp-3d-stage">
+          <div class="sp-3d-canvas-wrap" id="spatial-3d-canvas-wrap" aria-label="Objek 3D interaktif Three.js — seret untuk memutar"></div>
+          <div class="sp-3d-controls">
+            <div class="sp-mode-group" role="group" aria-label="Mode Material 3D">
+              <button type="button" class="sp-mode-btn active" data-3d-mode="crystal">CRYSTAL</button>
+              <button type="button" class="sp-mode-btn" data-3d-mode="chrome">CHROME</button>
+              <button type="button" class="sp-mode-btn" data-3d-mode="wire">WIRE</button>
+            </div>
+            <span class="sp-drag-hint">↻ Drag to orbit</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Telemetry Strip -->
+      <div class="sp-telemetry">
+        <div class="sp-telemetry-inner">
+          <span>LAT -6.40 / LON 106.79 &nbsp;•&nbsp; <strong>DEPOK, ID</strong></span>
+          <span>05 PROJECTS &nbsp;/&nbsp; GPA 3.60 &nbsp;/&nbsp; <strong>THREE.JS + NEXT.JS</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SELECTED WORK — ARCHITECTURAL BENTO GRID -->
+    <section class="sp-section" id="projects">
+      <div class="container">
+        <div class="sp-section-head reveal-sp">
+          <div>
+            <span class="sp-index-label">01 // Selected Work</span>
+            <h2 class="sp-section-title" data-i18n="proj_title">Karya &amp; Proyek</h2>
+          </div>
+          <p class="sp-section-sub" data-i18n="proj_subtitle">
+            Klik kartu mana pun untuk membaca studi kasus lengkap dari masalah hingga hasil akhirnya.
+          </p>
+        </div>
+
+        <div class="sp-filter-row reveal-sp" role="tablist" aria-label="Filter Kategori Proyek">
+          <button type="button" class="sp-filter-btn active" data-filter="all">All (5)</button>
+          <button type="button" class="sp-filter-btn" data-filter="webapp">Web App</button>
+          <button type="button" class="sp-filter-btn" data-filter="automation">Automation</button>
+          <button type="button" class="sp-filter-btn" data-filter="webar">WebAR 3D</button>
+        </div>
+
+        <div class="sp-work-grid reveal-sp">
+          <!-- Flagship: Wonderland AR -->
+          <article class="sp-card is-flagship" data-cat="webar" onclick="window.location.href='project-detail.html?id=wonderland-ar'">
+            <div class="sp-card-media">
+              <span class="sp-card-tag">01 // Flagship • WebAR 3D</span>
+              <img src="assets/projects/wonderland-ar/book_cover.png" alt="Cover Buku Wonderland AR 7 Keajaiban Dunia" loading="lazy" style="object-position: center 22%;">
+            </div>
+            <div class="sp-card-body">
+              <div class="sp-card-title-row">
+                <img src="assets/projects/wonderland-ar/logo.png" alt="Logo Wonderland AR" class="sp-card-logo" loading="lazy">
+                <h3 class="sp-card-title" data-i18n="proj_5_title">Wonderland AR (7 Keajaiban Dunia)</h3>
+              </div>
+              <p class="sp-card-desc" data-i18n="proj_5_desc">Aplikasi edukasi WebAR 3D interaktif lengkap dengan narasi suara, buku pendamping, &amp; kuis.</p>
+              <div class="sp-card-foot">
+                <div class="sp-chips">
+                  <span class="sp-chip">React 19</span>
+                  <span class="sp-chip">Three.js</span>
+                  <span class="sp-chip">MindAR</span>
+                </div>
+                <a href="project-detail.html?id=wonderland-ar" class="sp-card-link" onclick="event.stopPropagation();" data-i18n="proj_link">Case Study ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- SoleCare -->
+          <article class="sp-card" data-cat="webapp" onclick="window.location.href='project-detail.html?id=solecare'">
+            <div class="sp-card-media">
+              <span class="sp-card-tag">02 // Web App</span>
+              <img src="assets/projects/solecare/01_beranda_pc.png" alt="Tampilan Aplikasi SoleCare" loading="lazy">
+            </div>
+            <div class="sp-card-body">
+              <div class="sp-card-title-row">
+                <img src="assets/projects/solecare/logo.jpg" alt="Logo SoleCare" class="sp-card-logo" loading="lazy">
+                <h3 class="sp-card-title">SoleCare</h3>
+              </div>
+              <p class="sp-card-desc" data-i18n="proj_1_desc">Aplikasi manajemen laundry sepatu dengan tracking resi &amp; cetak nota PDF otomatis.</p>
+              <div class="sp-card-foot">
+                <div class="sp-chips">
+                  <span class="sp-chip">React 18</span>
+                  <span class="sp-chip">jsPDF</span>
+                  <span class="sp-chip">Sheets</span>
+                </div>
+                <a href="project-detail.html?id=solecare" class="sp-card-link" onclick="event.stopPropagation();" data-i18n="proj_link">Case Study ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Web Polimedia Fasilitas -->
+          <article class="sp-card" data-cat="webapp" onclick="window.location.href='project-detail.html?id=polimedia-fasilitas'">
+            <div class="sp-card-media">
+              <span class="sp-card-tag">03 // Campus Portal</span>
+              <img src="assets/projects/polimedia-fasilitas/01_landing_pc.png" alt="Beranda Web Polimedia Fasilitas" loading="lazy">
+            </div>
+            <div class="sp-card-body">
+              <div class="sp-card-title-row">
+                <img src="assets/projects/polimedia-fasilitas/logo.svg" alt="Logo Polimedia Fasilitas" class="sp-card-logo" loading="lazy">
+                <h3 class="sp-card-title" data-i18n="proj_3_title">Web Polimedia Fasilitas</h3>
+              </div>
+              <p class="sp-card-desc" data-i18n="proj_3_desc">Platform peminjaman ruang kampus dengan alur persetujuan berjenjang.</p>
+              <div class="sp-card-foot">
+                <div class="sp-chips">
+                  <span class="sp-chip">Next.js 16</span>
+                  <span class="sp-chip">PostgreSQL</span>
+                  <span class="sp-chip">Zod</span>
+                </div>
+                <a href="project-detail.html?id=polimedia-fasilitas" class="sp-card-link" onclick="event.stopPropagation();" data-i18n="proj_link">Case Study ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dana IMIP -->
+          <article class="sp-card" data-cat="automation" onclick="window.location.href='project-detail.html?id=bendahara-2026'">
+            <div class="sp-card-media">
+              <span class="sp-card-tag">04 // Automation</span>
+              <img src="assets/projects/dana-imip/01_dashboard_pc.png" alt="Dashboard Keuangan Dana IMIP" loading="lazy">
+            </div>
+            <div class="sp-card-body">
+              <div class="sp-card-title-row">
+                <img src="assets/projects/dana-imip/logo.png" alt="Logo Dana IMIP" class="sp-card-logo" loading="lazy">
+                <h3 class="sp-card-title">Dana IMIP</h3>
+              </div>
+              <p class="sp-card-desc" data-i18n="proj_2_desc">Sistem kas &amp; laporan keuangan otomatis untuk organisasi LDK IMIP.</p>
+              <div class="sp-card-foot">
+                <div class="sp-chips">
+                  <span class="sp-chip">HTML/JS</span>
+                  <span class="sp-chip">Apps Script</span>
+                  <span class="sp-chip">Sheets</span>
+                </div>
+                <a href="project-detail.html?id=bendahara-2026" class="sp-card-link" onclick="event.stopPropagation();" data-i18n="proj_link">Case Study ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- GenSurat -->
+          <article class="sp-card" data-cat="automation" onclick="window.location.href='project-detail.html?id=universal-surat'">
+            <div class="sp-card-media">
+              <span class="sp-card-tag">05 // Document PWA</span>
+              <img src="assets/projects/gensurat/01_editor_spz_pc.png" alt="Editor Live Preview GenSurat" loading="lazy">
+            </div>
+            <div class="sp-card-body">
+              <div class="sp-card-title-row">
+                <img src="assets/projects/gensurat/logo.png" alt="Logo GenSurat" class="sp-card-logo" loading="lazy">
+                <h3 class="sp-card-title">GenSurat</h3>
+              </div>
+              <p class="sp-card-desc" data-i18n="proj_4_desc">Generator surat ormawa dengan live preview A4 &amp; ekspor PDF/DOCX.</p>
+              <div class="sp-card-foot">
+                <div class="sp-chips">
+                  <span class="sp-chip">HTML5/CSS3</span>
+                  <span class="sp-chip">JavaScript</span>
+                  <span class="sp-chip">PWA</span>
+                </div>
+                <a href="project-detail.html?id=universal-surat" class="sp-card-link" onclick="event.stopPropagation();" data-i18n="proj_link">Case Study ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT, TRACK RECORD & STACK (Single Seamless Portrait) -->
+    <section class="sp-section" id="about">
+      <div class="container">
+        <div class="sp-section-head reveal-sp">
+          <div>
+            <span class="sp-index-label">02 // Profile &amp; Stack</span>
+            <h2 class="sp-section-title" data-i18n="about_title">Tentang &amp; Keahlian</h2>
+          </div>
+          <p class="sp-section-sub" data-i18n="about_subtitle">Selalu Ada Hal Baru untuk Dipelajari.</p>
+        </div>
+
+        <div class="sp-about-grid reveal-sp">
+          <!-- Single Portrait Card -->
+          <div class="sp-profile-card">
+            <div class="sp-profile-photo-wrap">
+              <img src="assets/images/hero-riski-dark.jpg" alt="Riski Raditiya mengenakan jas almamater Polimedia" loading="lazy">
+            </div>
+            <div class="sp-profile-body">
+              <h3 class="sp-profile-lead" data-i18n="about_who_lead">Aku membangun produk digital dari rasa penasaran — dari ide mentah sampai benar-benar dipakai.</h3>
+              <p class="sp-profile-text" data-i18n="about_p2">
+                Mahasiswa D4 Teknologi Rekayasa Multimedia yang senang mengulik cara kerja sistem, merancang solusi nyata, dan membagikan apa yang dipelajari lewat karya digital.
+              </p>
+              <blockquote class="sp-quote" data-i18n="about_quote">
+                Tetap penasaran. Pahami lebih dalam. Bangun dengan niat. Terus bertumbuh. Bagikan yang dipelajari.
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Experience/Education + Stack -->
+          <div>
+            <div class="sp-tabs" role="tablist">
+              <button type="button" class="sp-tab-btn active" data-tab="exp">Organisasi &amp; Pengalaman</button>
+              <button type="button" class="sp-tab-btn" data-tab="edu">Pendidikan</button>
+            </div>
+
+            <div class="sp-tab-panel active" id="sp-panel-exp">
+              <div class="sp-tl-row">
+                <div>
+                  <strong>Kepala Departemen Bendahara</strong>
+                  <span>LDK IMIP Polimedia — Kelola kas &amp; sistem Dana IMIP</span>
+                </div>
+                <span class="sp-tl-year">2026 – Skrg</span>
+              </div>
+              <div class="sp-tl-row">
+                <div>
+                  <strong>Mentor Mahasiswa Baru</strong>
+                  <span>PKKMB Politeknik Negeri Media Kreatif</span>
+                </div>
+                <span class="sp-tl-year">2025 &amp; 2026</span>
+              </div>
+              <div class="sp-tl-row">
+                <div>
+                  <strong>PJ Lomba Badminton (Divisi Acara)</strong>
+                  <span>Olimpiade Polimedia</span>
+                </div>
+                <span class="sp-tl-year">2025</span>
+              </div>
+              <div class="sp-tl-row">
+                <div>
+                  <strong>Anggota Divisi Kaderisasi</strong>
+                  <span>LDK IMIP Polimedia</span>
+                </div>
+                <span class="sp-tl-year">2025</span>
+              </div>
+              <div class="sp-tl-row">
+                <div>
+                  <strong>PKL Store Display &amp; Sales Promotion</strong>
+                  <span>Ramayana (3 Bulan)</span>
+                </div>
+                <span class="sp-tl-year">2023</span>
+              </div>
+            </div>
+
+            <div class="sp-tab-panel" id="sp-panel-edu">
+              <div class="sp-tl-row">
+                <div>
+                  <strong data-i18n="edu_1_degree">D4 Teknologi Rekayasa Multimedia</strong>
+                  <span data-i18n="edu_1_inst">Politeknik Negeri Media Kreatif (Polimedia) • IPK 3.60 / 4.00</span>
+                </div>
+                <span class="sp-tl-year">2024 – Skrg</span>
+              </div>
+              <div class="sp-tl-row">
+                <div>
+                  <strong data-i18n="edu_2_degree">Bisnis Daring dan Pemasaran (BDP)</strong>
+                  <span data-i18n="edu_2_inst">SMK Perintis 1 Depok</span>
+                </div>
+                <span class="sp-tl-year">2021 – 2024</span>
+              </div>
+            </div>
+
+            <div class="sp-stack-box">
+              <h3 data-i18n="skills_title">Tech Stack &amp; Capabilities</h3>
+              <div class="sp-stack-grid">
+                <span class="sp-stack-pill">React 19</span>
+                <span class="sp-stack-pill">Next.js 16</span>
+                <span class="sp-stack-pill">TypeScript</span>
+                <span class="sp-stack-pill">JavaScript</span>
+                <span class="sp-stack-pill">Tailwind CSS</span>
+                <span class="sp-stack-pill">PostgreSQL</span>
+                <span class="sp-stack-pill">Zod</span>
+                <span class="sp-stack-pill">Three.js / WebAR</span>
+                <span class="sp-stack-pill">Apps Script</span>
+                <span class="sp-stack-pill">Figma &amp; Canva</span>
+                <span class="sp-stack-pill">Git &amp; GitHub</span>
+                <span class="sp-stack-pill">AI &amp; MCP</span>
+              </div>
+
+              <div class="sp-meters">
+                <div>
+                  <div class="sp-meter-label"><span data-i18n="skill_3">AI-Assisted Web Development</span><span>90%</span></div>
+                  <div class="sp-meter-track"><div class="sp-meter-fill" style="width:90%"></div></div>
+                </div>
+                <div>
+                  <div class="sp-meter-label"><span data-i18n="skill_1">Perancangan Sistem &amp; Alur Bisnis</span><span>88%</span></div>
+                  <div class="sp-meter-track"><div class="sp-meter-fill" style="width:88%"></div></div>
+                </div>
+                <div>
+                  <div class="sp-meter-label"><span data-i18n="skill_4">Google Workspace &amp; Otomasi Data</span><span>86%</span></div>
+                  <div class="sp-meter-track"><div class="sp-meter-fill" style="width:86%"></div></div>
+                </div>
+                <div>
+                  <div class="sp-meter-label"><span data-i18n="skill_2">UI/UX &amp; Antarmuka Web</span><span>85%</span></div>
+                  <div class="sp-meter-track"><div class="sp-meter-fill" style="width:85%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES — HAIRLINE GLASS SPEC CARDS -->
+    <section class="sp-section" id="services">
+      <div class="container">
+        <div class="sp-section-head reveal-sp">
+          <div>
+            <span class="sp-index-label">03 // Services</span>
+            <h2 class="sp-section-title" data-i18n="serv_title">Tiga Cara Kerja Sama</h2>
+          </div>
+          <p class="sp-section-sub" data-i18n="serv_subtitle">
+            Harga ramah untuk UMKM, organisasi, dan proyek personal dengan ketentuan jelas sejak awal.
+          </p>
+        </div>
+
+        <div class="sp-services-grid reveal-sp">
+          <article class="sp-plan">
+            <div class="sp-plan-code">01 // SINGLE_PAGE</div>
+            <h3 class="sp-plan-name">Single Page</h3>
+            <p class="sp-plan-desc" data-i18n="serv_1_desc">Landing page menarik &amp; informatif untuk produk, bisnis, acara, atau layananmu.</p>
+            <div class="sp-plan-price">
+              <span class="sp-plan-prefix" data-i18n="serv_1_prefix">Mulai dari</span>
+              <span class="sp-plan-amount">Rp 100.000</span>
+            </div>
+            <ul class="sp-plan-list">
+              <li data-i18n="serv_1_f1">Satu halaman lengkap responsif untuk HP &amp; laptop.</li>
+              <li data-i18n="serv_1_f2">Estimasi pengerjaan 1–2 minggu.</li>
+              <li data-i18n="serv_1_f3">Optimasi performa, SEO dasar &amp; Open Graph.</li>
+              <li data-i18n="serv_1_f4">Tombol CTA ke WhatsApp, email, atau formulir.</li>
+              <li data-i18n="serv_1_f5">Garansi perbaikan bug 30 hari setelah rilis.</li>
+            </ul>
+            <a href="#contact" class="sp-plan-cta" data-i18n="serv_1_cta">Mulai Single Page ↗</a>
+          </article>
+
+          <article class="sp-plan is-featured">
+            <span class="sp-plan-badge" data-i18n="serv_2_badge">Paling Diminati</span>
+            <div class="sp-plan-code">02 // FULL_BUILD</div>
+            <h3 class="sp-plan-name">Full Build</h3>
+            <p class="sp-plan-desc" data-i18n="serv_2_desc">Website multi-halaman atau aplikasi web dengan fitur dan alur kerja khusus.</p>
+            <div class="sp-plan-price">
+              <span class="sp-plan-prefix" data-i18n="serv_2_prefix">Mulai dari</span>
+              <span class="sp-plan-amount">Rp 550.000</span>
+            </div>
+            <ul class="sp-plan-list">
+              <li data-i18n="serv_2_f1">Website multi-halaman / sistem operasional (3–6 minggu).</li>
+              <li data-i18n="serv_2_f2">Perancangan alur sistem &amp; struktur data sebelum dev.</li>
+              <li data-i18n="serv_2_f3">Database fleksibel: Google Sheets hingga PostgreSQL.</li>
+              <li data-i18n="serv_2_f4">Ekspor laporan PDF/DOCX atau dashboard admin.</li>
+              <li data-i18n="serv_2_f5">Bantuan deployment online &amp; garansi bug 60 hari.</li>
+            </ul>
+            <a href="#contact" class="sp-plan-cta" data-i18n="serv_2_cta">Diskusi Full Build ↗</a>
+          </article>
+
+          <article class="sp-plan">
+            <div class="sp-plan-code">03 // RETAINER</div>
+            <h3 class="sp-plan-name" data-i18n="serv_3_title">Pendampingan Bulanan</h3>
+            <p class="sp-plan-desc" data-i18n="serv_3_desc">Perawatan rutin, update konten, dan pengembangan fitur ringan untuk web-mu.</p>
+            <div class="sp-plan-price">
+              <span class="sp-plan-prefix" data-i18n="serv_3_prefix">Biaya bulanan</span>
+              <span class="sp-plan-amount">Rp 450.000<span class="sp-plan-period" data-i18n="serv_3_period">/bln</span></span>
+            </div>
+            <ul class="sp-plan-list">
+              <li data-i18n="serv_3_f1">Alokasi 4 hari kerja efektif per bulan.</li>
+              <li data-i18n="serv_3_f2">Pembaruan konten, fitur ringan &amp; peningkatan UX.</li>
+              <li data-i18n="serv_3_f3">Respons di minggu yang sama via email/WhatsApp.</li>
+              <li data-i18n="serv_3_f4">Pengecekan performa dan backup data rutin.</li>
+              <li data-i18n="serv_3_f5">Bisa dijeda/dihentikan dengan info 14–30 hari.</li>
+            </ul>
+            <a href="#contact" class="sp-plan-cta" data-i18n="serv_3_cta">Bahas Retainer ↗</a>
+          </article>
+        </div>
+
+        <div class="sp-terms reveal-sp">
+          <span class="sp-index-label" style="margin-bottom: 0;" data-i18n="terms_comment">Ketentuan Kerja Sama</span>
+          <div class="sp-terms-grid">
+            <div class="sp-term">
+              <strong data-i18n="term_1_title">01. Pembayaran</strong>
+              <p data-i18n="term_1_desc">DP 40–50% di awal. Pelunasan setelah sistem diuji bersama dan siap dirilis.</p>
+            </div>
+            <div class="sp-term">
+              <strong data-i18n="term_2_title">02. Revisi</strong>
+              <p data-i18n="term_2_desc">Termasuk 2–3 revisi minor (teks, warna, layout). Fitur besar tambahan dibahas terpisah.</p>
+            </div>
+            <div class="sp-term">
+              <strong data-i18n="term_3_title">03. Domain &amp; Server</strong>
+              <p data-i18n="term_3_desc">Deployment gratis dibantu via GitHub/Cloudflare Pages. Domain berbayar/VPS ditanggung klien.</p>
+            </div>
+            <div class="sp-term">
+              <strong data-i18n="term_4_title">04. Hak Milik</strong>
+              <p data-i18n="term_4_desc">Klien menyiapkan logo &amp; materi awal. Setelah lunas, seluruh kode &amp; aset menjadi milik klien.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT & CONVERSION -->
+    <section class="sp-section" id="contact">
+      <div class="container">
+        <div class="sp-contact-grid reveal-sp">
+          <div>
+            <span class="sp-index-label">04 // Contact • Depok, ID</span>
+            <h2 class="sp-contact-mega" data-i18n="contact_title">LET'S BUILD<br>SOMETHING.</h2>
+            <p class="sp-section-sub" style="margin-bottom: 1.5rem;" data-i18n="contact_subtitle">
+              Terbuka untuk peluang magang IT, proyek web, maupun sekadar diskusi ide bareng.
+            </p>
+
+            <button type="button" class="sp-copy-email" id="copy-email-btn" title="Klik untuk salin email">
+              <span>iqirrt@gmail.com</span>
+              <span class="sp-copy-pill" id="copy-email-label">SALIN</span>
+            </button>
+
+            <div class="sp-socials">
+              <a href="https://github.com/bendaharakerenbgtt" target="_blank" rel="noopener noreferrer" class="sp-social-link">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/riski-raditiya-6370462b7/" target="_blank" rel="noopener noreferrer" class="sp-social-link">LinkedIn ↗</a>
+              <a href="https://www.instagram.com/riskiraditiyaa_/" target="_blank" rel="noopener noreferrer" class="sp-social-link">Instagram ↗</a>
+            </div>
+
+            <div class="sp-cv-box">
+              <div>
+                <strong data-i18n="cv_pass_title">Curriculum Vitae (ATS 1-Page)</strong>
+                <span data-i18n="cv_pass_sub">PDF • Tersedia versi ID &amp; EN</span>
+              </div>
+              <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" class="sp-btn sp-btn--primary" style="padding: 0.55rem 1rem;" data-cv-link>
+                <span data-i18n="hero_cv_cta">Unduh CV</span> ↓
+              </a>
+            </div>
+          </div>
+
+          <div class="sp-form-card">
+            <form id="sp-contact-form">
+              <div class="sp-field">
+                <label for="c-name" data-i18n="contact_form_name">Nama Lengkap</label>
+                <input type="text" id="c-name" name="name" required placeholder="Nama kamu..." data-i18n-placeholder="contact_form_name_ph">
+              </div>
+              <div class="sp-field">
+                <label for="c-email" data-i18n="contact_form_email">Alamat Email</label>
+                <input type="email" id="c-email" name="email" required placeholder="email@domain.com" data-i18n-placeholder="contact_form_email_ph">
+              </div>
+              <div class="sp-field">
+                <label for="c-msg" data-i18n="contact_form_msg">Pesan</label>
+                <textarea id="c-msg" name="message" required placeholder="Ceritakan sedikit tentang ide atau kebutuhan proyekmu..." data-i18n-placeholder="contact_form_msg_ph"></textarea>
+              </div>
+              <button type="submit" class="sp-btn sp-btn--primary" style="width: 100%;" data-i18n="contact_form_send">Kirim Pesan ↗</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sp-footer" role="contentinfo">
+    <div class="container">
+      <div class="sp-footer-inner">
+        <span data-i18n="footer_copy">© 2026 Riski Raditiya.</span>
+        <ul class="sp-footer-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#projects" data-i18n="nav_short_proj">Karya</a></li>
+          <li><a href="#about" data-i18n="nav_short_about">Tentang</a></li>
+          <li><a href="#services" data-i18n="nav_short_serv">Layanan</a></li>
+          <li><a href="#contact" data-i18n="nav_short_contact">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js?v=sp1"></script>
+  <script src="js/spatial-main.js?v=sp1"></script>
+  <script src="js/i18n.js?v=sp1"></script>
+  <script type="module" src="js/spatial-3d.js?v=sp1"></script>
+</body>
+</html>
