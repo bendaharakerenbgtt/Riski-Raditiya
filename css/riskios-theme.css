@@ -2017,7 +2017,7 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .project-tag {
@@ -2034,7 +2034,13 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   color: var(--os-ink);
 }
 
-.detail-action-bar,
+.detail-action-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
 .detail-links-group,
 .cta-actions-wrap {
   display: flex;
@@ -2047,17 +2053,18 @@ body[data-wallpaper="midnight"] .os-wallpaper {
 .btn-download-cv {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 15px;
+  gap: 7px;
+  padding: 9px 16px;
   border-radius: 8px;
   border: 2px solid var(--os-border);
   background: var(--os-surface);
   color: var(--os-ink);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
   font-weight: 700;
   box-shadow: var(--os-shadow-sm);
   cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
 
 .detail-ext-link--primary,
@@ -2079,14 +2086,13 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   box-shadow: var(--os-shadow);
   overflow: hidden;
   background: #FFFFFF;
+  cursor: zoom-in;
 }
 
 .detail-lead-visual img {
   width: 100%;
   height: auto;
-  max-height: 460px;
-  object-fit: cover;
-  object-position: top center;
+  display: block;
 }
 
 .detail-metrics-grid {

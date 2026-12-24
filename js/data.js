@@ -916,7 +916,7 @@ const InLiveIqData = {
       tags: ["HTML5 Canvas", "Vanilla JS", "CSS3", "Web Audio"],
       heroImage: "assets/projects/32serpens/01_constellation_pc.png",
       githubUrl: "https://github.com/bendaharakerenbgtt/32Serpens-copy",
-      demoUrl: "https://bendaharakerenbgtt.github.io/32Serpens-copy/",
+      liveUrl: "https://bendaharakerenbgtt.github.io/32Serpens-copy/",
       gallery: [
         {
           url: "assets/projects/32serpens/01_constellation_pc.png",
