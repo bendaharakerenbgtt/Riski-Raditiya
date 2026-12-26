@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/riskios-theme.css?v=os11">
+  <link rel="stylesheet" href="css/riskios-theme.css?v=os12">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231A1F24%22/><text x=%2250%25%22 y=%2265%25%22 font-family=%22monospace%22 font-size=%2244%22 font-weight=%22bold%22 fill=%22%23FAF8F3%22 text-anchor=%22middle%22>RR</text></svg>">
 </head>
 <body class="os-desktop-body">
@@ -44,10 +44,10 @@
         <button type="button" class="lang-opt active" data-lang="id">ID</button>
         <button type="button" class="lang-opt" data-lang="en">EN</button>
       </div>
-      <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" data-cv-link class="os-topbar-cv">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>CV</span>
-      </a>
+      <button type="button" class="os-topbar-cv" data-open-window="win-cv" aria-label="Buka CV.pdf">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span data-i18n="nav_short_cv">CV</span>
+      </button>
       <span id="os-clock" class="os-clock" aria-live="polite">--:-- WIB</span>
     </div>
   </header>
@@ -61,38 +61,38 @@
     <nav class="os-desktop-icons" aria-label="Ikon Desktop">
       <button type="button" class="os-icon-btn" data-open-window="win-projects" aria-label="Buka Karya.app">
         <span class="os-icon-glyph os-icon-glyph--blue" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
         </span>
         <span class="os-icon-label">Karya.app</span>
       </button>
 
-      <button type="button" class="os-icon-btn" data-open-window="win-about" aria-label="Buka About.txt">
+      <button type="button" class="os-icon-btn" data-open-window="win-about" aria-label="Buka Notes.app">
         <span class="os-icon-glyph os-icon-glyph--indigo" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
         </span>
-        <span class="os-icon-label">About.txt</span>
+        <span class="os-icon-label">Notes.app</span>
       </button>
 
-      <button type="button" class="os-icon-btn" data-open-window="win-services" aria-label="Buka Layanan.app">
+      <button type="button" class="os-icon-btn" data-open-window="win-services" aria-label="Buka Store.app">
         <span class="os-icon-glyph os-icon-glyph--amber" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         </span>
-        <span class="os-icon-label">Layanan.app</span>
+        <span class="os-icon-label">Store.app</span>
       </button>
 
-      <button type="button" class="os-icon-btn" data-open-window="win-contact" aria-label="Buka Kontak.app">
+      <button type="button" class="os-icon-btn" data-open-window="win-contact" aria-label="Buka Messenger">
         <span class="os-icon-glyph os-icon-glyph--sage" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </span>
-        <span class="os-icon-label">Kontak.app</span>
+        <span class="os-icon-label">Messenger</span>
       </button>
 
-      <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" data-cv-link class="os-icon-btn" aria-label="Unduh CV PDF">
+      <button type="button" class="os-icon-btn" data-open-window="win-cv" aria-label="Buka CV.pdf">
         <span class="os-icon-glyph os-icon-glyph--coral" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>
         </span>
         <span class="os-icon-label">CV.pdf</span>
-      </a>
+      </button>
 
       <a href="https://github.com/bendaharakerenbgtt" target="_blank" rel="noopener noreferrer" class="os-icon-btn" aria-label="GitHub Riski Raditiya">
         <span class="os-icon-glyph os-icon-glyph--ink" aria-hidden="true">
@@ -103,7 +103,7 @@
     </nav>
 
     <!-- ====================================================================
-         MOBILE iOS HOME SCREEN (<= 768px)
+         MOBILE iOS HOME SCREEN (<= 768px) - Zero-Scroll Adaptive Fit
          ==================================================================== -->
     <section class="ios-home" id="mobile-ios-home" aria-label="Beranda RiskiOS Mobile">
       <div class="ios-statusbar">
@@ -134,14 +134,14 @@
         </div>
         <div class="ios-widget-actions">
           <button type="button" class="os-btn os-btn--primary os-btn--sm" data-open-window="win-projects" data-i18n="hero_cta">Lihat Karya</button>
-          <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" data-cv-link class="os-btn os-btn--light os-btn--sm" data-i18n="hero_cv_cta">Unduh CV</a>
+          <button type="button" class="os-btn os-btn--light os-btn--sm" data-open-window="win-cv" data-i18n="hero_cv_cta">Lihat CV</button>
         </div>
       </article>
 
       <div class="ios-app-grid" role="list" aria-label="Aplikasi RiskiOS">
         <button type="button" class="ios-app-btn" data-open-window="win-projects" role="listitem">
           <span class="ios-app-icon os-icon-glyph--blue" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </span>
           <span class="ios-app-label" data-i18n="nav_short_proj">Karya</span>
         </button>
@@ -150,29 +150,29 @@
           <span class="ios-app-icon os-icon-glyph--indigo" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
           </span>
-          <span class="ios-app-label" data-i18n="nav_short_about">Tentang</span>
+          <span class="ios-app-label">Notes</span>
         </button>
 
         <button type="button" class="ios-app-btn" data-open-window="win-services" role="listitem">
           <span class="ios-app-icon os-icon-glyph--amber" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </span>
-          <span class="ios-app-label" data-i18n="nav_short_serv">Layanan</span>
+          <span class="ios-app-label">Store</span>
         </button>
 
         <button type="button" class="ios-app-btn" data-open-window="win-contact" role="listitem">
           <span class="ios-app-icon os-icon-glyph--sage" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </span>
-          <span class="ios-app-label" data-i18n="nav_short_contact">Kontak</span>
+          <span class="ios-app-label">Chat</span>
         </button>
 
-        <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" data-cv-link class="ios-app-btn" role="listitem">
+        <button type="button" class="ios-app-btn" data-open-window="win-cv" role="listitem">
           <span class="ios-app-icon os-icon-glyph--coral" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>
           </span>
           <span class="ios-app-label">CV.pdf</span>
-        </a>
+        </button>
 
         <a href="https://github.com/bendaharakerenbgtt" target="_blank" rel="noopener noreferrer" class="ios-app-btn" role="listitem">
           <span class="ios-app-icon os-icon-glyph--ink" aria-hidden="true">
@@ -201,22 +201,22 @@
       <nav class="ios-dock" aria-label="Dock Mobile">
         <button type="button" class="ios-app-btn" data-open-window="win-projects" aria-label="Buka Karya">
           <span class="ios-app-icon os-icon-glyph--blue" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </span>
         </button>
-        <button type="button" class="ios-app-btn" data-open-window="win-about" aria-label="Buka Tentang">
+        <button type="button" class="ios-app-btn" data-open-window="win-about" aria-label="Buka Notes">
           <span class="ios-app-icon os-icon-glyph--indigo" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
           </span>
         </button>
-        <button type="button" class="ios-app-btn" data-open-window="win-services" aria-label="Buka Layanan">
+        <button type="button" class="ios-app-btn" data-open-window="win-services" aria-label="Buka Store">
           <span class="ios-app-icon os-icon-glyph--amber" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </span>
         </button>
-        <button type="button" class="ios-app-btn" data-open-window="win-contact" aria-label="Buka Kontak">
+        <button type="button" class="ios-app-btn" data-open-window="win-contact" aria-label="Buka Messenger">
           <span class="ios-app-icon os-icon-glyph--sage" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </span>
         </button>
       </nav>
@@ -224,7 +224,7 @@
     </section>
 
     <!-- ====================================================================
-         WINDOW 1: Karya.app (5 Verified Projects + Category Filter)
+         APP 1: Karya.app - Creator Hub / YouTube Trending Feed
          ==================================================================== -->
     <section class="os-window" id="win-projects" data-window="Karya.app" aria-labelledby="title-win-projects">
       <div class="os-window-bar">
@@ -233,8 +233,8 @@
           <button type="button" class="os-dot os-dot--min" data-min-window="win-projects" aria-label="Sembunyikan Karya.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
           <button type="button" class="os-dot os-dot--max" data-max-window="win-projects" data-max-label="Karya.app" aria-label="Perbesar Karya.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="2" x2="5" y2="8"/><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
         </div>
-        <span class="os-window-title" id="title-win-projects">Karya.app - 8 Proyek Nyata</span>
-        <span class="os-window-badge">Finder</span>
+        <span class="os-window-title" id="title-win-projects">Karya.app - Creator Feed</span>
+        <span class="os-window-badge">Feed</span>
       </div>
       <div class="os-mobile-sheet-bar">
         <button type="button" class="os-mobile-back" data-close-window="win-projects" aria-label="Kembali ke Beranda">
@@ -248,173 +248,243 @@
         </div>
       </div>
 
-      <div class="os-window-body">
-        <div class="os-app-intro">
-          <h2 class="os-app-title" data-i18n="proj_title">Karya &amp; Proyek</h2>
-          <p class="os-app-sub" data-i18n="proj_subtitle">Kumpulan aplikasi web, otomasi, dan 3D/AR untuk kebutuhan nyata.</p>
+      <div class="os-window-body os-creator-body">
+        <!-- Creator Search & View Toolbar -->
+        <div class="os-creator-bar">
+          <div class="os-search-wrap">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="proj-search-input" class="os-search-input" autocomplete="off" spellcheck="false" data-i18n-placeholder="proj_search_ph" placeholder="Cari proyek, fitur, atau tech stack..." aria-label="Cari proyek">
+          </div>
+          <div class="os-view-switch" role="group" aria-label="Tampilan feed">
+            <button type="button" id="proj-view-grid" class="os-view-btn is-active" aria-label="Tampilan Grid" title="Grid">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button type="button" id="proj-view-list" class="os-view-btn" aria-label="Tampilan List" title="List">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            </button>
+          </div>
         </div>
 
+        <!-- Horizontal Filter Chips (Scrollable on Mobile) -->
         <div class="os-filter-bar" role="group" aria-label="Filter kategori proyek">
           <button type="button" class="os-filter-btn is-active" data-filter="all">Semua (8)</button>
+          <button type="button" class="os-filter-btn" data-filter="video">Video Demo (2)</button>
           <button type="button" class="os-filter-btn" data-filter="web">Web App (3)</button>
           <button type="button" class="os-filter-btn" data-filter="automation">Otomasi (3)</button>
           <button type="button" class="os-filter-btn" data-filter="ar">3D &amp; AR (2)</button>
         </div>
 
-        <div class="os-proj-grid">
-          <article class="os-proj-card" data-category="ar">
-            <div class="os-proj-thumb">
+        <!-- Spotlight Featured Banner -->
+        <article class="os-spotlight-card" id="proj-spotlight">
+          <div class="os-spotlight-media os-video-host" data-video-src="assets/projects/indo-nih/luxury_plottwist_v2.mp4" data-video-poster="assets/projects/indo-nih/poster_1080p.jpg">
+            <img src="assets/projects/indo-nih/poster_1080p.jpg" alt="Spotlight Indo Nih 3D Product Commercial" width="640" height="360" decoding="async">
+            <span class="os-spotlight-pill" data-i18n="proj_spotlight_badge">#1 TRENDING • VIDEO &amp; 3D</span>
+            <button type="button" class="os-video-play-btn" data-play-inline aria-label="Putar video iklan 3D Indo Nih">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span data-i18n="proj_spotlight_play">Putar Iklan 3D</span>
+            </button>
+          </div>
+          <div class="os-spotlight-info">
+            <div class="os-spotlight-meta">
+              <span class="os-channel-dot os-channel-dot--amber" aria-hidden="true">3D</span>
+              <div>
+                <h2 class="os-spotlight-title" data-i18n="proj_7_title">Indo Nih - 3D Product Commercial</h2>
+                <p class="os-spotlight-sub">Blender 3D • Python Scripting • Cycles Render • 2026</p>
+              </div>
+            </div>
+            <p class="os-spotlight-desc" data-i18n="proj_7_desc">Visualisasi botol 3D, studio lighting Cycles, &amp; video iklan 15 detik dari Blender + Python scripting.</p>
+            <div class="os-spotlight-actions">
+              <button type="button" class="os-btn os-btn--primary os-btn--sm" data-spotlight-play-trigger>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span data-i18n="proj_spotlight_play">Putar Iklan 3D</span>
+              </button>
+              <a href="project-detail.html?id=indo-nih-3d" class="os-btn os-btn--light os-btn--sm" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feed Grid -->
+        <div class="os-proj-grid" id="os-proj-grid">
+          <article class="os-proj-card" data-category="ar" data-has-video="true" data-search="wonderland ar 7 keajaiban dunia zappar webar unity 3d narasi kuis video demo">
+            <div class="os-proj-thumb os-video-host" data-video-src="assets/projects/wonderland-ar/panduan-1menit.mp4" data-video-poster="assets/projects/wonderland-ar/book_cover.png">
               <img src="assets/projects/wonderland-ar/book_cover.png" alt="Sampul buku pendamping Wonderland AR 7 Keajaiban Dunia" width="480" height="300" decoding="async">
               <span class="os-proj-cat">3D &amp; AR</span>
+              <button type="button" class="os-video-play-btn" data-play-inline aria-label="Putar video demo Wonderland AR">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span data-i18n="proj_video_btn">Video Demo</span>
+              </button>
             </div>
             <div class="os-proj-body">
-              <h3 class="os-proj-title" data-i18n="proj_5_title">Wonderland AR (7 Keajaiban Dunia)</h3>
-              <p class="os-proj-desc" data-i18n="proj_5_desc">Aplikasi edukasi WebAR 3D interaktif lengkap dengan narasi suara, buku pendamping, &amp; kuis.</p>
-              <div class="os-proj-tags">
-                <span class="os-mini-tag">Zappar WebAR</span>
-                <span class="os-mini-tag">Unity 3D</span>
-                <span class="os-mini-tag">Video Demo</span>
+              <div class="os-feed-head">
+                <span class="os-channel-dot os-channel-dot--coral" aria-hidden="true">AR</span>
+                <div class="os-feed-titles">
+                  <h3 class="os-proj-title" data-i18n="proj_5_title">Wonderland AR (7 Keajaiban Dunia)</h3>
+                  <span class="os-feed-meta">2026 • Zappar WebAR • Unity 3D</span>
+                </div>
               </div>
+              <p class="os-proj-desc" data-i18n="proj_5_desc">Aplikasi edukasi WebAR 3D interaktif lengkap dengan narasi suara, buku pendamping, &amp; kuis.</p>
               <a href="project-detail.html?id=wonderland-ar" class="os-proj-link" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
             </div>
           </article>
 
-          <article class="os-proj-card" data-category="web">
+          <article class="os-proj-card" data-category="web" data-has-video="false" data-search="solecare laundry sepatu react 18 jspdf google sheets tracking resi nota pdf">
             <div class="os-proj-thumb">
               <img src="assets/projects/solecare/01_beranda_pc.png" alt="Tampilan beranda aplikasi SoleCare" width="480" height="300" decoding="async">
               <span class="os-proj-cat">Web App</span>
+              <span class="os-media-badge" data-i18n="proj_badge_case">Studi Kasus</span>
             </div>
             <div class="os-proj-body">
-              <h3 class="os-proj-title">SoleCare</h3>
-              <p class="os-proj-desc" data-i18n="proj_1_desc">Aplikasi manajemen laundry sepatu dengan tracking resi &amp; cetak nota PDF otomatis.</p>
-              <div class="os-proj-tags">
-                <span class="os-mini-tag">React 18</span>
-                <span class="os-mini-tag">jsPDF</span>
-                <span class="os-mini-tag">Google Sheets</span>
+              <div class="os-feed-head">
+                <span class="os-channel-dot os-channel-dot--blue" aria-hidden="true">SC</span>
+                <div class="os-feed-titles">
+                  <h3 class="os-proj-title">SoleCare</h3>
+                  <span class="os-feed-meta">2026 • React 18 • jsPDF • Sheets</span>
+                </div>
               </div>
+              <p class="os-proj-desc" data-i18n="proj_1_desc">Aplikasi manajemen laundry sepatu dengan tracking resi &amp; cetak nota PDF otomatis.</p>
               <a href="project-detail.html?id=solecare" class="os-proj-link" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
             </div>
           </article>
 
-          <article class="os-proj-card" data-category="web">
+          <article class="os-proj-card" data-category="web" data-has-video="false" data-search="polimedia fasilitas peminjaman ruang kampus nextjs 16 postgresql zod approval">
             <div class="os-proj-thumb">
               <img src="assets/projects/polimedia-fasilitas/01_landing_pc.png" alt="Halaman utama Web Polimedia Fasilitas" width="480" height="300" loading="lazy">
               <span class="os-proj-cat">Web App</span>
+              <span class="os-media-badge" data-i18n="proj_badge_case">Studi Kasus</span>
             </div>
             <div class="os-proj-body">
-              <h3 class="os-proj-title" data-i18n="proj_3_title">Web Polimedia Fasilitas</h3>
-              <p class="os-proj-desc" data-i18n="proj_3_desc">Platform peminjaman ruang kampus dengan alur persetujuan berjenjang.</p>
-              <div class="os-proj-tags">
-                <span class="os-mini-tag">Next.js 16</span>
-                <span class="os-mini-tag">PostgreSQL</span>
-                <span class="os-mini-tag">Zod</span>
+              <div class="os-feed-head">
+                <span class="os-channel-dot os-channel-dot--indigo" aria-hidden="true">PF</span>
+                <div class="os-feed-titles">
+                  <h3 class="os-proj-title" data-i18n="proj_3_title">Web Polimedia Fasilitas</h3>
+                  <span class="os-feed-meta">2026 • Next.js 16 • PostgreSQL</span>
+                </div>
               </div>
+              <p class="os-proj-desc" data-i18n="proj_3_desc">Platform peminjaman ruang kampus dengan alur persetujuan berjenjang.</p>
               <a href="project-detail.html?id=polimedia-fasilitas" class="os-proj-link" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
             </div>
           </article>
 
-          <article class="os-proj-card" data-category="automation">
+          <article class="os-proj-card" data-category="automation" data-has-video="false" data-search="dana imip keuangan kas laporan ldk apps script google sheets html js">
             <div class="os-proj-thumb">
               <img src="assets/projects/dana-imip/01_dashboard_pc.png" alt="Dashboard sistem keuangan Dana IMIP" width="480" height="300" loading="lazy">
               <span class="os-proj-cat">Otomasi</span>
+              <span class="os-media-badge" data-i18n="proj_badge_case">Studi Kasus</span>
             </div>
             <div class="os-proj-body">
-              <h3 class="os-proj-title">Dana IMIP</h3>
-              <p class="os-proj-desc" data-i18n="proj_2_desc">Sistem kas &amp; laporan keuangan otomatis untuk organisasi LDK IMIP.</p>
-              <div class="os-proj-tags">
-                <span class="os-mini-tag">HTML/JS</span>
-                <span class="os-mini-tag">Apps Script</span>
-                <span class="os-mini-tag">Google Sheets</span>
+              <div class="os-feed-head">
+                <span class="os-channel-dot os-channel-dot--sage" aria-hidden="true">DI</span>
+                <div class="os-feed-titles">
+                  <h3 class="os-proj-title">Dana IMIP</h3>
+                  <span class="os-feed-meta">2025-2026 • Apps Script • Sheets</span>
+                </div>
               </div>
+              <p class="os-proj-desc" data-i18n="proj_2_desc">Sistem kas &amp; laporan keuangan otomatis untuk organisasi LDK IMIP.</p>
               <a href="project-detail.html?id=bendahara-2026" class="os-proj-link" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
             </div>
           </article>
 
-          <article class="os-proj-card" data-category="automation">
+          <article class="os-proj-card" data-category="automation" data-has-video="false" data-search="gensurat surat resmi ormawa live preview a4 pdf docx pwa html5 css3 javascript">
             <div class="os-proj-thumb">
               <img src="assets/projects/gensurat/01_editor_spz_pc.png" alt="Editor live preview A4 aplikasi GenSurat" width="480" height="300" loading="lazy">
               <span class="os-proj-cat">Otomasi</span>
+              <span class="os-media-badge" data-i18n="proj_badge_case">Studi Kasus</span>
             </div>
             <div class="os-proj-body">
-              <h3 class="os-proj-title">GenSurat</h3>
-              <p class="os-proj-desc" data-i18n="proj_4_desc">Generator surat ormawa dengan live preview A4 &amp; ekspor PDF/DOCX.</p>
-              <div class="os-proj-tags">
-                <span class="os-mini-tag">HTML5</span>
-                <span class="os-mini-tag">CSS3</span>
-                <span class="os-mini-tag">JavaScript</span>
+              <div class="os-feed-head">
+                <span class="os-channel-dot os-channel-dot--teal" aria-hidden="true">GS</span>
+                <div class="os-feed-titles">
+                  <h3 class="os-proj-title">GenSurat</h3>
+                  <span class="os-feed-meta">2026 • PWA • Live Preview A4</span>
+                </div>
               </div>
+              <p class="os-proj-desc" data-i18n="proj_4_desc">Generator surat ormawa dengan live preview A4 &amp; ekspor PDF/DOCX.</p>
               <a href="project-detail.html?id=universal-surat" class="os-proj-link" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
             </div>
           </article>
 
-          <article class="os-proj-card" data-category="automation">
+          <article class="os-proj-card" data-category="automation" data-has-video="false" data-search="pinjamimip pinjam inventaris alat ktm google drive apps script vercel">
             <div class="os-proj-thumb">
               <img src="assets/projects/pinjam-imip/01_katalog_pc.png" alt="Katalog inventaris aplikasi PinjamIMIP" width="480" height="300" loading="lazy">
               <span class="os-proj-cat">Otomasi</span>
+              <span class="os-media-badge" data-i18n="proj_badge_case">Studi Kasus</span>
             </div>
             <div class="os-proj-body">
-              <h3 class="os-proj-title">PinjamIMIP</h3>
-              <p class="os-proj-desc" data-i18n="proj_6_desc">Sistem peminjaman inventaris organisasi dengan katalog stok real-time, upload KTM ke Drive, &amp; lacak status.</p>
-              <div class="os-proj-tags">
-                <span class="os-mini-tag">Apps Script</span>
-                <span class="os-mini-tag">Google Drive</span>
-                <span class="os-mini-tag">Vercel</span>
+              <div class="os-feed-head">
+                <span class="os-channel-dot os-channel-dot--amber" aria-hidden="true">PI</span>
+                <div class="os-feed-titles">
+                  <h3 class="os-proj-title">PinjamIMIP</h3>
+                  <span class="os-feed-meta">2026 • Apps Script • Google Drive</span>
+                </div>
               </div>
+              <p class="os-proj-desc" data-i18n="proj_6_desc">Sistem peminjaman inventaris organisasi dengan katalog stok real-time, upload KTM ke Drive, &amp; lacak status.</p>
               <a href="project-detail.html?id=pinjam-imip" class="os-proj-link" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
             </div>
           </article>
 
-          <article class="os-proj-card" data-category="ar">
-            <div class="os-proj-thumb">
+          <article class="os-proj-card" data-category="ar" data-has-video="true" data-search="indo nih 3d product commercial botol blender python cycles video iklan">
+            <div class="os-proj-thumb os-video-host" data-video-src="assets/projects/indo-nih/luxury_plottwist_v2.mp4" data-video-poster="assets/projects/indo-nih/poster_1080p.jpg">
               <img src="assets/projects/indo-nih/poster_1080p.jpg" alt="Poster render 3D Indo Nih di Blender Cycles" width="480" height="300" loading="lazy">
               <span class="os-proj-cat">3D &amp; AR</span>
+              <button type="button" class="os-video-play-btn" data-play-inline aria-label="Putar video iklan Indo Nih 3D">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span data-i18n="proj_video_btn">Video Demo</span>
+              </button>
             </div>
             <div class="os-proj-body">
-              <h3 class="os-proj-title" data-i18n="proj_7_title">Indo Nih - 3D Product Commercial</h3>
-              <p class="os-proj-desc" data-i18n="proj_7_desc">Visualisasi botol 3D, studio lighting Cycles, &amp; video iklan 15 detik dari Blender + Python scripting.</p>
-              <div class="os-proj-tags">
-                <span class="os-mini-tag">Blender 3D</span>
-                <span class="os-mini-tag">Python</span>
-                <span class="os-mini-tag">Video Iklan</span>
+              <div class="os-feed-head">
+                <span class="os-channel-dot os-channel-dot--amber" aria-hidden="true">3D</span>
+                <div class="os-feed-titles">
+                  <h3 class="os-proj-title" data-i18n="proj_7_title">Indo Nih - 3D Product Commercial</h3>
+                  <span class="os-feed-meta">2026 • Blender 3D • Python</span>
+                </div>
               </div>
+              <p class="os-proj-desc" data-i18n="proj_7_desc">Visualisasi botol 3D, studio lighting Cycles, &amp; video iklan 15 detik dari Blender + Python scripting.</p>
               <a href="project-detail.html?id=indo-nih-3d" class="os-proj-link" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
             </div>
           </article>
 
-          <article class="os-proj-card" data-category="web">
+          <article class="os-proj-card" data-category="web" data-has-video="false" data-search="cluster 32 serpens rasi bintang html5 canvas vanilla js web audio pkkmb live">
             <div class="os-proj-thumb">
               <img src="assets/projects/32serpens/01_constellation_pc.png" alt="Kanvas rasi bintang interaktif Cluster 32 Serpens" width="480" height="300" loading="lazy">
               <span class="os-proj-cat">Web App</span>
+              <span class="os-media-badge os-media-badge--live" data-i18n="proj_badge_live">Live Web</span>
             </div>
             <div class="os-proj-body">
-              <h3 class="os-proj-title" data-i18n="proj_8_title">Cluster 32 Serpens</h3>
-              <p class="os-proj-desc" data-i18n="proj_8_desc">Microsite rasi bintang interaktif (27 bintang Canvas 2D + musik ambient) sebagai kenang-kenangan PKKMB.</p>
-              <div class="os-proj-tags">
-                <span class="os-mini-tag">HTML5 Canvas</span>
-                <span class="os-mini-tag">Vanilla JS</span>
-                <span class="os-mini-tag">Web Audio</span>
+              <div class="os-feed-head">
+                <span class="os-channel-dot os-channel-dot--violet" aria-hidden="true">32</span>
+                <div class="os-feed-titles">
+                  <h3 class="os-proj-title" data-i18n="proj_8_title">Cluster 32 Serpens</h3>
+                  <span class="os-feed-meta">2026 • HTML5 Canvas • Web Audio</span>
+                </div>
               </div>
+              <p class="os-proj-desc" data-i18n="proj_8_desc">Microsite rasi bintang interaktif (27 bintang Canvas 2D + musik ambient) sebagai kenang-kenangan PKKMB.</p>
               <a href="project-detail.html?id=cluster-32-serpens" class="os-proj-link" data-i18n="proj_link">Lihat Cerita Proyek ↗</a>
             </div>
           </article>
         </div>
+
+        <div id="proj-empty-state" class="os-empty-state" hidden>
+          <p data-i18n="proj_empty_title">Tidak ada proyek yang cocok dengan pencarianmu.</p>
+          <button type="button" id="proj-reset-search" class="os-btn os-btn--light os-btn--sm" data-i18n="proj_reset_search">Reset Pencarian</button>
+        </div>
       </div>
-      <button type="button" class="os-mobile-sheet-homebar" data-close-window="win-projects" aria-label="Tutup Karya.app dan kembali ke Home">
+      <button type="button" class="os-mobile-sheet-homebar" data-close-window="win-projects" aria-label="Tutup Karya.app dan kembali ke Beranda">
         <span aria-hidden="true"></span>
       </button>
     </section>
 
     <!-- ====================================================================
-         WINDOW 2: About.txt (Single Portrait + Tabs: Profil / Riwayat / Keahlian)
+         APP 2: Notes.app - Apple Notes + About This Mac / System Specs
          ==================================================================== -->
-    <section class="os-window" id="win-about" data-window="About.txt" aria-labelledby="title-win-about">
+    <section class="os-window" id="win-about" data-window="Notes.app" aria-labelledby="title-win-about">
       <div class="os-window-bar">
         <div class="os-traffic-lights">
-          <button type="button" class="os-dot os-dot--close" data-close-window="win-about" aria-label="Tutup About.txt"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2.2" y1="2.2" x2="7.8" y2="7.8"/><line x1="7.8" y1="2.2" x2="2.2" y2="7.8"/></svg></span></button>
-          <button type="button" class="os-dot os-dot--min" data-min-window="win-about" aria-label="Sembunyikan About.txt"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
-          <button type="button" class="os-dot os-dot--max" data-max-window="win-about" data-max-label="About.txt" aria-label="Perbesar About.txt"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="2" x2="5" y2="8"/><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--close" data-close-window="win-about" aria-label="Tutup Notes.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2.2" y1="2.2" x2="7.8" y2="7.8"/><line x1="7.8" y1="2.2" x2="2.2" y2="7.8"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--min" data-min-window="win-about" aria-label="Sembunyikan Notes.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--max" data-max-window="win-about" data-max-label="Notes.app" aria-label="Perbesar Notes.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="2" x2="5" y2="8"/><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
         </div>
-        <span class="os-window-title" id="title-win-about">About.txt - Riski Raditiya</span>
+        <span class="os-window-title" id="title-win-about">Notes.app - Riski Raditiya</span>
         <span class="os-window-badge">Notes</span>
       </div>
       <div class="os-mobile-sheet-bar">
@@ -422,185 +492,216 @@
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
           <span data-i18n="mobile_home_btn">Beranda</span>
         </button>
-        <span class="os-mobile-sheet-title">About.txt</span>
+        <span class="os-mobile-sheet-title">Notes.app</span>
         <div class="os-lang-toggle" role="group" aria-label="Bahasa">
           <button type="button" class="lang-opt active" data-lang="id">ID</button>
           <button type="button" class="lang-opt" data-lang="en">EN</button>
         </div>
       </div>
 
-      <div class="os-window-body">
-        <div class="os-about-header">
-          <div class="os-avatar-frame">
-            <img src="assets/images/hero-riski-dark.jpg" alt="Potret Riski Raditiya" width="108" height="124">
-          </div>
-          <div class="os-about-meta">
-            <span class="os-chip os-chip--sage">
-              <span class="os-status-dot" aria-hidden="true"></span>
-              <span>Depok, Jawa Barat</span>
-            </span>
-            <h2 class="os-about-name">Riski Raditiya</h2>
-            <p class="os-about-role">D4 Teknologi Rekayasa Multimedia • Polimedia</p>
-            <div class="os-about-stats">
-              <span class="os-chip os-chip--blue">IPK 3.60</span>
-              <span class="os-chip" data-i18n="sidebar_projects_count">8 Proyek Nyata</span>
-            </div>
-          </div>
-        </div>
+      <div class="os-window-body os-notes-body">
+        <div class="os-notes-shell">
+          <!-- Sidebar (Desktop) -> Segmented Control (Mobile) -->
+          <aside class="os-notes-sidebar" role="tablist" aria-label="Daftar catatan">
+            <span class="os-notes-folder" data-i18n="notes_folder">NOTES / RISKI</span>
+            <button type="button" class="os-note-item os-tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-profil" data-tab-target="tab-profil">
+              <strong class="os-note-name">Siapa_Riski</strong>
+              <span class="os-note-preview" data-i18n="nav_short_about">Tentang</span>
+            </button>
+            <button type="button" class="os-note-item os-tab-btn" role="tab" aria-selected="false" aria-controls="tab-riwayat" data-tab-target="tab-riwayat">
+              <strong class="os-note-name">Riwayat.log</strong>
+              <span class="os-note-preview" data-i18n="nav_short_edu">Pendidikan</span>
+            </button>
+            <button type="button" class="os-note-item os-tab-btn" role="tab" aria-selected="false" aria-controls="tab-skill" data-tab-target="tab-skill">
+              <strong class="os-note-name">System_Specs</strong>
+              <span class="os-note-preview" data-i18n="nav_short_skills">Keahlian</span>
+            </button>
+          </aside>
 
-        <div class="os-tabs" role="tablist" aria-label="Bagian profil">
-          <button type="button" class="os-tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-profil" data-tab-target="tab-profil" data-i18n="nav_short_about">Tentang</button>
-          <button type="button" class="os-tab-btn" role="tab" aria-selected="false" aria-controls="tab-riwayat" data-tab-target="tab-riwayat" data-i18n="nav_short_edu">Pendidikan</button>
-          <button type="button" class="os-tab-btn" role="tab" aria-selected="false" aria-controls="tab-skill" data-tab-target="tab-skill" data-i18n="nav_short_skills">Keahlian</button>
-        </div>
+          <div class="os-notes-pane">
+            <div class="os-notes-meta" data-i18n="notes_meta">Diperbarui Des 2026 • Depok, Jawa Barat</div>
 
-        <div class="os-tab-panel" id="tab-profil" role="tabpanel">
-          <p class="os-prose" data-i18n="about_p1">Rasa penasaran sering jadi awal dari sesuatu yang menarik.</p>
-          <p class="os-prose" data-i18n="about_p2">Mahasiswa D4 Teknologi Rekayasa Multimedia yang senang mengulik cara kerja sistem, merancang solusi nyata, dan membagikan apa yang dipelajari lewat karya digital.</p>
-          <p class="os-prose" data-i18n="about_p3">Aku senang mengulik bagaimana sesuatu bekerja, mencari tahu alasan di baliknya, lalu mencoba menerapkan apa yang sudah dipelajari. Bagiku, belajar bukan sekadar tahu banyak hal, tetapi benar-benar memahami dan bisa menggunakannya.</p>
-          <blockquote class="os-quote-box" data-i18n="about_quote">Tetap penasaran. Pahami lebih dalam. Bangun dengan niat. Terus bertumbuh. Bagikan yang dipelajari.</blockquote>
-          <div class="os-about-actions">
-            <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" data-cv-link class="os-btn os-btn--primary os-btn--sm" data-i18n="hero_cv_cta">Unduh CV</a>
-            <button type="button" class="os-btn os-btn--light os-btn--sm" data-open-window="win-contact" data-i18n="hero_talk_cta">Ngobrol Yuk ↗</button>
-          </div>
-        </div>
+            <div class="os-tab-panel" id="tab-profil" role="tabpanel">
+              <div class="os-about-header">
+                <div class="os-avatar-frame">
+                  <img src="assets/images/hero-riski-dark.jpg" alt="Potret Riski Raditiya" width="92" height="106">
+                </div>
+                <div class="os-about-meta">
+                  <span class="os-chip os-chip--sage">
+                    <span class="os-status-dot" aria-hidden="true"></span>
+                    <span>Depok, Jawa Barat</span>
+                  </span>
+                  <h2 class="os-about-name">Riski Raditiya</h2>
+                  <p class="os-about-role">D4 Teknologi Rekayasa Multimedia • Polimedia</p>
+                  <div class="os-about-stats">
+                    <span class="os-chip os-chip--blue">IPK 3.60</span>
+                    <span class="os-chip" data-i18n="sidebar_projects_count">8 Proyek Nyata</span>
+                  </div>
+                </div>
+              </div>
+              <div class="os-note-paper">
+                <p class="os-prose" data-i18n="about_p1">Rasa penasaran sering jadi awal dari sesuatu yang menarik.</p>
+                <p class="os-prose" data-i18n="about_p2">Mahasiswa D4 Teknologi Rekayasa Multimedia yang senang mengulik cara kerja sistem, merancang solusi nyata, dan membagikan apa yang dipelajari lewat karya digital.</p>
+                <p class="os-prose" data-i18n="about_p3">Aku senang mengulik bagaimana sesuatu bekerja, mencari tahu alasan di baliknya, lalu mencoba menerapkan apa yang sudah dipelajari. Bagiku, belajar bukan sekadar tahu banyak hal, tetapi benar-benar memahami dan bisa menggunakannya.</p>
+              </div>
+              <blockquote class="os-quote-box" data-i18n="about_quote">Tetap penasaran. Pahami lebih dalam. Bangun dengan niat. Terus bertumbuh. Bagikan yang dipelajari.</blockquote>
+              <div class="os-about-actions">
+                <button type="button" class="os-btn os-btn--primary os-btn--sm" data-open-window="win-cv" data-i18n="hero_cv_cta">Lihat CV</button>
+                <button type="button" class="os-btn os-btn--light os-btn--sm" data-open-window="win-contact" data-i18n="hero_talk_cta">Ngobrol Yuk ↗</button>
+              </div>
+            </div>
 
-        <div class="os-tab-panel" id="tab-riwayat" role="tabpanel" hidden>
-          <div class="os-timeline">
-            <div class="os-tl-item">
-              <div class="os-tl-top">
-                <span class="os-tl-period">13 - 21 Des 2026</span>
-                <span class="os-chip os-chip--amber">Kepanitiaan</span>
+            <div class="os-tab-panel" id="tab-riwayat" role="tabpanel" hidden>
+              <div class="os-timeline">
+                <div class="os-tl-item">
+                  <div class="os-tl-top">
+                    <span class="os-tl-period">13 - 21 Des 2026</span>
+                    <span class="os-chip os-chip--amber">Kepanitiaan</span>
+                  </div>
+                  <h3 class="os-tl-title">Anggota Divisi IT - Pemira Polimedia</h3>
+                  <p class="os-tl-sub">Pemilihan Raya Polimedia - Input database menggunakan MySQL &amp; audit data pemilihan</p>
+                </div>
+                <div class="os-tl-item">
+                  <div class="os-tl-top">
+                    <span class="os-tl-period">2026 - Sekarang</span>
+                    <span class="os-chip os-chip--sage">Organisasi</span>
+                  </div>
+                  <h3 class="os-tl-title">Kepala Departemen Bendahara</h3>
+                  <p class="os-tl-sub">LDK IMIP Polimedia - Pengelolaan kas &amp; sistem laporan keuangan</p>
+                </div>
+                <div class="os-tl-item">
+                  <div class="os-tl-top">
+                    <span class="os-tl-period" data-i18n="edu_1_period">2024 - Sekarang</span>
+                    <span class="os-chip os-chip--blue" data-i18n="edu_1_status">Sedang Berjalan</span>
+                  </div>
+                  <h3 class="os-tl-title" data-i18n="edu_1_degree">Teknologi Rekayasa Multimedia</h3>
+                  <p class="os-tl-sub">Politeknik Negeri Media Kreatif (Polimedia) • IPK 3.60</p>
+                </div>
+                <div class="os-tl-item">
+                  <div class="os-tl-top">
+                    <span class="os-tl-period">2025 &amp; 2026</span>
+                    <span class="os-chip os-chip--amber">Kepanitiaan</span>
+                  </div>
+                  <h3 class="os-tl-title">Mentor PKKMB Polimedia</h3>
+                  <p class="os-tl-sub">Mendampingi mahasiswa baru selama 2 periode berturut-turut</p>
+                </div>
+                <div class="os-tl-item">
+                  <div class="os-tl-top">
+                    <span class="os-tl-period">2025</span>
+                    <span class="os-chip">Kepanitiaan</span>
+                  </div>
+                  <h3 class="os-tl-title">PJ Lomba Badminton - Olimpiade Polimedia</h3>
+                  <p class="os-tl-sub">Divisi Acara • Koordinasi teknis pertandingan</p>
+                </div>
+                <div class="os-tl-item">
+                  <div class="os-tl-top">
+                    <span class="os-tl-period">2025</span>
+                    <span class="os-chip">Organisasi</span>
+                  </div>
+                  <h3 class="os-tl-title">Anggota Divisi Kaderisasi - LDK IMIP</h3>
+                  <p class="os-tl-sub">Pembinaan dan regenerasi anggota</p>
+                </div>
+                <div class="os-tl-item">
+                  <div class="os-tl-top">
+                    <span class="os-tl-period">2023</span>
+                    <span class="os-chip">PKL</span>
+                  </div>
+                  <h3 class="os-tl-title">Praktik Kerja Lapangan - Ramayana</h3>
+                  <p class="os-tl-sub">Display &amp; pelayanan pelanggan selama 3 bulan</p>
+                </div>
+                <div class="os-tl-item">
+                  <div class="os-tl-top">
+                    <span class="os-tl-period" data-i18n="edu_2_period">2021 - 2024</span>
+                    <span class="os-chip" data-i18n="edu_2_status">Lulus</span>
+                  </div>
+                  <h3 class="os-tl-title" data-i18n="edu_2_degree">Bisnis Daring dan Pemasaran (BDP)</h3>
+                  <p class="os-tl-sub" data-i18n="edu_2_inst">SMK Perintis 1 Depok</p>
+                </div>
               </div>
-              <h3 class="os-tl-title">Anggota Divisi IT - Pemira Polimedia</h3>
-              <p class="os-tl-sub">Pemilihan Raya Polimedia - Input database menggunakan MySQL &amp; audit data pemilihan</p>
             </div>
-            <div class="os-tl-item">
-              <div class="os-tl-top">
-                <span class="os-tl-period">2026 - Sekarang</span>
-                <span class="os-chip os-chip--sage">Organisasi</span>
-              </div>
-              <h3 class="os-tl-title">Kepala Departemen Bendahara</h3>
-              <p class="os-tl-sub">LDK IMIP Polimedia - Pengelolaan kas &amp; sistem laporan keuangan</p>
-            </div>
-            <div class="os-tl-item">
-              <div class="os-tl-top">
-                <span class="os-tl-period" data-i18n="edu_1_period">2024 - Sekarang</span>
-                <span class="os-chip os-chip--blue" data-i18n="edu_1_status">Sedang Berjalan</span>
-              </div>
-              <h3 class="os-tl-title" data-i18n="edu_1_degree">Teknologi Rekayasa Multimedia</h3>
-              <p class="os-tl-sub">Politeknik Negeri Media Kreatif (Polimedia) • IPK 3.60</p>
-            </div>
-            <div class="os-tl-item">
-              <div class="os-tl-top">
-                <span class="os-tl-period">2025 &amp; 2026</span>
-                <span class="os-chip os-chip--amber">Kepanitiaan</span>
-              </div>
-              <h3 class="os-tl-title">Mentor PKKMB Polimedia</h3>
-              <p class="os-tl-sub">Mendampingi mahasiswa baru selama 2 periode berturut-turut</p>
-            </div>
-            <div class="os-tl-item">
-              <div class="os-tl-top">
-                <span class="os-tl-period">2025</span>
-                <span class="os-chip">Kepanitiaan</span>
-              </div>
-              <h3 class="os-tl-title">PJ Lomba Badminton - Olimpiade Polimedia</h3>
-              <p class="os-tl-sub">Divisi Acara • Koordinasi teknis pertandingan</p>
-            </div>
-            <div class="os-tl-item">
-              <div class="os-tl-top">
-                <span class="os-tl-period">2025</span>
-                <span class="os-chip">Organisasi</span>
-              </div>
-              <h3 class="os-tl-title">Anggota Divisi Kaderisasi - LDK IMIP</h3>
-              <p class="os-tl-sub">Pembinaan dan regenerasi anggota</p>
-            </div>
-            <div class="os-tl-item">
-              <div class="os-tl-top">
-                <span class="os-tl-period">2023</span>
-                <span class="os-chip">PKL</span>
-              </div>
-              <h3 class="os-tl-title">Praktik Kerja Lapangan - Ramayana</h3>
-              <p class="os-tl-sub">Display &amp; pelayanan pelanggan selama 3 bulan</p>
-            </div>
-            <div class="os-tl-item">
-              <div class="os-tl-top">
-                <span class="os-tl-period" data-i18n="edu_2_period">2021 - 2024</span>
-                <span class="os-chip" data-i18n="edu_2_status">Lulus</span>
-              </div>
-              <h3 class="os-tl-title" data-i18n="edu_2_degree">Bisnis Daring dan Pemasaran (BDP)</h3>
-              <p class="os-tl-sub" data-i18n="edu_2_inst">SMK Perintis 1 Depok</p>
-            </div>
-          </div>
-        </div>
 
-        <div class="os-tab-panel" id="tab-skill" role="tabpanel" hidden>
-          <div class="os-skill-list">
-            <div class="os-skill-row">
-              <div class="os-skill-head"><span data-i18n="skill_3">AI-Assisted Web Development</span><span class="os-skill-pct">90%</span></div>
-              <div class="os-skill-track"><div class="os-skill-fill" style="width:90%"></div></div>
-            </div>
-            <div class="os-skill-row">
-              <div class="os-skill-head"><span data-i18n="skill_1">Perancangan Sistem &amp; Alur Bisnis</span><span class="os-skill-pct">88%</span></div>
-              <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--sage" style="width:88%"></div></div>
-            </div>
-            <div class="os-skill-row">
-              <div class="os-skill-head"><span data-i18n="skill_4">Google Workspace &amp; Otomasi Data</span><span class="os-skill-pct">86%</span></div>
-              <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--teal" style="width:86%"></div></div>
-            </div>
-            <div class="os-skill-row">
-              <div class="os-skill-head"><span data-i18n="skill_2">UI/UX &amp; Antarmuka Web</span><span class="os-skill-pct">85%</span></div>
-              <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--violet" style="width:85%"></div></div>
-            </div>
-            <div class="os-skill-row">
-              <div class="os-skill-head"><span data-i18n="skill_5">Deployment &amp; Iterasi Produk</span><span class="os-skill-pct">82%</span></div>
-              <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--amber" style="width:82%"></div></div>
-            </div>
-            <div class="os-skill-row">
-              <div class="os-skill-head"><span data-i18n="skill_6">Desain Grafis &amp; Video Editing (Canva, CapCut)</span><span class="os-skill-pct">70%</span></div>
-              <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--coral" style="width:70%"></div></div>
+            <div class="os-tab-panel" id="tab-skill" role="tabpanel" hidden>
+              <div class="os-specs-explorer">
+                <p class="os-specs-hint" data-i18n="notes_tool_hint">Klik tool untuk lihat pemakaian nyata di proyek:</p>
+                <div class="os-tool-chips" role="group" aria-label="Explorer teknologi">
+                  <button type="button" class="os-tool-chip is-active" data-tool-info="Dipakai di: SoleCare (React 18) & Web Polimedia Fasilitas (Next.js 16).">React &amp; Next.js</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Divisi IT Pemira Polimedia (input & audit MySQL) & Polimedia Fasilitas (PostgreSQL).">MySQL &amp; PostgreSQL</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Dana IMIP, PinjamIMIP (kompresi foto KTM ke Google Drive), & SoleCare.">Apps Script &amp; Sheets</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Indo Nih - 3D Product Commercial (modeling botol, Cycles lighting, & Python staging).">Blender &amp; Python</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Wonderland AR - 7 Keajaiban Dunia (Zappar WebAR, Unity 3D, narasi & kuis).">WebAR &amp; Unity 3D</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Cluster 32 Serpens (27 bintang interaktif) & GenSurat (A4 live preview PWA).">Canvas &amp; PWA</button>
+                </div>
+                <div id="os-tool-readout" class="os-tool-readout" aria-live="polite">Dipakai di: SoleCare (React 18) &amp; Web Polimedia Fasilitas (Next.js 16).</div>
+              </div>
+
+              <div class="os-skill-list">
+                <div class="os-skill-row">
+                  <div class="os-skill-head"><span data-i18n="skill_3">AI-Assisted Web Development</span><span class="os-skill-pct">90%</span></div>
+                  <div class="os-skill-track"><div class="os-skill-fill" style="width:90%"></div></div>
+                </div>
+                <div class="os-skill-row">
+                  <div class="os-skill-head"><span data-i18n="skill_1">Perancangan Sistem &amp; Alur Bisnis</span><span class="os-skill-pct">88%</span></div>
+                  <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--sage" style="width:88%"></div></div>
+                </div>
+                <div class="os-skill-row">
+                  <div class="os-skill-head"><span data-i18n="skill_4">Google Workspace &amp; Otomasi Data</span><span class="os-skill-pct">86%</span></div>
+                  <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--teal" style="width:86%"></div></div>
+                </div>
+                <div class="os-skill-row">
+                  <div class="os-skill-head"><span data-i18n="skill_2">UI/UX &amp; Antarmuka Web</span><span class="os-skill-pct">85%</span></div>
+                  <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--violet" style="width:85%"></div></div>
+                </div>
+                <div class="os-skill-row">
+                  <div class="os-skill-head"><span data-i18n="skill_5">Deployment &amp; Iterasi Produk</span><span class="os-skill-pct">82%</span></div>
+                  <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--amber" style="width:82%"></div></div>
+                </div>
+                <div class="os-skill-row">
+                  <div class="os-skill-head"><span data-i18n="skill_6">Desain Grafis &amp; Video Editing (Canva, CapCut)</span><span class="os-skill-pct">70%</span></div>
+                  <div class="os-skill-track"><div class="os-skill-fill os-skill-fill--coral" style="width:70%"></div></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <button type="button" class="os-mobile-sheet-homebar" data-close-window="win-about" aria-label="Tutup About.txt dan kembali ke Home">
+      <button type="button" class="os-mobile-sheet-homebar" data-close-window="win-about" aria-label="Tutup Notes.app dan kembali ke Beranda">
         <span aria-hidden="true"></span>
       </button>
     </section>
 
     <!-- ====================================================================
-         WINDOW 3: Layanan.app (3 Tiers Rp 100k/550k/450k + 4 Terms)
+         APP 3: Store.app - Interactive Package Calculator & Checkout
          ==================================================================== -->
-    <section class="os-window" id="win-services" data-window="Layanan.app" aria-labelledby="title-win-services" hidden>
+    <section class="os-window" id="win-services" data-window="Store.app" aria-labelledby="title-win-services" hidden>
       <div class="os-window-bar">
         <div class="os-traffic-lights">
-          <button type="button" class="os-dot os-dot--close" data-close-window="win-services" aria-label="Tutup Layanan.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2.2" y1="2.2" x2="7.8" y2="7.8"/><line x1="7.8" y1="2.2" x2="2.2" y2="7.8"/></svg></span></button>
-          <button type="button" class="os-dot os-dot--min" data-min-window="win-services" aria-label="Sembunyikan Layanan.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
-          <button type="button" class="os-dot os-dot--max" data-max-window="win-services" data-max-label="Layanan.app" aria-label="Perbesar Layanan.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="2" x2="5" y2="8"/><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--close" data-close-window="win-services" aria-label="Tutup Store.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2.2" y1="2.2" x2="7.8" y2="7.8"/><line x1="7.8" y1="2.2" x2="2.2" y2="7.8"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--min" data-min-window="win-services" aria-label="Sembunyikan Store.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--max" data-max-window="win-services" data-max-label="Store.app" aria-label="Perbesar Store.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="2" x2="5" y2="8"/><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
         </div>
-        <span class="os-window-title" id="title-win-services">Layanan.app - Paket &amp; Ketentuan</span>
-        <span class="os-window-badge">Pricing</span>
+        <span class="os-window-title" id="title-win-services">Store.app - Paket &amp; Estimator</span>
+        <span class="os-window-badge">Store</span>
       </div>
       <div class="os-mobile-sheet-bar">
         <button type="button" class="os-mobile-back" data-close-window="win-services" aria-label="Kembali ke Beranda">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
           <span data-i18n="mobile_home_btn">Beranda</span>
         </button>
-        <span class="os-mobile-sheet-title">Layanan.app</span>
+        <span class="os-mobile-sheet-title">Store.app</span>
         <div class="os-lang-toggle" role="group" aria-label="Bahasa">
           <button type="button" class="lang-opt active" data-lang="id">ID</button>
           <button type="button" class="lang-opt" data-lang="en">EN</button>
         </div>
       </div>
 
-      <div class="os-window-body">
+      <div class="os-window-body os-store-body">
         <div class="os-app-intro">
           <h2 class="os-app-title" data-i18n="serv_title">Tiga Cara Kerja Sama</h2>
           <p class="os-app-sub" data-i18n="serv_subtitle">Pilihan paket pengerjaan website dan aplikasi web, jelas sejak awal.</p>
         </div>
 
-        <div class="os-services-grid">
-          <article class="os-tier-card">
+        <div class="os-services-grid" role="radiogroup" aria-label="Pilih paket layanan">
+          <article class="os-tier-card" role="radio" tabindex="0" aria-checked="false" data-tier-id="single" data-tier-name="Single Page" data-tier-price="Rp 100.000" data-tier-duration="1-2 minggu" data-tier-dp="Estimasi DP (40%): Rp 40.000">
             <span class="os-tier-code">01 // SINGLE_PAGE</span>
             <h3 class="os-tier-name">Single Page</h3>
             <p class="os-tier-desc" data-i18n="serv_1_desc">Cocok buat kamu yang butuh landing page untuk memperkenalkan produk, bisnis, acara, atau layanan dengan tampilan menarik dan informatif.</p>
@@ -612,13 +713,11 @@
               <li data-i18n="serv_1_f1">Satu halaman lengkap dengan desain responsif untuk HP dan laptop.</li>
               <li data-i18n="serv_1_f2">Estimasi pengerjaan 1-2 minggu.</li>
               <li data-i18n="serv_1_f3">Optimasi performa dan SEO dasar, termasuk Open Graph.</li>
-              <li data-i18n="serv_1_f4">Tombol CTA ke WhatsApp, email, atau formulir.</li>
               <li data-i18n="serv_1_f5">Garansi perbaikan bug 30 hari setelah rilis.</li>
             </ul>
-            <button type="button" class="os-btn os-btn--light os-btn--sm" data-service-prefill="Single Page (Rp 100.000)" data-i18n="serv_1_cta">Mulai Single Page ↗</button>
           </article>
 
-          <article class="os-tier-card os-tier-card--featured">
+          <article class="os-tier-card os-tier-card--featured is-selected" role="radio" tabindex="0" aria-checked="true" data-tier-id="full" data-tier-name="Full Build" data-tier-price="Rp 550.000" data-tier-duration="3-6 minggu" data-tier-dp="Estimasi DP (40%): Rp 220.000">
             <span class="os-tier-badge" data-i18n="serv_2_badge">Paling Diminati</span>
             <span class="os-tier-code">02 // FULL_BUILD</span>
             <h3 class="os-tier-name">Full Build</h3>
@@ -631,14 +730,11 @@
               <li data-i18n="serv_2_f1">Website multi-halaman atau sistem operasional (3-6 minggu).</li>
               <li data-i18n="serv_2_f2">Perancangan alur sistem dan struktur data sebelum pengembangan.</li>
               <li data-i18n="serv_2_f3">Database fleksibel: Google Sheets &amp; Apps Script hingga PostgreSQL.</li>
-              <li data-i18n="serv_2_f4">Dukungan ekspor laporan PDF/DOCX atau dashboard admin.</li>
-              <li data-i18n="serv_2_f5">Bantuan deployment agar aplikasi bisa diakses online.</li>
               <li data-i18n="serv_2_f6">Garansi perbaikan bug 60 hari setelah serah terima.</li>
             </ul>
-            <button type="button" class="os-btn os-btn--primary os-btn--sm" data-service-prefill="Full Build (Rp 550.000)" data-i18n="serv_2_cta">Diskusi Full Build ↗</button>
           </article>
 
-          <article class="os-tier-card">
+          <article class="os-tier-card" role="radio" tabindex="0" aria-checked="false" data-tier-id="retainer" data-tier-name="Pendampingan Bulanan" data-tier-price="Rp 450.000/bulan" data-tier-duration="4 hari kerja/bln" data-tier-dp="Tagihan bulanan: Rp 450.000">
             <span class="os-tier-code">03 // RETAINER</span>
             <h3 class="os-tier-name" data-i18n="serv_3_title">Pendampingan Bulanan</h3>
             <p class="os-tier-desc" data-i18n="serv_3_desc">Website sudah jadi, tapi masih butuh perawatan atau pengembangan rutin? Cocok untuk menjaga sistem tetap optimal.</p>
@@ -650,15 +746,22 @@
               <li data-i18n="serv_3_f1">Alokasi 4 hari kerja efektif per bulan.</li>
               <li data-i18n="serv_3_f2">Pembaruan konten, fitur ringan, dan peningkatan UX berkala.</li>
               <li data-i18n="serv_3_f3">Respons minggu yang sama via email atau WhatsApp.</li>
-              <li data-i18n="serv_3_f4">Pengecekan performa dan backup data rutin.</li>
               <li data-i18n="serv_3_f5">Bisa dijeda/dihentikan dengan pemberitahuan 14-30 hari.</li>
             </ul>
-            <button type="button" class="os-btn os-btn--light os-btn--sm" data-service-prefill="Pendampingan Bulanan (Rp 450.000/bln)" data-i18n="serv_3_cta">Bahas Retainer ↗</button>
           </article>
         </div>
 
-        <div class="os-terms-box">
-          <h3 class="os-terms-heading" data-i18n="terms_comment">// KETENTUAN KERJA SAMA - Biar dari Awal Sama-Sama Jelas</h3>
+        <!-- Interactive Scope Add-ons -->
+        <div class="os-store-addons">
+          <span class="os-addons-title" data-i18n="store_addons_title">Cakupan Tambahan:</span>
+          <label class="os-addon-check"><input type="checkbox" value="Deploy Gratis (GitHub / Cloudflare Pages)" checked> <span data-i18n="store_addon_deploy">Bantu Deploy Gratis (GitHub / Cloudflare Pages)</span></label>
+          <label class="os-addon-check"><input type="checkbox" value="Integrasi WhatsApp / Form" checked> <span data-i18n="store_addon_wa">Integrasi Tombol CTA / Form ke WhatsApp</span></label>
+          <label class="os-addon-check"><input type="checkbox" value="Setup Database (Sheets / SQL)"> <span data-i18n="store_addon_db">Setup Database (Google Sheets / SQL)</span></label>
+        </div>
+
+        <!-- Collapsible Terms Accordion -->
+        <details class="os-terms-details" id="store-terms-details">
+          <summary class="os-terms-summary" data-i18n="store_terms_toggle">Ketentuan Kerja Sama (4 Poin)</summary>
           <div class="os-terms-grid">
             <div class="os-term-item">
               <h4 data-i18n="term_1_title">01. Pembayaran</h4>
@@ -677,100 +780,215 @@
               <p data-i18n="term_4_desc">Klien menyiapkan logo, teks, dan data awal. Setelah pembayaran lunas, seluruh kode dan aset proyek menjadi hak milik klien.</p>
             </div>
           </div>
-        </div>
+        </details>
       </div>
-      <button type="button" class="os-mobile-sheet-homebar" data-close-window="win-services" aria-label="Tutup Layanan.app dan kembali ke Home">
+
+      <!-- Sticky Bottom Checkout Bar -->
+      <div class="os-store-checkout" aria-live="polite">
+        <div class="os-checkout-info">
+          <strong id="store-selected-name">Full Build (Rp 550.000)</strong>
+          <span id="store-selected-meta">3-6 minggu • Estimasi DP (40%): Rp 220.000</span>
+        </div>
+        <button type="button" id="store-checkout-btn" class="os-btn os-btn--primary os-btn--sm" data-i18n="store_checkout_btn">Checkout ke Diskusi ↗</button>
+      </div>
+      <button type="button" class="os-mobile-sheet-homebar" data-close-window="win-services" aria-label="Tutup Store.app dan kembali ke Beranda">
         <span aria-hidden="true"></span>
       </button>
     </section>
 
     <!-- ====================================================================
-         WINDOW 4: Kontak.app (1-Click Copy Email + Socials + Mailto Form)
+         APP 4: Messenger - Live Chat & Dual WA / Email Composer
          ==================================================================== -->
-    <section class="os-window" id="win-contact" data-window="Kontak.app" aria-labelledby="title-win-contact" hidden>
+    <section class="os-window" id="win-contact" data-window="Messenger" aria-labelledby="title-win-contact" hidden>
       <div class="os-window-bar">
         <div class="os-traffic-lights">
-          <button type="button" class="os-dot os-dot--close" data-close-window="win-contact" aria-label="Tutup Kontak.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2.2" y1="2.2" x2="7.8" y2="7.8"/><line x1="7.8" y1="2.2" x2="2.2" y2="7.8"/></svg></span></button>
-          <button type="button" class="os-dot os-dot--min" data-min-window="win-contact" aria-label="Sembunyikan Kontak.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
-          <button type="button" class="os-dot os-dot--max" data-max-window="win-contact" data-max-label="Kontak.app" aria-label="Perbesar Kontak.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="2" x2="5" y2="8"/><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--close" data-close-window="win-contact" aria-label="Tutup Messenger"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2.2" y1="2.2" x2="7.8" y2="7.8"/><line x1="7.8" y1="2.2" x2="2.2" y2="7.8"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--min" data-min-window="win-contact" aria-label="Sembunyikan Messenger"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--max" data-max-window="win-contact" data-max-label="Messenger" aria-label="Perbesar Messenger"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="2" x2="5" y2="8"/><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
         </div>
-        <span class="os-window-title" id="title-win-contact">Kontak.app - Hubungi Saya</span>
-        <span class="os-window-badge">Mail</span>
+        <span class="os-window-title" id="title-win-contact">Messenger - Riski Raditiya</span>
+        <span class="os-window-badge">Chat</span>
       </div>
       <div class="os-mobile-sheet-bar">
         <button type="button" class="os-mobile-back" data-close-window="win-contact" aria-label="Kembali ke Beranda">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
           <span data-i18n="mobile_home_btn">Beranda</span>
         </button>
-        <span class="os-mobile-sheet-title">Kontak.app</span>
+        <span class="os-mobile-sheet-title">Messenger</span>
         <div class="os-lang-toggle" role="group" aria-label="Bahasa">
           <button type="button" class="lang-opt active" data-lang="id">ID</button>
           <button type="button" class="lang-opt" data-lang="en">EN</button>
         </div>
       </div>
 
-      <div class="os-window-body">
-        <div class="os-app-intro">
-          <h2 class="os-app-title" data-i18n="contact_title">Hubungi Saya</h2>
-          <p class="os-app-sub" data-i18n="contact_subtitle">Punya ide atau proyek? Mulai aja dari obrolan santai.</p>
-        </div>
-
-        <div class="os-contact-grid">
-          <div class="os-contact-info">
-            <div class="os-info-card">
-              <span class="os-info-label">Status</span>
-              <span class="os-chip os-chip--sage">
-                <span class="os-status-dot" aria-hidden="true"></span>
-                <span data-i18n="hero_badge_open">Terbuka untuk Magang &amp; Kolaborasi</span>
-              </span>
-            </div>
-
-            <div class="os-info-card">
-              <span class="os-info-label">Email</span>
-              <div class="os-email-row">
-                <a href="mailto:iqirrt@gmail.com" class="os-info-value">iqirrt@gmail.com</a>
-                <button type="button" id="copy-email-btn" class="os-copy-btn">Salin</button>
+      <div class="os-window-body os-messenger-body">
+        <div class="os-messenger-shell">
+          <!-- Profile Sidebar (Desktop) / Compact Chat Header (Mobile) -->
+          <aside class="os-chat-profile">
+            <div class="os-chat-head">
+              <img src="assets/images/hero-riski-dark.jpg" alt="Riski Raditiya" class="os-chat-avatar" width="44" height="44">
+              <div>
+                <strong class="os-chat-name">Riski Raditiya</strong>
+                <span class="os-chat-status"><span class="os-status-dot" aria-hidden="true"></span><span data-i18n="chat_online">Online - Depok, WIB</span></span>
               </div>
             </div>
 
-            <div class="os-info-card">
-              <span class="os-info-label">WhatsApp / Telepon</span>
-              <a href="https://wa.me/6285972535329" target="_blank" rel="noopener noreferrer" class="os-info-value">0859-7253-5329</a>
-            </div>
-
-            <div class="os-info-card">
-              <span class="os-info-label" data-i18n="contact_location_label">Lokasi</span>
-              <span class="os-info-value">Depok, Jawa Barat, Indonesia</span>
+            <div class="os-chat-direct">
+              <div class="os-email-row">
+                <a href="mailto:iqirrt@gmail.com" class="os-chat-email">iqirrt@gmail.com</a>
+                <button type="button" id="copy-email-btn" class="os-copy-btn">Salin</button>
+              </div>
+              <a href="https://wa.me/6285972535329" target="_blank" rel="noopener noreferrer" class="os-chat-wa-link">WA: 0859-7253-5329 ↗</a>
             </div>
 
             <div class="os-social-row">
               <a href="https://github.com/bendaharakerenbgtt" target="_blank" rel="noopener noreferrer" class="os-social-link">GitHub ↗</a>
               <a href="https://www.linkedin.com/in/riski-raditiya-6370462b7/" target="_blank" rel="noopener noreferrer" class="os-social-link">LinkedIn ↗</a>
-              <a href="https://www.instagram.com/iqrl__?lqvp=MW9hdGx6Mm1qaXYzMA==" target="_blank" rel="noopener noreferrer" class="os-social-link">Instagram ↗</a>
+              <a href="https://www.instagram.com/iqrl__?lqvp=MW9hdGx6Mm1qaXYzMA==" target="_blank" rel="noopener noreferrer" class="os-social-link">IG ↗</a>
+            </div>
+          </aside>
+
+          <!-- Chat Thread & Composer -->
+          <div class="os-chat-thread">
+            <div class="os-chat-messages" id="os-chat-messages">
+              <div class="os-bubble os-bubble--in">
+                <p data-i18n="chat_welcome">Halo! Mau ngobrol soal magang IT, bikin website, atau kolaborasi proyek? Pilih topik cepat di bawah atau langsung ketik pesanmu ya.</p>
+                <span class="os-bubble-time">Riski • Ready</span>
+              </div>
+              <div class="os-bubble os-bubble--out" id="os-bubble-preview" hidden>
+                <p id="os-bubble-preview-text"></p>
+                <span class="os-bubble-time">Draft</span>
+              </div>
             </div>
 
-            <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" data-cv-link class="os-btn os-btn--dark os-btn--sm" data-i18n="hero_cv_cta">Unduh CV</a>
+            <div class="os-topic-chips" role="group" aria-label="Topik cepat">
+              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku tertarik diskusi soal peluang magang / kerja IT." data-i18n="chat_topic_intern">Magang / Kerja IT</button>
+              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau diskusi pembuatan website / aplikasi web." data-i18n="chat_topic_web">Bikin Website</button>
+              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau ngajak kolaborasi proyek bareng." data-i18n="chat_topic_collab">Kolaborasi Proyek</button>
+            </div>
+
+            <form id="os-contact-form" class="os-chat-composer" novalidate>
+              <div class="os-composer-row">
+                <div class="os-field">
+                  <label for="contact-name" class="sr-only" data-i18n="contact_form_name">Nama Lengkap</label>
+                  <input type="text" id="contact-name" name="name" autocomplete="name" data-i18n-placeholder="contact_form_name_ph" placeholder="Nama kamu..." required>
+                </div>
+                <div class="os-field">
+                  <label for="contact-email" class="sr-only" data-i18n="contact_form_email">Alamat Email</label>
+                  <input type="email" id="contact-email" name="email" autocomplete="email" spellcheck="false" data-i18n-placeholder="contact_form_email_ph" placeholder="email@domain.com..." required>
+                </div>
+              </div>
+              <div class="os-field">
+                <label for="contact-msg" class="sr-only" data-i18n="contact_form_msg">Pesan</label>
+                <textarea id="contact-msg" name="message" rows="3" autocomplete="off" data-i18n-placeholder="contact_form_msg_ph" placeholder="Ceritakan sedikit tentang ide atau kebutuhan proyekmu..." required></textarea>
+              </div>
+              <div class="os-composer-actions">
+                <button type="button" id="send-wa-btn" class="os-btn os-btn--wa os-btn--sm" data-i18n="chat_send_wa">Kirim via WhatsApp ↗</button>
+                <button type="submit" class="os-btn os-btn--primary os-btn--sm" data-i18n="chat_send_email">Kirim via Email ↗</button>
+              </div>
+              <p id="os-form-status" class="os-form-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
-
-          <form id="os-contact-form" class="os-form" novalidate>
-            <div class="os-field">
-              <label for="contact-name" data-i18n="contact_form_name">Nama Lengkap</label>
-              <input type="text" id="contact-name" name="name" autocomplete="name" data-i18n-placeholder="contact_form_name_ph" placeholder="Nama kamu…" required>
-            </div>
-            <div class="os-field">
-              <label for="contact-email" data-i18n="contact_form_email">Alamat Email</label>
-              <input type="email" id="contact-email" name="email" autocomplete="email" spellcheck="false" data-i18n-placeholder="contact_form_email_ph" placeholder="email@domain.com…" required>
-            </div>
-            <div class="os-field">
-              <label for="contact-msg" data-i18n="contact_form_msg">Pesan</label>
-              <textarea id="contact-msg" name="message" rows="5" autocomplete="off" data-i18n-placeholder="contact_form_msg_ph" placeholder="Ceritakan sedikit tentang ide atau kebutuhan proyekmu…" required></textarea>
-            </div>
-            <button type="submit" class="os-btn os-btn--primary" data-i18n="contact_form_send">Kirim Pesan</button>
-            <p id="os-form-status" class="os-form-status" role="status" aria-live="polite"></p>
-          </form>
         </div>
       </div>
-      <button type="button" class="os-mobile-sheet-homebar" data-close-window="win-contact" aria-label="Tutup Kontak.app dan kembali ke Home">
+      <button type="button" class="os-mobile-sheet-homebar" data-close-window="win-contact" aria-label="Tutup Messenger dan kembali ke Beranda">
+        <span aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <!-- ====================================================================
+         APP 5: CV.pdf - Built-in PDF Document Reader (Preview.app)
+         ==================================================================== -->
+    <section class="os-window" id="win-cv" data-window="CV.pdf" aria-labelledby="title-win-cv" hidden>
+      <div class="os-window-bar">
+        <div class="os-traffic-lights">
+          <button type="button" class="os-dot os-dot--close" data-close-window="win-cv" aria-label="Tutup CV.pdf"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2.2" y1="2.2" x2="7.8" y2="7.8"/><line x1="7.8" y1="2.2" x2="2.2" y2="7.8"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--min" data-min-window="win-cv" aria-label="Sembunyikan CV.pdf"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--max" data-max-window="win-cv" data-max-label="CV.pdf" aria-label="Perbesar CV.pdf"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="2" x2="5" y2="8"/><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+        </div>
+        <span class="os-window-title" id="title-win-cv">CV.pdf - Preview Reader</span>
+        <span class="os-window-badge">PDF</span>
+      </div>
+      <div class="os-mobile-sheet-bar">
+        <button type="button" class="os-mobile-back" data-close-window="win-cv" aria-label="Kembali ke Beranda">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+          <span data-i18n="mobile_home_btn">Beranda</span>
+        </button>
+        <span class="os-mobile-sheet-title">CV.pdf</span>
+        <div class="os-lang-toggle" role="group" aria-label="Bahasa">
+          <button type="button" class="lang-opt active" data-lang="id">ID</button>
+          <button type="button" class="lang-opt" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <!-- PDF Reader Toolbar -->
+      <div class="os-pdf-toolbar">
+        <span class="os-pdf-filename" id="cv-filename-label">CV_Riski_Raditiya_ID.pdf</span>
+        <div class="os-pdf-zoom" role="group" aria-label="Zoom dokumen">
+          <button type="button" id="cv-zoom-out" class="os-zoom-btn" aria-label="Perkecil">-</button>
+          <span id="cv-zoom-label" class="os-zoom-label">100%</span>
+          <button type="button" id="cv-zoom-in" class="os-zoom-btn" aria-label="Perbesar">+</button>
+        </div>
+        <div class="os-pdf-actions">
+          <a href="cv/CV_Riski_Raditiya_ID.pdf" target="_blank" rel="noopener noreferrer" data-cv-link class="os-btn os-btn--light os-btn--sm" data-i18n="cv_open_raw">Buka PDF Asli ↗</a>
+          <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" data-cv-link class="os-btn os-btn--primary os-btn--sm" data-i18n="cv_download_btn">Unduh PDF</a>
+        </div>
+      </div>
+
+      <div class="os-window-body os-pdf-stage">
+        <article class="os-pdf-sheet" id="os-pdf-sheet">
+          <header class="os-pdf-header">
+            <div>
+              <h2 class="os-pdf-name">RISKI RADITIYA</h2>
+              <p class="os-pdf-role" data-i18n="cv_role_line">Web Developer | Interactive Media &amp; WebAR | AI-Assisted Development</p>
+              <p class="os-pdf-contact">iqirrt@gmail.com | (+62) 859-7253-5329 | Depok, Jawa Barat</p>
+            </div>
+            <img src="assets/images/hero-riski-dark.jpg" alt="Foto formal Riski Raditiya" class="os-pdf-photo" width="64" height="82">
+          </header>
+
+          <section class="os-pdf-sec">
+            <h3 data-i18n="cv_sum_title">Ringkasan Profesional</h3>
+            <p data-i18n="cv_sum_body">Mahasiswa aktif D4 Teknologi Rekayasa Multimedia di Politeknik Negeri Media Kreatif (IPK 3.60 / 4.00) dengan fokus pada pengembangan aplikasi web, sistem informasi, dan media interaktif (3D/WebAR). Terbiasa merancang alur sistem, database SQL/Sheets, serta antarmuka responsif dengan alur kerja AI-assisted development.</p>
+          </section>
+
+          <section class="os-pdf-sec">
+            <h3 data-i18n="cv_edu_title">Pendidikan</h3>
+            <div class="os-pdf-row"><strong>Politeknik Negeri Media Kreatif (Polimedia)</strong><span>2024 - Sekarang</span></div>
+            <p>D4 Teknologi Rekayasa Multimedia | IPK 3.60 / 4.00</p>
+            <div class="os-pdf-row"><strong>SMK Perintis 1 Depok - BDP</strong><span>2021 - 2024</span></div>
+          </section>
+
+          <section class="os-pdf-sec">
+            <h3 data-i18n="cv_proj_title">Proyek Teknologi Pilihan</h3>
+            <ul class="os-pdf-list">
+              <li><strong>SoleCare</strong> - Manajemen laundry sepatu (React 18, jsPDF, Google Sheets).</li>
+              <li><strong>Web Polimedia Fasilitas</strong> - Platform peminjaman ruang kampus (Next.js, PostgreSQL, Zod).</li>
+              <li><strong>GenSurat</strong> - Generator surat resmi ormawa PWA (HTML5, CSS3, JavaScript).</li>
+              <li><strong>Dana IMIP &amp; PinjamIMIP</strong> - Sistem kas &amp; inventaris (Apps Script, Google Drive).</li>
+              <li><strong>Wonderland AR &amp; Indo Nih 3D</strong> - Aplikasi WebAR 7 Keajaiban Dunia &amp; iklan botol 3D Blender.</li>
+              <li><strong>Cluster 32 Serpens</strong> - Microsite rasi bintang interaktif (HTML5 Canvas &amp; Web Audio).</li>
+            </ul>
+          </section>
+
+          <section class="os-pdf-sec">
+            <h3 data-i18n="cv_exp_title">Pengalaman &amp; Kepanitiaan</h3>
+            <div class="os-pdf-row"><strong>Anggota Divisi IT - Pemira Polimedia</strong><span>13 - 21 Des 2026</span></div>
+            <p>Input &amp; audit database pemilihan menggunakan MySQL.</p>
+            <div class="os-pdf-row"><strong>Kepala Departemen Bendahara - LDK IMIP</strong><span>2026 - Sekarang</span></div>
+            <div class="os-pdf-row"><strong>Mentor PKKMB Polimedia</strong><span>2025 &amp; 2026</span></div>
+            <div class="os-pdf-row"><strong>PJ Lomba Badminton - Olimpiade Polimedia</strong><span>2025</span></div>
+            <div class="os-pdf-row"><strong>Anggota Divisi Kaderisasi - LDK IMIP</strong><span>2025</span></div>
+            <div class="os-pdf-row"><strong>PKL Store Display &amp; SPG - Ramayana</strong><span>2023 (3 Bulan)</span></div>
+          </section>
+
+          <section class="os-pdf-sec">
+            <h3 data-i18n="cv_skills_title">Keahlian &amp; Perangkat</h3>
+            <p><strong>Web &amp; Database:</strong> React, Next.js, TypeScript, JavaScript, HTML5/CSS3, PostgreSQL, MySQL, Zod, Google Apps Script &amp; Sheets.</p>
+            <p><strong>3D, Design &amp; Tools:</strong> Blender (Python), WebAR (Zappar), Unity, Figma, Git/GitHub, Canva, CapCut, AI-Assisted Workflow.</p>
+          </section>
+        </article>
+      </div>
+      <button type="button" class="os-mobile-sheet-homebar" data-close-window="win-cv" aria-label="Tutup CV.pdf dan kembali ke Beranda">
         <span aria-hidden="true"></span>
       </button>
     </section>
@@ -779,9 +997,10 @@
 
     <div id="os-context-menu" class="os-context-menu" role="menu" aria-label="Menu Desktop" hidden>
       <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-projects">Buka Karya.app</button>
-      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-about">Buka About.txt</button>
-      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-services">Buka Layanan.app</button>
-      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-contact">Buka Kontak.app</button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-about">Buka Notes.app</button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-services">Buka Store.app</button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-contact">Buka Messenger</button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-cv">Buka CV.pdf</button>
       <div class="os-ctx-sep" role="separator"></div>
       <button type="button" class="os-ctx-item" role="menuitem" id="ctx-align-icons">Rapikan Ikon Desktop</button>
       <button type="button" class="os-ctx-item" role="menuitem" id="ctx-reset-layout">Reset Tata Letak Jendela</button>
@@ -798,44 +1017,45 @@
     <nav class="os-dock" aria-label="Dock Aplikasi">
       <button type="button" class="os-dock-item" data-open-window="win-projects" aria-label="Karya.app">
         <span class="os-dock-glyph os-icon-glyph--blue" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
         </span>
         <span class="os-dock-text" data-i18n="nav_short_proj">Karya</span>
         <span class="os-dock-dot" aria-hidden="true"></span>
       </button>
 
-      <button type="button" class="os-dock-item" data-open-window="win-about" aria-label="About.txt">
+      <button type="button" class="os-dock-item" data-open-window="win-about" aria-label="Notes.app">
         <span class="os-dock-glyph os-icon-glyph--indigo" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
         </span>
-        <span class="os-dock-text" data-i18n="nav_short_about">Tentang</span>
+        <span class="os-dock-text">Notes</span>
         <span class="os-dock-dot" aria-hidden="true"></span>
       </button>
 
-      <button type="button" class="os-dock-item" data-open-window="win-services" aria-label="Layanan.app">
+      <button type="button" class="os-dock-item" data-open-window="win-services" aria-label="Store.app">
         <span class="os-dock-glyph os-icon-glyph--amber" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         </span>
-        <span class="os-dock-text" data-i18n="nav_short_serv">Layanan</span>
+        <span class="os-dock-text">Store</span>
         <span class="os-dock-dot" aria-hidden="true"></span>
       </button>
 
-      <button type="button" class="os-dock-item" data-open-window="win-contact" aria-label="Kontak.app">
+      <button type="button" class="os-dock-item" data-open-window="win-contact" aria-label="Messenger">
         <span class="os-dock-glyph os-icon-glyph--sage" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </span>
-        <span class="os-dock-text" data-i18n="nav_short_contact">Kontak</span>
+        <span class="os-dock-text">Chat</span>
         <span class="os-dock-dot" aria-hidden="true"></span>
       </button>
 
       <span class="os-dock-sep" aria-hidden="true"></span>
 
-      <a href="cv/CV_Riski_Raditiya_ID.pdf" download="CV_Riski_Raditiya_ID.pdf" data-cv-link class="os-dock-item" aria-label="Unduh CV PDF">
+      <button type="button" class="os-dock-item" data-open-window="win-cv" aria-label="Buka CV.pdf">
         <span class="os-dock-glyph os-icon-glyph--coral" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>
         </span>
         <span class="os-dock-text">CV.pdf</span>
-      </a>
+        <span class="os-dock-dot" aria-hidden="true"></span>
+      </button>
 
       <button type="button" id="os-reset-layout" class="os-dock-item" aria-label="Reset posisi jendela">
         <span class="os-dock-glyph os-icon-glyph--ink" aria-hidden="true">
@@ -846,7 +1066,7 @@
     </nav>
   </div>
 
-  <script src="js/i18n.js?v=os11"></script>
-  <script src="js/riskios-main.js?v=os11"></script>
+  <script src="js/i18n.js?v=os12"></script>
+  <script src="js/riskios-main.js?v=os12"></script>
 </body>
 </html>

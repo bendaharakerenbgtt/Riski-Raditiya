@@ -1,6 +1,6 @@
 /* ==========================================================================
    RiskiOS - Lightweight Window Manager, Desktop Icons, Marquee, Context Menu
-   & Mobile iOS Sheets. Zero WebGL, zero heavy blur, GPU translate3d only.
+   & 5 Native Software Apps (Creator Feed, Notes, Store, Messenger, CV Reader)
    ========================================================================== */
 (function () {
   'use strict';
@@ -11,6 +11,7 @@
 
   let topZ = 20;
   let activeLang = 'id';
+  let cvZoom = 100;
   const dragState = new WeakMap();
   const iconPos = new WeakMap();
   const pendingTimers = new WeakMap();
@@ -23,11 +24,15 @@
     '#projects': 'win-projects',
     '#karya': 'win-projects',
     '#about': 'win-about',
+    '#notes': 'win-about',
     '#tentang': 'win-about',
     '#services': 'win-services',
+    '#store': 'win-services',
     '#layanan': 'win-services',
     '#contact': 'win-contact',
-    '#kontak': 'win-contact'
+    '#chat': 'win-contact',
+    '#kontak': 'win-contact',
+    '#cv': 'win-cv'
   };
 
   const WALLPAPERS = [
@@ -37,13 +42,24 @@
     { key: 'midnight', label: 'Midnight Slate' }
   ];
 
+  const DEFAULT_LAYOUT = {
+    'win-projects': { left: 122, top: 52, width: 655, height: 585, open: true },
+    'win-about': { left: 794, top: 52, width: 500, height: 585, open: true },
+    'win-services': { left: 155, top: 68, width: 830, height: 560, open: false },
+    'win-contact': { left: 225, top: 74, width: 700, height: 525, open: false },
+    'win-cv': { left: 195, top: 60, width: 760, height: 575, open: false }
+  };
+
+  function getActiveLang() {
+    const lang = document.documentElement.getAttribute('lang');
+    return lang === 'en' ? 'en' : 'id';
+  }
+
   function applyWallpaper(key) {
     const found = WALLPAPERS.find((w) => w.key === key) || WALLPAPERS[0];
     document.body.setAttribute('data-wallpaper', found.key);
     const btn = document.getElementById('ctx-cycle-wallpaper');
-    if (btn) {
-      btn.textContent = `Ganti Wallpaper: ${found.label}`;
-    }
+    if (btn) btn.textContent = `Ganti Wallpaper: ${found.label}`;
     try {
       localStorage.setItem('riskios_wallpaper', found.key);
     } catch (e) {}
@@ -55,18 +71,6 @@
     const idx = WALLPAPERS.findIndex((w) => w.key === cur);
     const next = WALLPAPERS[(idx + 1) % WALLPAPERS.length];
     applyWallpaper(next.key);
-  }
-
-  const DEFAULT_LAYOUT = {
-    'win-projects': { left: 124, top: 54, width: 650, height: 575, open: true },
-    'win-about': { left: 794, top: 54, width: 495, height: 575, open: true },
-    'win-services': { left: 170, top: 72, width: 820, height: 550, open: false },
-    'win-contact': { left: 260, top: 82, width: 660, height: 515, open: false }
-  };
-
-  function getActiveLang() {
-    const lang = document.documentElement.getAttribute('lang');
-    return lang === 'en' ? 'en' : 'id';
   }
 
   function clearPendingTimer(el) {
@@ -93,6 +97,13 @@
     try {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     } catch (e) {}
+  }
+
+  function stopAllInlineVideos() {
+    document.querySelectorAll('.os-video-host.is-playing').forEach((host) => {
+      host.classList.remove('is-playing');
+      host.querySelectorAll('.os-inline-video, .os-video-close-btn').forEach((el) => el.remove());
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -271,6 +282,7 @@
   function closeWindow(id) {
     const win = document.getElementById(id);
     if (!win) return;
+    if (id === 'win-projects') stopAllInlineVideos();
 
     clearPendingTimer(win);
 
@@ -306,6 +318,7 @@
   function minimizeWindow(id) {
     const win = document.getElementById(id);
     if (!win) return;
+    if (id === 'win-projects') stopAllInlineVideos();
     if (isMobile()) {
       closeWindow(id);
       return;
@@ -341,6 +354,7 @@
 
   function resetDesktopLayout() {
     hideContextMenu();
+    stopAllInlineVideos();
     document.querySelectorAll('.os-window[data-window]').forEach((win) => {
       clearPendingTimer(win);
       const cfg = DEFAULT_LAYOUT[win.id];
@@ -451,16 +465,7 @@
       return;
     }
     if (icon.tagName === 'A' && icon.href) {
-      if (icon.hasAttribute('download')) {
-        const a = document.createElement('a');
-        a.href = icon.getAttribute('href');
-        a.download = icon.getAttribute('download') || '';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      } else {
-        window.open(icon.href, '_blank', 'noopener,noreferrer');
-      }
+      window.open(icon.href, '_blank', 'noopener,noreferrer');
     }
   }
 
@@ -525,8 +530,8 @@
           didDrag = false;
           return;
         }
-        // Single-click selects; clicking an already-selected icon opens it cleanly
         if (icon.classList.contains('is-selected')) {
+          activateDesktopIcon(icon);
           return;
         }
         e.preventDefault();
@@ -557,7 +562,6 @@
     const menu = document.getElementById('os-context-menu');
     if (!desktop) return;
 
-    // Rubber-band marquee selection on empty desktop
     if (marquee) {
       desktop.addEventListener('pointerdown', (e) => {
         if (isMobile() || e.button !== 0) return;
@@ -606,7 +610,6 @@
       });
     }
 
-    // Right-click desktop context menu
     if (menu) {
       desktop.addEventListener('contextmenu', (e) => {
         if (isMobile()) return;
@@ -614,7 +617,7 @@
         e.preventDefault();
         menu.hidden = false;
         const mw = menu.offsetWidth || 215;
-        const mh = menu.offsetHeight || 220;
+        const mh = menu.offsetHeight || 250;
         const x = Math.min(e.clientX, window.innerWidth - mw - 10);
         const y = Math.min(e.clientY, window.innerHeight - mh - 10);
         menu.style.left = `${Math.max(8, x)}px`;
@@ -640,30 +643,137 @@
   }
 
   /* ------------------------------------------------------------------------
-     Project Filter, About Tabs, Service Pre-Fill, Copy Email, Mailto Form
+     App 1: Karya.app - Creator Feed (Search, Filter, Grid/List, Inline Video)
      ------------------------------------------------------------------------ */
-  function setupProjectFilter() {
-    const btns = document.querySelectorAll('.os-filter-btn');
-    const cards = document.querySelectorAll('.os-proj-card');
-    if (!btns.length || !cards.length) return;
+  function playInlineVideo(host) {
+    if (!host) return;
+    const src = host.getAttribute('data-video-src');
+    const poster = host.getAttribute('data-video-poster') || '';
+    if (!src) return;
 
-    btns.forEach((btn) => {
+    stopAllInlineVideos();
+    host.classList.add('is-playing');
+
+    const video = document.createElement('video');
+    video.className = 'os-inline-video';
+    video.src = src;
+    if (poster) video.poster = poster;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'os-video-close-btn';
+    closeBtn.textContent = getActiveLang() === 'en' ? 'Close Video' : 'Tutup Video';
+    closeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      stopAllInlineVideos();
+    });
+
+    host.appendChild(video);
+    host.appendChild(closeBtn);
+    video.play().catch(() => {});
+  }
+
+  function setupCreatorFeed() {
+    const filterBtns = document.querySelectorAll('.os-filter-btn');
+    const searchInput = document.getElementById('proj-search-input');
+    const cards = document.querySelectorAll('.os-proj-card');
+    const spotlight = document.getElementById('proj-spotlight');
+    const emptyState = document.getElementById('proj-empty-state');
+    const resetBtn = document.getElementById('proj-reset-search');
+    const grid = document.getElementById('os-proj-grid');
+    const gridBtn = document.getElementById('proj-view-grid');
+    const listBtn = document.getElementById('proj-view-list');
+
+    let currentFilter = 'all';
+
+    function applyFilter() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category') || '';
+        const hasVideo = card.getAttribute('data-has-video') === 'true';
+        const hay = ((card.getAttribute('data-search') || '') + ' ' + card.textContent).toLowerCase();
+
+        const matchCat = currentFilter === 'all'
+          || (currentFilter === 'video' ? hasVideo : cat === currentFilter);
+        const matchQuery = !q || hay.includes(q);
+        const show = matchCat && matchQuery;
+
+        card.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      if (spotlight) {
+        const showSpotlight = !q && (currentFilter === 'all' || currentFilter === 'video' || currentFilter === 'ar');
+        spotlight.hidden = !showSpotlight;
+      }
+
+      if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+      }
+    }
+
+    filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter') || 'all';
-        btns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        cards.forEach((card) => {
-          const cat = card.getAttribute('data-category') || '';
-          card.hidden = !(filter === 'all' || cat === filter);
-        });
+        currentFilter = btn.getAttribute('data-filter') || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        currentFilter = 'all';
+        filterBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-filter') === 'all'));
+        applyFilter();
+      });
+    }
+
+    if (grid && gridBtn && listBtn) {
+      gridBtn.addEventListener('click', () => {
+        grid.classList.remove('is-list-view');
+        gridBtn.classList.add('is-active');
+        listBtn.classList.remove('is-active');
+      });
+      listBtn.addEventListener('click', () => {
+        grid.classList.add('is-list-view');
+        listBtn.classList.add('is-active');
+        gridBtn.classList.remove('is-active');
+      });
+    }
+
+    document.querySelectorAll('[data-play-inline]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        playInlineVideo(btn.closest('.os-video-host'));
+      });
+    });
+
+    document.querySelectorAll('[data-spotlight-play-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const host = spotlight?.querySelector('.os-video-host');
+        playInlineVideo(host);
       });
     });
   }
 
-  function setupAboutTabs() {
+  /* ------------------------------------------------------------------------
+     App 2: Notes.app (Sidebar/Segmented Tabs + Tool Usage Explorer)
+     ------------------------------------------------------------------------ */
+  function setupNotesApp() {
     const tabBtns = document.querySelectorAll('.os-tab-btn');
     const panels = document.querySelectorAll('.os-tab-panel');
-    if (!tabBtns.length || !panels.length) return;
-
     tabBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const targetId = btn.getAttribute('data-tab-target');
@@ -677,79 +787,223 @@
         });
       });
     });
-  }
 
-  function setupServicePrefill() {
-    document.querySelectorAll('[data-service-prefill]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const pkg = btn.getAttribute('data-service-prefill') || 'Project';
-        const textarea = document.getElementById('contact-msg');
-        openWindow('win-contact');
-        if (textarea) {
-          const lang = getActiveLang();
-          textarea.value = lang === 'en'
-            ? `Hi Riski, I'm interested in the ${pkg} package. Here is a quick brief about my project: `
-            : `Halo Riski, aku tertarik dengan paket ${pkg}. Ini sedikit gambaran singkat tentang proyekku: `;
-          textarea.focus();
+    const toolChips = document.querySelectorAll('.os-tool-chip');
+    const readout = document.getElementById('os-tool-readout');
+    toolChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        toolChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+        if (readout) {
+          readout.textContent = chip.getAttribute('data-tool-info') || '';
         }
       });
     });
   }
 
-  function setupCopyEmail() {
-    const btn = document.getElementById('copy-email-btn');
-    if (!btn) return;
-    btn.addEventListener('click', async () => {
-      const email = 'iqirrt@gmail.com';
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch (e) {
-        const temp = document.createElement('textarea');
-        temp.value = email;
-        document.body.appendChild(temp);
-        temp.select();
-        try { document.execCommand('copy'); } catch (err) {}
-        document.body.removeChild(temp);
+  /* ------------------------------------------------------------------------
+     App 3: Store.app (Selectable Packages + Addons + Checkout to Messenger)
+     ------------------------------------------------------------------------ */
+  function setupStoreCalculator() {
+    const cards = document.querySelectorAll('.os-tier-card[data-tier-id]');
+    const addons = document.querySelectorAll('.os-addon-check input[type="checkbox"]');
+    const nameEl = document.getElementById('store-selected-name');
+    const metaEl = document.getElementById('store-selected-meta');
+    const checkoutBtn = document.getElementById('store-checkout-btn');
+    const termsDetails = document.getElementById('store-terms-details');
+
+    if (termsDetails && !isMobile()) {
+      termsDetails.setAttribute('open', '');
+    }
+
+    function getSelectedCard() {
+      return document.querySelector('.os-tier-card.is-selected') || cards[0];
+    }
+
+    function updateSummary() {
+      const card = getSelectedCard();
+      if (!card) return;
+      const name = card.getAttribute('data-tier-name') || 'Full Build';
+      const price = card.getAttribute('data-tier-price') || 'Rp 550.000';
+      const dur = card.getAttribute('data-tier-duration') || '3-6 minggu';
+      const dp = card.getAttribute('data-tier-dp') || '';
+      if (nameEl) nameEl.textContent = `${name} (${price})`;
+      if (metaEl) metaEl.textContent = `${dur} • ${dp}`;
+    }
+
+    cards.forEach((card) => {
+      function select() {
+        cards.forEach((c) => {
+          const active = c === card;
+          c.classList.toggle('is-selected', active);
+          c.setAttribute('aria-checked', String(active));
+        });
+        updateSummary();
       }
-      const lang = getActiveLang();
-      btn.classList.add('is-copied');
-      btn.textContent = lang === 'en' ? 'Copied!' : 'Tersalin!';
-      window.setTimeout(() => {
-        btn.classList.remove('is-copied');
-        btn.textContent = getActiveLang() === 'en' ? 'Copy' : 'Salin';
-      }, 1800);
+      card.addEventListener('click', select);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          select();
+        }
+      });
     });
+
+    if (checkoutBtn) {
+      checkoutBtn.addEventListener('click', () => {
+        const card = getSelectedCard();
+        const name = card?.getAttribute('data-tier-name') || 'Full Build';
+        const price = card?.getAttribute('data-tier-price') || 'Rp 550.000';
+        const picked = Array.from(addons).filter((i) => i.checked).map((i) => i.value);
+        const scopeText = picked.length ? `\nCakupan: ${picked.join(', ')}.` : '';
+        const lang = getActiveLang();
+
+        const msg = lang === 'en'
+          ? `Hi Riski, I'm interested in the ${name} package (${price}).${scopeText}\nBrief about my project: `
+          : `Halo Riski, aku tertarik dengan paket ${name} (${price}).${scopeText}\nGambaran singkat proyekku: `;
+
+        openWindow('win-contact');
+        const textarea = document.getElementById('contact-msg');
+        if (textarea) {
+          textarea.value = msg;
+          textarea.dispatchEvent(new Event('input'));
+          textarea.focus();
+        }
+      });
+    }
+
+    updateSummary();
   }
 
-  function setupContactForm() {
-    const form = document.getElementById('os-contact-form');
+  /* ------------------------------------------------------------------------
+     App 4: Messenger (Quick Topic Chips, Live Draft Bubble, WA + Email Send)
+     ------------------------------------------------------------------------ */
+  function setupMessenger() {
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const email = 'iqirrt@gmail.com';
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch (e) {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          document.body.appendChild(temp);
+          temp.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(temp);
+        }
+        const lang = getActiveLang();
+        copyBtn.classList.add('is-copied');
+        copyBtn.textContent = lang === 'en' ? 'Copied!' : 'Tersalin!';
+        window.setTimeout(() => {
+          copyBtn.classList.remove('is-copied');
+          copyBtn.textContent = getActiveLang() === 'en' ? 'Copy' : 'Salin';
+        }, 1800);
+      });
+    }
+
+    const textarea = document.getElementById('contact-msg');
+    const preview = document.getElementById('os-bubble-preview');
+    const previewText = document.getElementById('os-bubble-preview-text');
+    const topicChips = document.querySelectorAll('.os-topic-chip');
+
+    function syncDraftBubble() {
+      if (!textarea || !preview || !previewText) return;
+      const val = textarea.value.trim();
+      preview.hidden = !val;
+      previewText.textContent = val;
+    }
+
+    if (textarea) {
+      textarea.addEventListener('input', syncDraftBubble);
+    }
+
+    topicChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        topicChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+        if (textarea) {
+          textarea.value = chip.getAttribute('data-topic-msg') || '';
+          syncDraftBubble();
+          textarea.focus();
+        }
+      });
+    });
+
+    const waBtn = document.getElementById('send-wa-btn');
     const status = document.getElementById('os-form-status');
-    if (!form) return;
+    if (waBtn) {
+      waBtn.addEventListener('click', () => {
+        const name = (document.getElementById('contact-name')?.value || '').trim();
+        const msg = (textarea?.value || '').trim();
+        const lang = getActiveLang();
+        if (!msg) {
+          if (status) {
+            status.textContent = lang === 'en' ? 'Please type a message first.' : 'Ketik pesan dulu ya.';
+          }
+          textarea?.focus();
+          return;
+        }
+        const fullText = name ? `Halo Riski, aku ${name}.\n${msg}` : msg;
+        if (status) {
+          status.textContent = lang === 'en' ? 'Opening WhatsApp...' : 'Membuka WhatsApp...';
+        }
+        window.open(`https://wa.me/6285972535329?text=${encodeURIComponent(fullText)}`, '_blank', 'noopener,noreferrer');
+      });
+    }
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = (document.getElementById('contact-name')?.value || '').trim();
-      const email = (document.getElementById('contact-email')?.value || '').trim();
-      const msg = (document.getElementById('contact-msg')?.value || '').trim();
-      const lang = getActiveLang();
+    const form = document.getElementById('os-contact-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('contact-name')?.value || '').trim();
+        const email = (document.getElementById('contact-email')?.value || '').trim();
+        const msg = (textarea?.value || '').trim();
+        const lang = getActiveLang();
 
-      if (!name || !email || !msg) {
+        if (!name || !email || !msg) {
+          if (status) {
+            status.textContent = lang === 'en'
+              ? 'Please fill in name, email, and message first.'
+              : 'Mohon lengkapi nama, email, dan pesan dulu ya.';
+          }
+          return;
+        }
+
+        const subject = encodeURIComponent(`[RiskiOS Portfolio] Pesan dari ${name}`);
+        const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\n${msg}`);
         if (status) {
           status.textContent = lang === 'en'
-            ? 'Please fill in all fields first.'
-            : 'Mohon lengkapi nama, email, dan pesan dulu ya.';
+            ? 'Opening your email app...'
+            : 'Membuka aplikasi email kamu...';
         }
-        return;
-      }
+        window.location.href = `mailto:iqirrt@gmail.com?subject=${subject}&body=${body}`;
+      });
+    }
+  }
 
-      const subject = encodeURIComponent(`[RiskiOS Portfolio] Pesan dari ${name}`);
-      const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\n${msg}`);
-      if (status) {
-        status.textContent = lang === 'en'
-          ? 'Opening your email app...'
-          : 'Membuka aplikasi email kamu...';
-      }
-      window.location.href = `mailto:iqirrt@gmail.com?subject=${subject}&body=${body}`;
+  /* ------------------------------------------------------------------------
+     App 5: CV.pdf Reader (Zoom Controls + Filename Sync)
+     ------------------------------------------------------------------------ */
+  function setupCvReader() {
+    const sheet = document.getElementById('os-pdf-sheet');
+    const zoomLabel = document.getElementById('cv-zoom-label');
+    const zoomOut = document.getElementById('cv-zoom-out');
+    const zoomIn = document.getElementById('cv-zoom-in');
+    if (!sheet || !zoomLabel) return;
+
+    function applyZoom() {
+      zoomLabel.textContent = `${cvZoom}%`;
+      sheet.style.transform = isMobile() ? 'none' : `scale(${cvZoom / 100})`;
+    }
+
+    zoomOut?.addEventListener('click', () => {
+      cvZoom = Math.max(85, cvZoom - 10);
+      applyZoom();
+    });
+
+    zoomIn?.addEventListener('click', () => {
+      cvZoom = Math.min(115, cvZoom + 10);
+      applyZoom();
     });
   }
 
@@ -801,6 +1055,10 @@
     if (copyBtn && !copyBtn.classList.contains('is-copied')) {
       copyBtn.textContent = activeLang === 'en' ? 'Copy' : 'Salin';
     }
+    const cvName = document.getElementById('cv-filename-label');
+    if (cvName) {
+      cvName.textContent = activeLang === 'en' ? 'CV_Riski_Raditiya_EN.pdf' : 'CV_Riski_Raditiya_ID.pdf';
+    }
   };
 
   /* ------------------------------------------------------------------------
@@ -817,12 +1075,10 @@
       applyWallpaper(WALLPAPERS[0].key);
     }
 
-    // Wire desktop icon behaviors before generic open triggers so single-click selects on desktop
     if (document.querySelector('.os-desktop-icons')) {
       setupDesktopIcons();
     }
 
-    // Wire open triggers (topbar menu, dock, iOS icons, context menu)
     document.querySelectorAll('[data-open-window]').forEach((btn) => {
       if (btn.closest('.os-desktop-icons')) return;
       btn.addEventListener('click', () => {
@@ -831,7 +1087,6 @@
       });
     });
 
-    // Wire window controls
     document.querySelectorAll('[data-close-window]').forEach((btn) => {
       btn.addEventListener('click', () => closeWindow(btn.getAttribute('data-close-window')));
     });
@@ -842,12 +1097,8 @@
       btn.addEventListener('click', () => toggleMaximize(btn.getAttribute('data-max-window')));
     });
 
-    const resetBtn = document.getElementById('os-reset-layout');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', resetDesktopLayout);
-    }
+    document.getElementById('os-reset-layout')?.addEventListener('click', resetDesktopLayout);
 
-    // Keyboard Escape closes context menu, lightbox, or mobile sheet
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       hideContextMenu();
@@ -858,28 +1109,23 @@
         return;
       }
       const openSheet = document.querySelector('.os-window.is-mobile-open');
-      if (openSheet) {
-        closeWindow(openSheet.id);
-      }
+      if (openSheet) closeWindow(openSheet.id);
     });
 
     if (document.querySelector('.os-window[data-window]')) {
       setupDragging();
       setupMarqueeAndContextMenu();
-      setupProjectFilter();
-      setupAboutTabs();
-      setupServicePrefill();
-      setupCopyEmail();
-      setupContactForm();
+      setupCreatorFeed();
+      setupNotesApp();
+      setupStoreCalculator();
+      setupMessenger();
+      setupCvReader();
 
       if (!isMobile()) {
         resetDesktopLayout();
         const hashTarget = HASH_MAP[(window.location.hash || '').toLowerCase()];
-        if (hashTarget) {
-          openWindow(hashTarget);
-        }
+        if (hashTarget) openWindow(hashTarget);
       } else {
-        // Mobile ALWAYS lands cleanly on the iOS Home Screen (ignore stale #projects hash on load/refresh)
         document.querySelectorAll('.os-window[data-window]').forEach((w) => {
           w.classList.remove('is-mobile-open');
           w.hidden = true;
@@ -901,6 +1147,11 @@
           setHomeInert(false);
           document.querySelectorAll('.os-window.is-mobile-open').forEach((w) => {
             w.classList.remove('is-mobile-open');
+          });
+          document.querySelectorAll('.os-window[data-window]').forEach((w) => {
+            if (!w.hidden && DEFAULT_LAYOUT[w.id] && !w.style.left) {
+              applyDesktopGeometry(w, DEFAULT_LAYOUT[w.id]);
+            }
           });
           syncIndicators();
         }
