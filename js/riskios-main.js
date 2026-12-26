@@ -34,7 +34,11 @@
     '#kontak': 'win-contact',
     '#cv': 'win-cv',
     '#apps': 'win-apps',
-    '#aplikasi': 'win-apps'
+    '#aplikasi': 'win-apps',
+    '#lounge': 'win-lounge',
+    '#discord': 'win-lounge',
+    '#guestbook': 'win-lounge',
+    '#komentar': 'win-lounge'
   };
 
   const WALLPAPERS = [
@@ -50,7 +54,8 @@
     'win-services': { left: 155, top: 68, width: 830, height: 560, open: false },
     'win-contact': { left: 225, top: 74, width: 700, height: 525, open: false },
     'win-cv': { left: 195, top: 60, width: 760, height: 575, open: false },
-    'win-apps': { left: 175, top: 62, width: 780, height: 550, open: false }
+    'win-apps': { left: 175, top: 62, width: 780, height: 550, open: false },
+    'win-lounge': { left: 155, top: 54, width: 840, height: 575, open: false }
   };
 
   function getActiveLang() {
@@ -274,6 +279,9 @@
       win.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0px)`;
     }
     focusWindow(win);
+    if (win.id === 'win-lounge' && typeof window.loadLoungeComments === 'function') {
+      window.loadLoungeComments(false);
+    }
 
     if ((wasHidden || wasMin) && !prefersReducedMotion()) {
       win.classList.add('is-opening');
@@ -354,6 +362,9 @@
     if (!win || isMobile()) return;
     win.classList.toggle('is-maximized');
     focusWindow(win);
+    if (win.id === 'win-lounge' && typeof window.loadLoungeComments === 'function') {
+      window.loadLoungeComments(false);
+    }
   }
 
   function resetDesktopLayout() {
@@ -395,6 +406,9 @@
         if (!isMobile()) {
           hideContextMenu();
           focusWindow(win);
+    if (win.id === 'win-lounge' && typeof window.loadLoungeComments === 'function') {
+      window.loadLoungeComments(false);
+    }
         }
       });
 
@@ -404,6 +418,9 @@
         if (win.classList.contains('is-maximized')) return;
 
         focusWindow(win);
+    if (win.id === 'win-lounge' && typeof window.loadLoungeComments === 'function') {
+      window.loadLoungeComments(false);
+    }
         const current = dragState.get(win) || { x: 0, y: 0 };
         const startX = e.clientX;
         const startY = e.clientY;
@@ -986,15 +1003,31 @@
         window.location.href = `mailto:iqirrt@gmail.com?subject=${subject}&body=${body}`;
       });
     }
-
-    setupGuestbook();
   }
 
   /* ------------------------------------------------------------------------
-     Messenger Tab Switcher & Public Guestbook (Google Apps Script)
+     Lounge.app - Discord-Style Public Guestbook (Google Apps Script + Anti-Spam)
      ------------------------------------------------------------------------ */
   const GUESTBOOK_API_URL =
     'https://script.google.com/macros/s/AKfycbzwbEXB4S1abszgZ2Ibam7IdMT-OMlliraayWn-0yhsJHL1r93aGwMnohfRJC79UAO1/exec';
+  const GB_COOLDOWN_MS = 30000;
+  const GB_COOLDOWN_KEY = 'riskios_gb_last_post';
+  const DC_AVATAR_COLORS = ['#5865F2', '#23A55A', '#F0B232', '#EB459E', '#3BA55D', '#00AFF4', '#ED4245'];
+
+  const DC_CHANNELS = {
+    'buku-tamu': {
+      id: 'Tinggalkan sapaan atau jejak di portofolio ini.',
+      en: 'Leave a greeting or note in this portfolio.'
+    },
+    'feedback': {
+      id: 'Saran tampilan, UX, atau ide fitur untuk RiskiOS.',
+      en: 'Share UI, UX, or feature ideas for RiskiOS.'
+    },
+    'perkenalan': {
+      id: 'Kenalan singkat? Tulis nama & asalmu di sini!',
+      en: 'Say hi and tell where you are visiting from!'
+    }
+  };
 
   function escapeGbText(str) {
     return String(str || '')
@@ -1003,6 +1036,17 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function hashColor(name) {
+    let h = 0;
+    const s = String(name || 'T');
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return DC_AVATAR_COLORS[h % DC_AVATAR_COLORS.length];
+  }
+
+  function hasSpamLink(text) {
+    return /(https?:\/\/|www\.|bit\.ly|tinyurl\.com|t\.me\/|wa\.me\/|discord\.gg\/)/i.test(text);
   }
 
   function formatGbTime(raw) {
@@ -1014,72 +1058,109 @@
   }
 
   function setupGuestbook() {
-    const tabs = document.querySelectorAll('.os-msg-tab[data-msg-tab]');
-    const panelDirect = document.getElementById('os-msg-panel-direct');
-    const panelGb = document.getElementById('os-msg-panel-guestbook');
     const list = document.getElementById('gb-list');
-    const countBadge = document.getElementById('gb-count-badge');
+    const countBadge = document.getElementById('dc-count-badge');
     const refreshBtn = document.getElementById('gb-refresh-btn');
     const form = document.getElementById('os-gb-form');
     const submitBtn = document.getElementById('gb-submit-btn');
     const status = document.getElementById('gb-status');
+    const channelBtns = document.querySelectorAll('.dc-channel[data-dc-channel]');
+    const chNameEl = document.getElementById('dc-active-channel-name');
+    const chDescEl = document.getElementById('dc-active-channel-desc');
+    const msgInput = document.getElementById('gb-message');
 
-    if (!tabs.length || !panelDirect || !panelGb || !list) return;
+    if (!list) return;
 
+    let activeChannel = 'buku-tamu';
+    let allComments = [];
     let loadedOnce = false;
-
-    function getText(key, fallback) {
-      const lang = getActiveLang();
-      const dict = window.RiskiI18n && window.RiskiI18n[lang];
-      return (dict && dict[key]) || fallback;
-    }
+    let loadFailed = false;
 
     function setStateMessage(text) {
-      list.innerHTML = `<p class="os-gb-state">${escapeGbText(text)}</p>`;
+      list.innerHTML = `<p class="dc-state">${escapeGbText(text)}</p>`;
     }
 
-    function renderComments(items) {
-      const rows = Array.isArray(items) ? items : [];
-      if (countBadge) countBadge.textContent = String(rows.length);
-      if (!rows.length) {
+    function updateChannelHeader() {
+      const isEn = getActiveLang() === 'en';
+      if (chNameEl) chNameEl.textContent = activeChannel;
+      if (chDescEl && DC_CHANNELS[activeChannel]) {
+        chDescEl.textContent = isEn ? DC_CHANNELS[activeChannel].en : DC_CHANNELS[activeChannel].id;
+      }
+      if (msgInput) {
+        msgInput.placeholder = isEn
+          ? `Message #${activeChannel}...`
+          : `Kirim pesan ke #${activeChannel}...`;
+      }
+    }
+
+    function renderComments() {
+      const isEn = getActiveLang() === 'en';
+      if (loadFailed) {
         setStateMessage(
-          getActiveLang() === 'en'
-            ? 'No comments yet. Be the first to leave a note!'
-            : 'Belum ada komentar. Jadilah yang pertama meninggalkan jejak!'
+          isEn
+            ? 'Could not load comments yet. Paste & deploy Code.gs (doGet/doPost) in your Google Apps Script.'
+            : 'Komentar belum bisa dimuat. Paste & deploy Code.gs (doGet/doPost) di Google Apps Script kamu dulu ya.'
         );
         return;
       }
 
-      list.innerHTML = rows
+      const visible = allComments.filter((item) => {
+        const st = String(item.status || 'SHOW').toUpperCase();
+        if (st === 'HIDE' || st === 'HIDDEN' || st === 'FALSE') return false;
+        const ch = String(item.channel || 'buku-tamu').toLowerCase();
+        return ch === activeChannel;
+      });
+
+      if (countBadge) {
+        const totalShow = allComments.filter((i) => String(i.status || 'SHOW').toUpperCase() !== 'HIDE').length;
+        countBadge.textContent = String(totalShow);
+      }
+
+      const welcomeHtml = `
+        <div class="dc-welcome">
+          <div class="dc-welcome-hash" aria-hidden="true">#</div>
+          <h3>${isEn ? `Welcome to #${activeChannel}!` : `Selamat datang di #${activeChannel}!`}</h3>
+          <p>${escapeGbText(DC_CHANNELS[activeChannel] ? (isEn ? DC_CHANNELS[activeChannel].en : DC_CHANNELS[activeChannel].id) : '')}</p>
+        </div>
+      `;
+
+      if (!visible.length) {
+        list.innerHTML = welcomeHtml + `<p class="dc-state">${escapeGbText(isEn ? 'No messages in this channel yet. Start the conversation!' : 'Belum ada pesan di channel ini. Mulai ngobrol duluan yuk!')}</p>`;
+        return;
+      }
+
+      const msgsHtml = visible
         .map((item) => {
-          const name = escapeGbText(item.name || item.nama || 'Anonim');
+          const name = escapeGbText(item.name || item.nama || 'Tamu');
           const role = escapeGbText(item.role || item.peran || '');
           const message = escapeGbText(item.message || item.pesan || '');
           const time = escapeGbText(formatGbTime(item.timestamp || item.created_at || item.date));
-          const initial = name.trim().charAt(0).toUpperCase() || '?';
+          const initial = (name.trim().charAt(0) || '?').toUpperCase();
+          const bg = hashColor(name);
           return `
-            <article class="os-gb-card">
-              <div class="os-gb-avatar" aria-hidden="true">${initial}</div>
-              <div class="os-gb-body">
-                <div class="os-gb-meta">
-                  <strong class="os-gb-name">${name}</strong>
-                  ${role ? `<span class="os-gb-role">${role}</span>` : ''}
-                  ${time ? `<span class="os-gb-time">${time}</span>` : ''}
+            <article class="dc-msg">
+              <div class="dc-avatar" style="background:${bg}" aria-hidden="true">${initial}</div>
+              <div class="dc-msg-body">
+                <div class="dc-msg-head">
+                  <strong class="dc-username">${name}</strong>
+                  ${role ? `<span class="dc-role-badge">${role}</span>` : ''}
+                  ${time ? `<span class="dc-timestamp">${time}</span>` : ''}
                 </div>
-                <p class="os-gb-text">${message}</p>
+                <p class="dc-msg-text">${message}</p>
               </div>
             </article>
           `;
         })
         .join('');
+
+      list.innerHTML = welcomeHtml + msgsHtml;
     }
 
     async function loadComments(force) {
       if (loadedOnce && !force) return;
       loadedOnce = true;
-      setStateMessage(
-        getActiveLang() === 'en' ? 'Loading comments...' : 'Memuat komentar...'
-      );
+      loadFailed = false;
+      setStateMessage(getActiveLang() === 'en' ? 'Loading messages...' : 'Memuat pesan...');
       try {
         const res = await fetch(`${GUESTBOOK_API_URL}?action=list&_t=${Date.now()}`, {
           method: 'GET',
@@ -1092,30 +1173,25 @@
         } catch (parseErr) {
           throw new Error('non-json');
         }
-        const items = Array.isArray(data) ? data : (data.comments || data.data || []);
-        renderComments(items);
+        allComments = Array.isArray(data) ? data : (data.comments || data.data || []);
+        renderComments();
       } catch (err) {
+        loadFailed = true;
         if (countBadge) countBadge.textContent = '0';
-        setStateMessage(
-          getActiveLang() === 'en'
-            ? 'Could not load comments yet. Make sure Google Apps Script is deployed with doGet/doPost.'
-            : 'Komentar belum bisa dimuat sekarang. Pastikan Google Apps Script sudah di-deploy dengan fungsi doGet/doPost.'
-        );
+        renderComments();
       }
     }
 
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-msg-tab');
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        const isGb = target === 'guestbook';
-        panelDirect.hidden = isGb;
-        panelGb.hidden = !isGb;
-        if (isGb) loadComments(false);
+    window.loadLoungeComments = loadComments;
+
+    channelBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ch = btn.getAttribute('data-dc-channel');
+        if (!ch) return;
+        activeChannel = ch;
+        channelBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        updateChannelHeader();
+        if (loadedOnce) renderComments();
       });
     });
 
@@ -1126,26 +1202,53 @@
     if (form) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const isEn = getActiveLang() === 'en';
+        const honeypot = (document.getElementById('gb-website')?.value || '').trim();
+        if (honeypot) {
+          // Silently ignore bot submissions
+          form.reset();
+          return;
+        }
+
+        const lastPost = Number(localStorage.getItem(GB_COOLDOWN_KEY) || 0);
+        const waitMs = GB_COOLDOWN_MS - (Date.now() - lastPost);
+        if (waitMs > 0) {
+          const sec = Math.ceil(waitMs / 1000);
+          if (status) {
+            status.textContent = isEn
+              ? `Please wait ${sec}s before posting again.`
+              : `Tunggu ${sec} detik sebelum kirim pesan lagi ya.`;
+          }
+          return;
+        }
+
         const nameEl = document.getElementById('gb-name');
         const roleEl = document.getElementById('gb-role');
-        const msgEl = document.getElementById('gb-message');
         const name = (nameEl?.value || '').trim();
         const role = (roleEl?.value || '').trim();
-        const message = (msgEl?.value || '').trim();
-        const isEn = getActiveLang() === 'en';
+        const message = (msgInput?.value || '').trim();
 
         if (!name || !message) {
           if (status) {
             status.textContent = isEn
-              ? 'Please enter your name and comment first.'
-              : 'Isi nama dan komentar dulu ya.';
+              ? 'Please enter your name and message first.'
+              : 'Isi nama dan pesan dulu ya.';
+          }
+          return;
+        }
+
+        if (hasSpamLink(message) || hasSpamLink(name)) {
+          if (status) {
+            status.textContent = isEn
+              ? 'Links are blocked to prevent spam.'
+              : 'Link tidak diizinkan untuk mencegah spam.';
           }
           return;
         }
 
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = isEn ? 'Posting...' : 'Mengirim...';
+          submitBtn.textContent = isEn ? 'Sending...' : 'Mengirim...';
         }
         if (status) status.textContent = '';
 
@@ -1153,7 +1256,13 @@
           const res = await fetch(GUESTBOOK_API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'add', name, role, message })
+            body: JSON.stringify({
+              action: 'add',
+              channel: activeChannel,
+              name,
+              role,
+              message
+            })
           });
           const text = await res.text();
           let data;
@@ -1165,25 +1274,28 @@
           if (data && data.ok === false) {
             throw new Error(data.error || 'failed');
           }
-          form.reset();
+          try { localStorage.setItem(GB_COOLDOWN_KEY, String(Date.now())); } catch (err) {}
+          if (msgInput) msgInput.value = '';
           if (status) {
-            status.textContent = isEn ? 'Comment posted!' : 'Komentar berhasil dikirim!';
+            status.textContent = isEn ? 'Message posted!' : 'Pesan berhasil terkirim!';
           }
           await loadComments(true);
         } catch (err) {
           if (status) {
             status.textContent = isEn
               ? 'Failed to post. Make sure Apps Script doPost is deployed.'
-              : 'Gagal mengirim. Pastikan Apps Script doPost sudah di-deploy.';
+              : 'Gagal mengirim. Pastikan Code.gs (doPost) sudah di-deploy.';
           }
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = isEn ? 'Post Comment' : 'Kirim Komentar';
+            submitBtn.textContent = isEn ? 'Send' : 'Kirim';
           }
         }
       });
     }
+
+    updateChannelHeader();
   }
 
   /* ------------------------------------------------------------------------
@@ -1373,6 +1485,7 @@
       setupMessenger();
       setupCvReader();
       initAppsLauncher();
+      setupGuestbook();
 
       if (!isMobile()) {
         resetDesktopLayout();
