@@ -249,6 +249,7 @@
       document.querySelectorAll('.os-window.is-mobile-open').forEach((other) => {
         if (other !== win) other.classList.remove('is-mobile-open');
       });
+      win.style.transform = '';
       win.hidden = false;
       win.classList.remove('is-minimized');
       win.classList.add('is-mobile-open');

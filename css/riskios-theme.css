@@ -3820,3 +3820,463 @@ body[data-wallpaper="midnight"] .os-wallpaper {
     gap: 1px;
   }
 }
+
+/* ==========================================================================
+   V3: Bespoke App Icon Artwork, Distinct Per-App Themes (Approach B)
+   & Mobile Karya.app Glitch Fixes (ZERO blur, 60fps)
+   ========================================================================== */
+
+/* --- Bespoke Full-Bleed App Icon Artwork --- */
+.os-icon-glyph--art,
+.ios-app-icon--art,
+.os-dock-glyph--art {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.os-app-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Mobile Glitch Fixes (Opacity-only sheet open + no sticky touch hover) --- */
+@media (hover: none) and (pointer: coarse) {
+  .os-proj-card:hover,
+  .os-btn:hover,
+  .os-icon-btn:hover,
+  .os-dock-item:hover {
+    transform: none;
+  }
+
+  .os-proj-card:hover {
+    box-shadow: var(--os-shadow-sm);
+    border-color: var(--os-border);
+  }
+}
+
+@media (max-width: 768px) {
+  @keyframes iosSheetFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .os-window.is-mobile-open {
+    animation: iosSheetFade 150ms ease-out !important;
+  }
+
+  .os-creator-body {
+    padding: 12px 14px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .os-filter-bar {
+    margin: 0 -14px 12px !important;
+    padding: 2px 14px 6px !important;
+  }
+
+  .os-window-body {
+    scrollbar-width: none;
+  }
+
+  .os-window-body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   1. #win-projects - Karya.app (YouTube / Creator Studio Dark Theme)
+   ========================================================================== */
+#win-projects {
+  background: #0F0F12;
+  border-color: #2E2E3A;
+  color: #F8FAFC;
+}
+
+#win-projects .os-window-bar,
+#win-projects.is-active .os-window-bar,
+#win-projects .os-mobile-sheet-bar {
+  background: #141418;
+  border-bottom-color: #2E2E3A;
+}
+
+#win-projects .os-window-title,
+#win-projects .os-mobile-sheet-title {
+  color: #F8FAFC;
+}
+
+#win-projects .os-window-badge {
+  background: #FF2E43;
+  color: #FFFFFF;
+  border-color: #FF2E43;
+}
+
+#win-projects .os-mobile-back {
+  background: #23232D;
+  border-color: #3D3D4E;
+  color: #F8FAFC;
+  box-shadow: none;
+}
+
+#win-projects .os-mobile-sheet-homebar {
+  background: #0F0F12;
+  border-top-color: #2E2E3A;
+}
+
+#win-projects .os-mobile-sheet-homebar span {
+  background: #94A3B8;
+}
+
+#win-projects .os-creator-body {
+  background: #0F0F12;
+}
+
+#win-projects .os-search-wrap {
+  background: #1A1A21;
+  border-color: #31313F;
+  box-shadow: none;
+}
+
+#win-projects .os-search-wrap:focus-within {
+  border-color: #FF2E43;
+  box-shadow: 0 0 0 1px #FF2E43;
+}
+
+#win-projects .os-search-input {
+  color: #F8FAFC;
+}
+
+#win-projects .os-search-input::placeholder {
+  color: #9CA3AF;
+}
+
+#win-projects .os-view-switch {
+  background: #1A1A21;
+  border-color: #31313F;
+}
+
+#win-projects .os-view-btn {
+  color: #9CA3AF;
+}
+
+#win-projects .os-view-btn.is-active {
+  background: #FF2E43;
+  color: #FFFFFF;
+}
+
+#win-projects .os-filter-btn {
+  background: #202029;
+  border-color: #333342;
+  color: #E5E7EB;
+}
+
+#win-projects .os-filter-btn.is-active {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #0F0F12;
+}
+
+#win-projects .os-spotlight-card,
+#win-projects .os-proj-card {
+  background: #1A1A21;
+  border-color: #2E2E3A;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+#win-projects .os-spotlight-media,
+#win-projects .os-proj-thumb {
+  border-color: #2E2E3A;
+}
+
+#win-projects .os-spotlight-title,
+#win-projects .os-proj-title {
+  color: #F8FAFC;
+}
+
+#win-projects .os-spotlight-sub,
+#win-projects .os-spotlight-desc,
+#win-projects .os-proj-desc,
+#win-projects .os-feed-meta {
+  color: #A1A1AA;
+}
+
+#win-projects .os-spotlight-pill {
+  background: #FF2E43;
+  border-color: #FF2E43;
+}
+
+#win-projects .os-video-play-btn {
+  background: #FF2E43;
+  border-color: #FFFFFF;
+  box-shadow: none;
+}
+
+#win-projects .os-video-play-btn:hover {
+  background: #E11D48;
+}
+
+#win-projects .os-proj-cat {
+  background: rgba(15, 15, 18, 0.88);
+  border-color: #3F3F50;
+  color: #F8FAFC;
+}
+
+#win-projects .os-proj-link {
+  background: #262632;
+  border-color: #3F3F52;
+  color: #F8FAFC;
+}
+
+#win-projects .os-spotlight-actions .os-btn--primary {
+  background: #FF2E43;
+  border-color: #FF2E43;
+  box-shadow: none;
+}
+
+#win-projects .os-spotlight-actions .os-btn--light {
+  background: #262632;
+  border-color: #3F3F52;
+  color: #F8FAFC;
+  box-shadow: none;
+}
+
+#win-projects .os-empty-state {
+  background: #1A1A21;
+  border-color: #3F3F52;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #win-projects .os-proj-card:hover {
+    border-color: #FF2E43;
+    box-shadow: 4px 4px 0 #FF2E43;
+  }
+
+  #win-projects .os-proj-card:hover .os-proj-link {
+    background: #FF2E43;
+    border-color: #FF2E43;
+    color: #FFFFFF;
+  }
+}
+
+/* ==========================================================================
+   2. #win-about - Notes.app (Warm Apple Notes Theme)
+   ========================================================================== */
+#win-about {
+  background: #FFFDF6;
+  border-color: #92400E;
+}
+
+#win-about .os-window-bar,
+#win-about.is-active .os-window-bar,
+#win-about .os-mobile-sheet-bar {
+  background: #FEF3C7;
+  border-bottom-color: #D97706;
+}
+
+#win-about .os-window-badge {
+  background: #D97706;
+  color: #FFFFFF;
+  border-color: #92400E;
+}
+
+#win-about .os-notes-sidebar {
+  background: #F9F1D1;
+  border-right-color: #E5CE7A;
+}
+
+#win-about .os-note-item.is-active {
+  background: #FFFDF6;
+  border-color: #D97706;
+  box-shadow: 1.5px 1.5px 0 #D97706;
+}
+
+#win-about .os-notes-pane {
+  background: #FFFDF6;
+}
+
+#win-about .os-tool-chip.is-active {
+  background: #D97706;
+  border-color: #92400E;
+  color: #FFFFFF;
+}
+
+#win-about .os-tool-readout {
+  background: #FEF3C7;
+  border-color: #D97706;
+}
+
+#win-about .os-mobile-sheet-homebar {
+  background: #FFFDF6;
+  border-top-color: #E5CE7A;
+}
+
+/* ==========================================================================
+   3. #win-services - Store.app (Crisp App Store Electric Blue Theme)
+   ========================================================================== */
+#win-services {
+  background: #F1F5FF;
+  border-color: #0051A8;
+}
+
+#win-services .os-window-bar,
+#win-services.is-active .os-window-bar,
+#win-services .os-mobile-sheet-bar {
+  background: #E6EEFF;
+  border-bottom-color: #93B4F5;
+}
+
+#win-services .os-window-badge {
+  background: #0071E3;
+  color: #FFFFFF;
+  border-color: #0051A8;
+}
+
+#win-services .os-store-body {
+  background: #F1F5FF;
+}
+
+#win-services .os-tier-card.is-selected {
+  background: #FFFFFF;
+  border-color: #0071E3;
+  box-shadow: 4px 4px 0 #0071E3;
+}
+
+#win-services .os-tier-badge {
+  background: #0071E3;
+  border-color: #0051A8;
+}
+
+#win-services .os-store-checkout {
+  background: #FFFFFF;
+  border-top-color: #0071E3;
+}
+
+#win-services #store-checkout-btn {
+  background: #0071E3;
+  border-color: #0051A8;
+}
+
+#win-services .os-mobile-sheet-homebar {
+  background: #FFFFFF;
+  border-top-color: #CBD5E1;
+}
+
+/* ==========================================================================
+   4. #win-contact - Messenger (Deep Emerald Chat Theme)
+   ========================================================================== */
+#win-contact {
+  background: #EFEAE2;
+  border-color: #064E3B;
+}
+
+#win-contact .os-window-bar,
+#win-contact.is-active .os-window-bar,
+#win-contact .os-mobile-sheet-bar {
+  background: #075E54;
+  border-bottom-color: #064E3B;
+}
+
+#win-contact .os-window-title,
+#win-contact .os-mobile-sheet-title {
+  color: #FFFFFF;
+}
+
+#win-contact .os-window-badge {
+  background: #10B981;
+  color: #FFFFFF;
+  border-color: #064E3B;
+}
+
+#win-contact .os-mobile-back {
+  background: #0B7A6D;
+  border-color: #34D399;
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+#win-contact .os-chat-profile {
+  background: #E7F5EE;
+  border-right-color: #B7DEC9;
+}
+
+#win-contact .os-chat-thread,
+#win-contact .os-chat-composer {
+  background: #EFEAE2;
+}
+
+#win-contact .os-bubble--out {
+  background: #DCFCE7;
+  border-color: #16A34A;
+}
+
+#win-contact .os-topic-chip.is-active {
+  background: #075E54;
+  border-color: #064E3B;
+  color: #FFFFFF;
+}
+
+#win-contact .os-mobile-sheet-homebar {
+  background: #EFEAE2;
+  border-top-color: #D1C9BC;
+}
+
+/* ==========================================================================
+   5. #win-cv - CV.pdf (Charcoal Slate PDF Reader Theme)
+   ========================================================================== */
+#win-cv {
+  background: #323639;
+  border-color: #181A1D;
+}
+
+#win-cv .os-window-bar,
+#win-cv.is-active .os-window-bar,
+#win-cv .os-mobile-sheet-bar {
+  background: #202327;
+  border-bottom-color: #111315;
+}
+
+#win-cv .os-window-title,
+#win-cv .os-mobile-sheet-title {
+  color: #F8FAFC;
+}
+
+#win-cv .os-window-badge {
+  background: #E11D48;
+  color: #FFFFFF;
+  border-color: #9F1239;
+}
+
+#win-cv .os-mobile-back {
+  background: #2F343A;
+  border-color: #4B5563;
+  color: #F8FAFC;
+  box-shadow: none;
+}
+
+#win-cv .os-pdf-toolbar {
+  background: #2A2E33;
+  border-bottom-color: #181A1D;
+}
+
+#win-cv .os-pdf-filename {
+  color: #E5E7EB;
+}
+
+#win-cv .os-pdf-actions .os-btn--primary {
+  background: #E11D48;
+  border-color: #9F1239;
+}
+
+#win-cv .os-pdf-stage {
+  background: #3B4046;
+}
+
+#win-cv .os-mobile-sheet-homebar {
+  background: #202327;
+  border-top-color: #111315;
+}
+
+#win-cv .os-mobile-sheet-homebar span {
+  background: #9CA3AF;
+}
