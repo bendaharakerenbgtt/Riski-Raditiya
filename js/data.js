@@ -19,41 +19,41 @@ const InLiveIqData = {
       year: "2026",
       status: "Aktif Digunakan Mitra",
       summary: "Aplikasi web manajemen operasional mitra untuk menggantikan pencatatan manual WhatsApp pada usaha perawatan sepatu.",
-      logo: "assets/projects/solecare/logo.jpg",
-      heroImage: "assets/projects/solecare/01_beranda_pc.png",
+      logo: "assets/projects/solecare/logo.webp",
+      heroImage: "assets/projects/solecare/01_beranda_pc.webp",
       tags: ["React 18", "Google Spreadsheet", "Apps Script", "Cloudflare Pages", "jsPDF"],
       githubUrl: "https://github.com/bendaharakerenbgtt/solcare",
       liveUrl: "https://bendaharakerenbgtt.github.io/solcare/",
       videoUrl: "", // Siap diisi tautan Loom / YouTube Walkthrough
       gallery: [
         {
-          url: "assets/projects/solecare/01_beranda_pc.png",
+          url: "assets/projects/solecare/01_beranda_pc.webp",
           caption: "Halaman beranda publik Soleful Soaks! lengkap dengan fitur lacak status pesanan dan alur cuci sepatu.",
           alt: "Beranda Publik SoleCare"
         },
         {
-          url: "assets/projects/solecare/02_admin_dashboard_pc.png",
+          url: "assets/projects/solecare/02_admin_dashboard_pc.webp",
           caption: "Dashboard admin operasional untuk memantau antrean masuk, proses cuci, hingga sepatu siap ambil.",
           alt: "Dashboard Admin SoleCare"
         },
         {
-          url: "assets/projects/solecare/03_admin_antrian_pc.png",
+          url: "assets/projects/solecare/03_admin_antrian_pc.webp",
           caption: "Daftar pesanan dan antrean cuci dengan kontrol status yang terhubung langsung ke Google Spreadsheet.",
           alt: "Manajemen Antrean SoleCare"
         },
         {
-          url: "assets/projects/solecare/04_admin_tambah_pesanan_pc.png",
+          url: "assets/projects/solecare/04_admin_tambah_pesanan_pc.webp",
           caption: "Formulir input pesanan baru untuk kasir sekaligus menghasilkan nota digital dan nomor resi.",
           alt: "Form Tambah Pesanan SoleCare"
         },
         {
-          url: "assets/projects/solecare/05_beranda_hp.png",
+          url: "assets/projects/solecare/05_beranda_hp.webp",
           caption: "Tampilan responsif di smartphone untuk pelanggan yang mengakses informasi layanan.",
           alt: "Tampilan Mobile Beranda SoleCare",
           isMobile: true
         },
         {
-          url: "assets/projects/solecare/06_cek_pesanan_hp.png",
+          url: "assets/projects/solecare/06_cek_pesanan_hp.webp",
           caption: "Halaman lacak progres sepatu dari smartphone pelanggan tanpa perlu bertanya manual lewat chat.",
           alt: "Cek Pesanan Mobile SoleCare",
           isMobile: true
@@ -181,40 +181,40 @@ const InLiveIqData = {
       year: "2026",
       status: "Digunakan Operasional (Juni 2026)",
       summary: "Sistem terintegrasi untuk pencatatan transaksi, pengelolaan bukti pembayaran, pemantauan keuangan, kas anggota, hingga penyusunan dokumen pertanggungjawaban kegiatan.",
-      logo: "assets/projects/dana-imip/logo.png",
-      heroImage: "assets/projects/dana-imip/01_dashboard_pc.png",
+      logo: "assets/projects/dana-imip/logo.webp",
+      heroImage: "assets/projects/dana-imip/01_dashboard_pc.webp",
       tags: ["HTML/CSS/JS", "Google Apps Script", "Google Sheets", "Google Drive", "Vercel"],
       githubUrl: "https://github.com/RiskiRaditiya/DanaImip",
       liveUrl: "https://riskiraditiya.github.io/DanaImip/",
       videoUrl: "",
       gallery: [
         {
-          url: "assets/projects/dana-imip/01_dashboard_pc.png",
+          url: "assets/projects/dana-imip/01_dashboard_pc.webp",
           caption: "Dashboard ringkasan saldo kas gabungan, GoPay, brankas tunai, dan grafik keuangan organisasi.",
           alt: "Dashboard Dana IMIP"
         },
         {
-          url: "assets/projects/dana-imip/02_laporan_keuangan_pc.png",
+          url: "assets/projects/dana-imip/02_laporan_keuangan_pc.webp",
           caption: "Laporan keuangan terperinci lengkap dengan tren arus kas dan komposisi belanja kegiatan.",
           alt: "Laporan Keuangan Dana IMIP"
         },
         {
-          url: "assets/projects/dana-imip/03_riwayat_transaksi_pc.png",
+          url: "assets/projects/dana-imip/03_riwayat_transaksi_pc.webp",
           caption: "Riwayat transaksi pemasukan dan pengeluaran yang terhubung dengan bukti nota di Google Drive.",
           alt: "Riwayat Transaksi Dana IMIP"
         },
         {
-          url: "assets/projects/dana-imip/04_kegiatan_proker_pc.png",
+          url: "assets/projects/dana-imip/04_kegiatan_proker_pc.webp",
           caption: "Halaman pengelolaan program kerja dan perbandingan antara anggaran dengan realisasi.",
           alt: "Kegiatan Proker Dana IMIP"
         },
         {
-          url: "assets/projects/dana-imip/05_admin_dashboard_pc.png",
+          url: "assets/projects/dana-imip/05_admin_dashboard_pc.webp",
           caption: "Panel admin bendahara untuk verifikasi kas anggota dan pengelolaan data operasional.",
           alt: "Dashboard Admin Dana IMIP"
         },
         {
-          url: "assets/projects/dana-imip/06_dashboard_hp.png",
+          url: "assets/projects/dana-imip/06_dashboard_hp.webp",
           caption: "Tampilan mobile dashboard keuangan yang nyaman dipantau pengurus dari smartphone.",
           alt: "Dashboard Mobile Dana IMIP",
           isMobile: true
@@ -368,44 +368,44 @@ const InLiveIqData = {
       status: "Tahap Produksi",
       summary: "Sistem peminjaman fasilitas kampus yang membawa skema persuratan dan persetujuan berjenjang ke dalam web, lengkap dengan anti-bentrok jadwal dan portal petugas.",
       logo: "assets/projects/polimedia-fasilitas/logo.svg",
-      heroImage: "assets/projects/polimedia-fasilitas/01_landing_pc.png",
+      heroImage: "assets/projects/polimedia-fasilitas/01_landing_pc.webp",
       tags: ["Next.js 16", "React 19", "PostgreSQL", "Argon2", "Zod", "Server Actions"],
       githubUrl: "https://github.com/bendaharakerenbgtt/polimedia-fasilitas",
       liveUrl: "https://bendaharakerenbgtt.github.io/polimedia-fasilitas/",
       videoUrl: "",
       gallery: [
         {
-          url: "assets/projects/polimedia-fasilitas/01_landing_pc.png",
+          url: "assets/projects/polimedia-fasilitas/01_landing_pc.webp",
           caption: "Halaman utama publik yang menampilkan agenda resmi kampus PoliMedia yang sudah disetujui.",
           alt: "Landing Page Polimedia Fasilitas"
         },
         {
-          url: "assets/projects/polimedia-fasilitas/02_kalender_pc.png",
+          url: "assets/projects/polimedia-fasilitas/02_kalender_pc.webp",
           caption: "Kalender agenda dan ketersediaan fasilitas kampus untuk mencegah bentrok jadwal antar ormawa.",
           alt: "Kalender Fasilitas Polimedia"
         },
         {
-          url: "assets/projects/polimedia-fasilitas/03_form_pengajuan_pc.png",
+          url: "assets/projects/polimedia-fasilitas/03_form_pengajuan_pc.webp",
           caption: "Formulir pengajuan peminjaman digital dengan validasi minimal H-3 dan sistem hold slot.",
           alt: "Form Pengajuan Peminjaman"
         },
         {
-          url: "assets/projects/polimedia-fasilitas/04_wadir_approvals_pc.png",
+          url: "assets/projects/polimedia-fasilitas/04_wadir_approvals_pc.webp",
           caption: "Dashboard persetujuan pimpinan (Wakil Direktur) untuk meninjau, merevisi, atau menyetujui pengajuan.",
           alt: "Dashboard Approval Wadir"
         },
         {
-          url: "assets/projects/polimedia-fasilitas/05_laporan_sba_pc.png",
+          url: "assets/projects/polimedia-fasilitas/05_laporan_sba_pc.webp",
           caption: "Modul pelaporan pasca-acara dalam bentuk Surat Berita Acara (SBA) dan realisasi kegiatan.",
           alt: "Laporan SBA Pasca Acara"
         },
         {
-          url: "assets/projects/polimedia-fasilitas/06_portal_satpam_pc.png",
+          url: "assets/projects/polimedia-fasilitas/06_portal_satpam_pc.webp",
           caption: "Portal khusus petugas kebersihan dan satpam untuk memantau jadwal pemakaian ruangan di lapangan.",
           alt: "Portal Petugas & Satpam"
         },
         {
-          url: "assets/projects/polimedia-fasilitas/07_dashboard_hp.png",
+          url: "assets/projects/polimedia-fasilitas/07_dashboard_hp.webp",
           caption: "Tampilan mobile dashboard ormawa untuk memantau status persetujuan berjenjang.",
           alt: "Dashboard Mobile Ormawa",
           isMobile: true
@@ -527,35 +527,35 @@ const InLiveIqData = {
       year: "2026",
       status: "Tahap Penyesuaian & Aktif Dipakai",
       summary: "Generator surat resmi untuk ormawa yang mendukung SPM, SBA, SPZ, dan SUD dengan live preview A4, kustomisasi kop, tanda tangan fleksibel, dan ekspor PDF/DOCX.",
-      logo: "assets/projects/gensurat/logo.png",
-      heroImage: "assets/projects/gensurat/01_editor_spz_pc.png",
+      logo: "assets/projects/gensurat/logo.webp",
+      heroImage: "assets/projects/gensurat/01_editor_spz_pc.webp",
       tags: ["HTML5", "CSS3", "Tailwind CSS", "Vanilla JavaScript", "PWA"],
       githubUrl: "https://github.com/bendaharakerenbgtt/gensurat",
       liveUrl: "https://bendaharakerenbgtt.github.io/gensurat/",
       videoUrl: "",
       gallery: [
         {
-          url: "assets/projects/gensurat/01_editor_spz_pc.png",
+          url: "assets/projects/gensurat/01_editor_spz_pc.webp",
           caption: "Editor surat dua kolom dengan Live Preview kertas A4 real-time dan tombol ekspor Word/PDF.",
           alt: "Editor & Live Preview GenSurat"
         },
         {
-          url: "assets/projects/gensurat/02_arsip_surat_pc.png",
+          url: "assets/projects/gensurat/02_arsip_surat_pc.webp",
           caption: "Halaman arsip surat organisasi lokal untuk menyimpan, mencari, dan menduplikasi draf surat.",
           alt: "Arsip Surat GenSurat"
         },
         {
-          url: "assets/projects/gensurat/03_pdf_inspector_pc.png",
+          url: "assets/projects/gensurat/03_pdf_inspector_pc.webp",
           caption: "Inspektor struktur dokumen dan kustomisasi kop organisasi, watermark, serta ekspor PDF/DOCX.",
           alt: "Struktur Dokumen GenSurat"
         },
         {
-          url: "assets/projects/gensurat/04_form_sba_pc.png",
+          url: "assets/projects/gensurat/04_form_sba_pc.webp",
           caption: "Formulir lengkap Surat Berita Acara (SBA) dengan pengaturan penandatangan berjenjang dan lampiran.",
           alt: "Formulir SBA GenSurat"
         },
         {
-          url: "assets/projects/gensurat/05_editor_hp.png",
+          url: "assets/projects/gensurat/05_editor_hp.webp",
           caption: "Tampilan mobile editor GenSurat yang tetap ringan dan bisa dipakai offline lewat PWA.",
           alt: "Tampilan Mobile GenSurat",
           isMobile: true
@@ -673,8 +673,8 @@ const InLiveIqData = {
       year: "2026",
       status: "Selesai & Tersedia di GitHub",
       summary: "Aplikasi edukasi Augmented Reality bertema 7 Keajaiban Dunia yang menggabungkan tracking marker MindAR/Zappar, rendering 3D Three.js, narasi audio maskot, mode 3D Explorer tanpa marker, dan kuis interaktif.",
-      logo: "assets/projects/wonderland-ar/logo.png",
-      heroImage: "assets/projects/wonderland-ar/book_cover.png",
+      logo: "assets/projects/wonderland-ar/logo.webp",
+      heroImage: "assets/projects/wonderland-ar/book_cover.webp",
       tags: ["React 19", "TypeScript", "Three.js", "MindAR / Zappar", "WebAR"],
       githubUrl: "https://github.com/bendaharakerenbgtt/7-keajaiban-dunia",
       liveUrl: "https://7m2g6.zappar-us.io/339204980682678932/",
@@ -682,63 +682,63 @@ const InLiveIqData = {
       videoUrl: "assets/projects/wonderland-ar/panduan-1menit.mp4",
       gallery: [
         {
-          url: "assets/projects/wonderland-ar/book_cover.png",
+          url: "assets/projects/wonderland-ar/book_cover.webp",
           caption: "Cover buku pendamping AR bertema Sejarah 7 Keajaiban Dunia (WonderlandAR).",
           alt: "Cover Buku Sejarah 7 Keajaiban Dunia"
         },
         {
-          url: "assets/projects/wonderland-ar/book_page.png",
+          url: "assets/projects/wonderland-ar/book_page.webp",
           caption: "Contoh halaman isi buku pendamping Candi Borobudur yang menjadi marker pemindaian AR.",
           alt: "Halaman Buku Candi Borobudur"
         },
         {
-          url: "assets/projects/wonderland-ar/ui_menu.jpg",
+          url: "assets/projects/wonderland-ar/ui_menu.webp",
           caption: "Tampilan menu utama aplikasi mobile WonderlandAR dengan navigasi Scan AR, Kuis Penjelajah, dan Pengaturan.",
           alt: "Menu Utama WonderlandAR",
           isMobile: true
         },
         {
-          url: "assets/projects/wonderland-ar/ui_ar_giza.jpg",
+          url: "assets/projects/wonderland-ar/ui_ar_giza.webp",
           caption: "Mode Scan AR memunculkan model 3D Piramida Agung Giza lengkap dengan narasi suara maskot dan pertanyaan interaktif.",
           alt: "Live AR Scan Piramida Giza",
           isMobile: true
         },
         {
-          url: "assets/projects/wonderland-ar/ui_guide.jpg",
+          url: "assets/projects/wonderland-ar/ui_guide.webp",
           caption: "Halaman Petunjuk Penjelajah sebelum memindai gambar pada buku 7 Keajaiban Dunia.",
           alt: "Petunjuk Penjelajah WonderlandAR",
           isMobile: true
         },
         {
-          url: "assets/projects/wonderland-ar/ui_quiz.jpg",
+          url: "assets/projects/wonderland-ar/ui_quiz.webp",
           caption: "Fitur Kuis Penjelajah interaktif dengan umpan balik jawaban dan penjelasan sejarah.",
           alt: "Kuis Penjelajah WonderlandAR",
           isMobile: true
         },
         {
-          url: "assets/projects/wonderland-ar/ui_settings.jpg",
+          url: "assets/projects/wonderland-ar/ui_settings.webp",
           caption: "Pengaturan suara & narasi (BGM, SFX, narasi otomatis, dan kecepatan suara).",
           alt: "Pengaturan Suara WonderlandAR",
           isMobile: true
         },
         {
-          url: "assets/projects/wonderland-ar/ui_splash.jpg",
+          url: "assets/projects/wonderland-ar/ui_splash.webp",
           caption: "Splash screen pembuka aplikasi WonderlandAR.",
           alt: "Splash Screen WonderlandAR",
           isMobile: true
         },
         {
-          url: "assets/projects/wonderland-ar/3d_borobudur.png",
+          url: "assets/projects/wonderland-ar/3d_borobudur.webp",
           caption: "Preview model 3D Candi Borobudur yang digunakan pada scene Augmented Reality.",
           alt: "Model 3D Candi Borobudur"
         },
         {
-          url: "assets/projects/wonderland-ar/flowchart.png",
+          url: "assets/projects/wonderland-ar/flowchart.webp",
           caption: "Flowchart alur sistem aplikasi dari Splash Screen, Menu Utama, AR Scan, 3D Explorer, hingga Kuis.",
           alt: "Flowchart Sistem Wonderland AR"
         },
         {
-          url: "assets/projects/wonderland-ar/usecase.png",
+          url: "assets/projects/wonderland-ar/usecase.webp",
           caption: "Use Case Diagram interaksi pengguna dengan fitur AR Scanner, 3D Explorer, Narasi Audio, dan Kuis.",
           alt: "Use Case Diagram Wonderland AR"
         }
@@ -799,14 +799,14 @@ const InLiveIqData = {
       title: "PinjamIMIP",
       subtitle: "Sistem peminjaman inventaris dan alat organisasi berbasis web mobile-first dengan kompresi foto KTM otomatis ke Google Drive dan pelacakan status pengajuan.",
       category: "Otomasi",
-      logo: "assets/projects/pinjam-imip/logo.png",
+      logo: "assets/projects/pinjam-imip/logo.webp",
       year: "2026",
       role: "System Designer & Developer",
       tags: ["HTML5/CSS3", "JavaScript", "Google Apps Script", "Google Drive", "Vercel"],
-      heroImage: "assets/projects/pinjam-imip/01_katalog_pc.png",
+      heroImage: "assets/projects/pinjam-imip/01_katalog_pc.webp",
       gallery: [
         {
-          url: "assets/projects/pinjam-imip/01_katalog_pc.png",
+          url: "assets/projects/pinjam-imip/01_katalog_pc.webp",
           caption: "Halaman katalog inventaris publik PinjamIMIP - pencarian real-time, filter kategori, dan status ketersediaan alat."
         }
       ],
@@ -859,11 +859,11 @@ const InLiveIqData = {
       year: "2026",
       role: "3D Artist & Technical Director",
       tags: ["Blender 3D", "Python Scripting", "Cycles Render", "Motion Ad"],
-      heroImage: "assets/projects/indo-nih/poster_1080p.jpg",
+      heroImage: "assets/projects/indo-nih/poster_1080p.webp",
       videoUrl: "assets/projects/indo-nih/luxury_plottwist_v2.mp4",
       gallery: [
         {
-          url: "assets/projects/indo-nih/poster_1080p.jpg",
+          url: "assets/projects/indo-nih/poster_1080p.webp",
           caption: "Render poster 1080p Indo Nih - komposisi produk botol & studio lighting dramatis di Blender Cycles."
         }
       ],
@@ -914,12 +914,12 @@ const InLiveIqData = {
       year: "2026",
       role: "Creator & Frontend Developer",
       tags: ["HTML5 Canvas", "Vanilla JS", "CSS3", "Web Audio"],
-      heroImage: "assets/projects/32serpens/01_constellation_pc.png",
+      heroImage: "assets/projects/32serpens/01_constellation_pc.webp",
       githubUrl: "https://github.com/bendaharakerenbgtt/32Serpens-copy",
       liveUrl: "https://bendaharakerenbgtt.github.io/32Serpens-copy/",
       gallery: [
         {
-          url: "assets/projects/32serpens/01_constellation_pc.png",
+          url: "assets/projects/32serpens/01_constellation_pc.webp",
           caption: "Tampilan rasi bintang interaktif Cluster 32 Serpens dengan 27 titik bintang yang dapat dijelajahi."
         }
       ],

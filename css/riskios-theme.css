@@ -117,7 +117,7 @@ a {
   background-color: #D7E3D7;
   background-image:
     linear-gradient(180deg, rgba(250, 248, 243, 0.22) 0%, rgba(250, 248, 243, 0.08) 55%, rgba(26, 31, 36, 0.14) 100%),
-    url('../assets/os/wallpaper-riskios.jpg'),
+    url('../assets/os/wallpaper-riskios.webp'),
     radial-gradient(ellipse at 78% 18%, #F8E8D4 0%, transparent 48%),
     linear-gradient(165deg, #D5E4EB 0%, #E8E6D8 45%, #B8CFB9 100%);
   background-size: cover;
@@ -130,7 +130,7 @@ body[data-wallpaper="sunset"] .os-wallpaper {
   background-color: #FDE6D2;
   background-image:
     linear-gradient(180deg, rgba(250, 240, 230, 0.16) 0%, rgba(250, 240, 230, 0.06) 55%, rgba(26, 31, 36, 0.14) 100%),
-    url('../assets/os/wallpaper-sunset.jpg'),
+    url('../assets/os/wallpaper-sunset.webp'),
     linear-gradient(170deg, #FEF3E2 0%, #F7C7A5 48%, #D99B9B 100%);
 }
 
@@ -138,7 +138,7 @@ body[data-wallpaper="sky"] .os-wallpaper {
   background-color: #DBEAFE;
   background-image:
     linear-gradient(180deg, rgba(248, 250, 252, 0.18) 0%, rgba(248, 250, 252, 0.06) 55%, rgba(26, 31, 36, 0.12) 100%),
-    url('../assets/os/wallpaper-sky.jpg'),
+    url('../assets/os/wallpaper-sky.webp'),
     linear-gradient(175deg, #EFF6FF 0%, #BFDBFE 52%, #93C5FD 100%);
 }
 
@@ -146,7 +146,7 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   background-color: #0F172A;
   background-image:
     linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.04) 55%, rgba(15, 23, 42, 0.2) 100%),
-    url('../assets/os/wallpaper-midnight.jpg'),
+    url('../assets/os/wallpaper-midnight.webp'),
     linear-gradient(165deg, #0F172A 0%, #1E293B 55%, #134E4A 100%);
 }
 
@@ -2039,7 +2039,7 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   background-color: #D7E3D7;
   background-image:
     linear-gradient(180deg, rgba(250, 248, 243, 0.48) 0%, rgba(250, 248, 243, 0.28) 100%),
-    url('../assets/os/wallpaper-riskios.jpg');
+    url('../assets/os/wallpaper-riskios.webp');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
