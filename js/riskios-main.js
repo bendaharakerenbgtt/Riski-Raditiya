@@ -795,7 +795,8 @@
       chip.addEventListener('click', () => {
         toolChips.forEach((c) => c.classList.toggle('is-active', c === chip));
         if (readout) {
-          readout.textContent = chip.getAttribute('data-tool-info') || '';
+          const isEn = getActiveLang() === 'en';
+          readout.textContent = (isEn ? chip.getAttribute('data-tool-info-en') : chip.getAttribute('data-tool-info')) || '';
         }
       });
     });
@@ -823,10 +824,11 @@
     function updateSummary() {
       const card = getSelectedCard();
       if (!card) return;
-      const name = card.getAttribute('data-tier-name') || 'Full Build';
+      const isEn = getActiveLang() === 'en';
+      const name = (isEn && card.getAttribute('data-tier-name-en')) || card.getAttribute('data-tier-name') || 'Full Build';
       const price = card.getAttribute('data-tier-price') || 'Rp 550.000';
-      const dur = card.getAttribute('data-tier-duration') || '3-6 minggu';
-      const dp = card.getAttribute('data-tier-dp') || '';
+      const dur = (isEn && card.getAttribute('data-tier-duration-en')) || card.getAttribute('data-tier-duration') || '3-6 minggu';
+      const dp = (isEn && card.getAttribute('data-tier-dp-en')) || card.getAttribute('data-tier-dp') || '';
       if (nameEl) nameEl.textContent = `${name} (${price})`;
       if (metaEl) metaEl.textContent = `${dur} • ${dp}`;
     }
@@ -923,7 +925,8 @@
       chip.addEventListener('click', () => {
         topicChips.forEach((c) => c.classList.toggle('is-active', c === chip));
         if (textarea) {
-          textarea.value = chip.getAttribute('data-topic-msg') || '';
+          const isEn = getActiveLang() === 'en';
+          textarea.value = (isEn ? chip.getAttribute('data-topic-msg-en') : chip.getAttribute('data-topic-msg')) || '';
           syncDraftBubble();
           textarea.focus();
         }
@@ -1052,13 +1055,36 @@
      ------------------------------------------------------------------------ */
   window.updateTypewriterLang = function (lang) {
     activeLang = lang === 'en' ? 'en' : 'id';
+    const isEn = activeLang === 'en';
     const copyBtn = document.getElementById('copy-email-btn');
     if (copyBtn && !copyBtn.classList.contains('is-copied')) {
-      copyBtn.textContent = activeLang === 'en' ? 'Copy' : 'Salin';
+      copyBtn.textContent = isEn ? 'Copy' : 'Salin';
     }
     const cvName = document.getElementById('cv-filename-label');
     if (cvName) {
-      cvName.textContent = activeLang === 'en' ? 'CV_Riski_Raditiya_EN.pdf' : 'CV_Riski_Raditiya_ID.pdf';
+      cvName.textContent = isEn ? 'CV_Riski_Raditiya_EN.pdf' : 'CV_Riski_Raditiya_ID.pdf';
+    }
+    const activeTool = document.querySelector('.os-tool-chip.is-active');
+    const readout = document.getElementById('os-tool-readout');
+    if (activeTool && readout) {
+      readout.textContent = (isEn ? activeTool.getAttribute('data-tool-info-en') : activeTool.getAttribute('data-tool-info')) || '';
+    }
+    const selectedTier = document.querySelector('.os-tier-card.is-selected');
+    const nameEl = document.getElementById('store-selected-name');
+    const metaEl = document.getElementById('store-selected-meta');
+    if (selectedTier && nameEl && metaEl) {
+      const tName = (isEn && selectedTier.getAttribute('data-tier-name-en')) || selectedTier.getAttribute('data-tier-name') || 'Full Build';
+      const tPrice = selectedTier.getAttribute('data-tier-price') || '';
+      const tDur = (isEn && selectedTier.getAttribute('data-tier-duration-en')) || selectedTier.getAttribute('data-tier-duration') || '';
+      const tDp = (isEn && selectedTier.getAttribute('data-tier-dp-en')) || selectedTier.getAttribute('data-tier-dp') || '';
+      nameEl.textContent = `${tName} (${tPrice})`;
+      metaEl.textContent = `${tDur} • ${tDp}`;
+    }
+    const wpBtn = document.getElementById('ctx-cycle-wallpaper');
+    if (wpBtn) {
+      const cur = document.body.getAttribute('data-wallpaper') || WALLPAPERS[0].key;
+      const found = WALLPAPERS.find((w) => w.key === cur) || WALLPAPERS[0];
+      wpBtn.textContent = isEn ? `Switch Wallpaper: ${found.label}` : `Ganti Wallpaper: ${found.label}`;
     }
   };
 

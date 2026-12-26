@@ -295,6 +295,16 @@
       `;
     }
 
+    // Header Proyek - App Store / Product-Style Horizontal Identity Row
+    const isEn = document.documentElement.getAttribute('lang') === 'en';
+    const appTypeLabel = project.apkUrl
+      ? (isEn ? 'Android App + WebAR' : 'Aplikasi Android + WebAR')
+      : project.liveUrl
+        ? (isEn ? 'Web App' : 'Aplikasi Web')
+        : (project.category || (isEn ? 'Case Study' : 'Studi Kasus'));
+    const monogramText = project.id === 'indo-nih-3d' ? '3D' : (project.id === 'cluster-32-serpens' ? '32' : project.title.slice(0, 2).toUpperCase());
+    const monogramClass = project.id === 'indo-nih-3d' ? 'detail-project-monogram--amber' : 'detail-project-monogram--violet';
+
     container.innerHTML = `
       <article class="project-detail-article">
         <!-- Tombol Kembali -->
@@ -304,53 +314,58 @@
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
-            <span>Kembali ke Karya</span>
+            <span data-detail-i18n="back">${isEn ? 'Back to Work' : 'Kembali ke Karya'}</span>
           </a>
         </div>
 
-        <!-- Header Proyek -->
+        <!-- Header Proyek (App Store Style) -->
         <header class="detail-header">
           <div class="container">
-            <div class="detail-title-with-logo">
-              ${project.logo ? `<img src="${project.logo}" alt="Logo ${project.title}" class="detail-project-logo" width="44" height="44" />` : ''}
-              <h1 class="detail-main-title">${project.title}</h1>
+            <div class="detail-app-row">
+              ${project.logo
+                ? `<img src="${project.logo}" alt="Logo ${project.title}" class="detail-project-logo" width="64" height="64" />`
+                : `<span class="detail-project-monogram ${monogramClass}" aria-hidden="true">${monogramText}</span>`}
+              <div class="detail-app-meta">
+                <span class="detail-app-type">${appTypeLabel}</span>
+                <h1 class="detail-main-title">${project.title}</h1>
+                <p class="detail-lead-subtitle">${project.subtitle}</p>
+              </div>
             </div>
-            <p class="detail-lead-subtitle">${project.subtitle}</p>
 
             <!-- Links & Action Row -->
             <div class="detail-action-bar">
-              <div class="detail-tags-wrap">
-                ${techTags}
-              </div>
               <div class="detail-links-group">
-                ${project.githubUrl ? `
-                  <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="detail-ext-link">
-                    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
-                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    <span>GitHub Repo ↗</span>
-                  </a>
-                ` : ''}
                 ${project.liveUrl ? `
                   <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="detail-ext-link detail-ext-link--primary">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                       <polyline points="15 3 21 3 21 9"></polyline>
                       <line x1="10" y1="14" x2="21" y2="3"></line>
                     </svg>
-                    <span>Buka Web ↗</span>
+                    <span data-detail-i18n="open_web">${isEn ? 'Open Web App ↗' : 'Buka Web ↗'}</span>
                   </a>
                 ` : ''}
                 ${project.apkUrl ? `
                   <a href="${project.apkUrl}" target="_blank" rel="noopener noreferrer" class="detail-ext-link">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                       <polyline points="7 10 12 15 17 10"></polyline>
                       <line x1="12" y1="15" x2="12" y2="3"></line>
                     </svg>
-                    <span>Unduh Aplikasi (APK) ↗</span>
+                    <span data-detail-i18n="apk">${isEn ? 'Download APK ↗' : 'Unduh APK ↗'}</span>
                   </a>
                 ` : ''}
+                ${project.githubUrl ? `
+                  <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="detail-ext-link">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <span>GitHub ↗</span>
+                  </a>
+                ` : ''}
+              </div>
+              <div class="detail-tags-wrap">
+                ${techTags}
               </div>
             </div>
           </div>
@@ -374,7 +389,7 @@
             <!-- Sticky Aside TOC -->
             <aside class="detail-sticky-toc" aria-label="Daftar Isi">
               <div class="detail-toc-box">
-                <span class="detail-toc-title">DAFTAR ISI</span>
+                <span class="detail-toc-title" data-detail-i18n="toc">${isEn ? 'CONTENTS' : 'DAFTAR ISI'}</span>
                 <nav class="detail-toc-nav">
                   ${tocLinksHtml}
                 </nav>
@@ -387,16 +402,16 @@
 
               <!-- Bottom CTA -->
               <div class="detail-bottom-cta">
-                <h3 class="cta-box-title">Tertarik Membahas Proyek Ini?</h3>
-                <p class="cta-box-desc">
-                  Kotak pesan saya selalu terbuka untuk diskusi mengenai pengembangan aplikasi web, perancangan antarmuka, atau kesempatan kolaborasi.
+                <h3 class="cta-box-title" data-detail-i18n="cta_title">${isEn ? 'Interested in Discussing This Project?' : 'Tertarik Membahas Proyek Ini?'}</h3>
+                <p class="cta-box-desc" data-detail-i18n="cta_desc">
+                  ${isEn ? 'My inbox is always open for web app projects, UI/UX discussions, or collaboration opportunities.' : 'Kotak pesan saya selalu terbuka untuk diskusi mengenai pengembangan aplikasi web, perancangan antarmuka, atau kesempatan kolaborasi.'}
                 </p>
                 <div class="cta-actions-wrap">
                   <a href="index.html#contact" class="btn-download-cv">
-                    <span>Mulai Percakapan / Kontak ↗</span>
+                    <span data-detail-i18n="cta_btn">${isEn ? 'Start a Conversation ↗' : 'Mulai Percakapan / Kontak ↗'}</span>
                   </a>
                   <a href="index.html#projects" class="detail-ext-link">
-                    <span>Lihat Karya Lainnya</span>
+                    <span data-detail-i18n="cta_more">${isEn ? 'View More Work' : 'Lihat Karya Lainnya'}</span>
                   </a>
                 </div>
               </div>
@@ -471,5 +486,28 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     renderProjectDetail();
+    document.querySelectorAll('.lang-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.setTimeout(() => {
+          const isEn = document.documentElement.getAttribute('lang') === 'en';
+          const map = {
+            back: isEn ? 'Back to Work' : 'Kembali ke Karya',
+            open_web: isEn ? 'Open Web App ↗' : 'Buka Web ↗',
+            apk: isEn ? 'Download APK ↗' : 'Unduh APK ↗',
+            toc: isEn ? 'CONTENTS' : 'DAFTAR ISI',
+            cta_title: isEn ? 'Interested in Discussing This Project?' : 'Tertarik Membahas Proyek Ini?',
+            cta_desc: isEn
+              ? 'My inbox is always open for web app projects, UI/UX discussions, or collaboration opportunities.'
+              : 'Kotak pesan saya selalu terbuka untuk diskusi mengenai pengembangan aplikasi web, perancangan antarmuka, atau kesempatan kolaborasi.',
+            cta_btn: isEn ? 'Start a Conversation ↗' : 'Mulai Percakapan / Kontak ↗',
+            cta_more: isEn ? 'View More Work' : 'Lihat Karya Lainnya'
+          };
+          document.querySelectorAll('[data-detail-i18n]').forEach((el) => {
+            const k = el.getAttribute('data-detail-i18n');
+            if (map[k]) el.textContent = map[k];
+          });
+        }, 0);
+      });
+    });
   });
 })();

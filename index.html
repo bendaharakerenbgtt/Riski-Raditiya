@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/riskios-theme.css?v=os14">
+  <link rel="stylesheet" href="css/riskios-theme.css?v=os15">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231A1F24%22/><text x=%2250%25%22 y=%2265%25%22 font-family=%22monospace%22 font-size=%2244%22 font-weight=%22bold%22 fill=%22%23FAF8F3%22 text-anchor=%22middle%22>RR</text></svg>">
 </head>
 <body class="os-desktop-body">
@@ -267,11 +267,11 @@
 
         <!-- Horizontal Filter Chips (Scrollable on Mobile) -->
         <div class="os-filter-bar" role="group" aria-label="Filter kategori proyek">
-          <button type="button" class="os-filter-btn is-active" data-filter="all">Semua (8)</button>
-          <button type="button" class="os-filter-btn" data-filter="video">Video Demo (2)</button>
-          <button type="button" class="os-filter-btn" data-filter="web">Web App (3)</button>
-          <button type="button" class="os-filter-btn" data-filter="automation">Otomasi (3)</button>
-          <button type="button" class="os-filter-btn" data-filter="ar">3D &amp; AR (2)</button>
+          <button type="button" class="os-filter-btn is-active" data-filter="all" data-i18n="filter_all">Semua (8)</button>
+          <button type="button" class="os-filter-btn" data-filter="video" data-i18n="filter_video">Video Demo (2)</button>
+          <button type="button" class="os-filter-btn" data-filter="web" data-i18n="filter_web">Web App (3)</button>
+          <button type="button" class="os-filter-btn" data-filter="automation" data-i18n="filter_auto">Otomasi (3)</button>
+          <button type="button" class="os-filter-btn" data-filter="ar" data-i18n="filter_ar">3D &amp; AR (2)</button>
         </div>
 
         <!-- Spotlight Featured Banner -->
@@ -368,7 +368,7 @@
           <article class="os-proj-card" data-category="automation" data-has-video="false" data-search="dana imip keuangan kas laporan ldk apps script google sheets html js">
             <div class="os-proj-thumb">
               <img src="assets/projects/dana-imip/01_dashboard_pc.webp" alt="Dashboard sistem keuangan Dana IMIP" width="480" height="300" loading="lazy">
-              <span class="os-proj-cat">Otomasi</span>
+              <span class="os-proj-cat" data-i18n="cat_auto">Otomasi</span>
               <span class="os-media-badge" data-i18n="proj_badge_case">Studi Kasus</span>
             </div>
             <div class="os-proj-body">
@@ -387,7 +387,7 @@
           <article class="os-proj-card" data-category="automation" data-has-video="false" data-search="gensurat surat resmi ormawa live preview a4 pdf docx pwa html5 css3 javascript">
             <div class="os-proj-thumb">
               <img src="assets/projects/gensurat/01_editor_spz_pc.webp" alt="Editor live preview A4 aplikasi GenSurat" width="480" height="300" loading="lazy">
-              <span class="os-proj-cat">Otomasi</span>
+              <span class="os-proj-cat" data-i18n="cat_auto">Otomasi</span>
               <span class="os-media-badge" data-i18n="proj_badge_case">Studi Kasus</span>
             </div>
             <div class="os-proj-body">
@@ -406,7 +406,7 @@
           <article class="os-proj-card" data-category="automation" data-has-video="false" data-search="pinjamimip pinjam inventaris alat ktm google drive apps script vercel">
             <div class="os-proj-thumb">
               <img src="assets/projects/pinjam-imip/01_katalog_pc.webp" alt="Katalog inventaris aplikasi PinjamIMIP" width="480" height="300" loading="lazy">
-              <span class="os-proj-cat">Otomasi</span>
+              <span class="os-proj-cat" data-i18n="cat_auto">Otomasi</span>
               <span class="os-media-badge" data-i18n="proj_badge_case">Studi Kasus</span>
             </div>
             <div class="os-proj-body">
@@ -556,18 +556,18 @@
                 <div class="os-tl-item">
                   <div class="os-tl-top">
                     <span class="os-tl-period">13 - 21 Des 2026</span>
-                    <span class="os-chip os-chip--amber">Kepanitiaan</span>
+                    <span class="os-chip os-chip--amber" data-i18n="badge_committee">Kepanitiaan</span>
                   </div>
-                  <h3 class="os-tl-title">Anggota Divisi IT - Pemira Polimedia</h3>
-                  <p class="os-tl-sub">Pemilihan Raya Polimedia - Input database menggunakan MySQL &amp; audit data pemilihan</p>
+                  <h3 class="os-tl-title" data-i18n="exp_pemira_t">Anggota Divisi IT - Pemira Polimedia</h3>
+                  <p class="os-tl-sub" data-i18n="exp_pemira_s">Pemilihan Raya Polimedia - Input database menggunakan MySQL &amp; audit data pemilihan</p>
                 </div>
                 <div class="os-tl-item">
                   <div class="os-tl-top">
                     <span class="os-tl-period">2026 - Sekarang</span>
-                    <span class="os-chip os-chip--sage">Organisasi</span>
+                    <span class="os-chip os-chip--sage" data-i18n="badge_org">Organisasi</span>
                   </div>
-                  <h3 class="os-tl-title">Kepala Departemen Bendahara</h3>
-                  <p class="os-tl-sub">LDK IMIP Polimedia - Pengelolaan kas &amp; sistem laporan keuangan</p>
+                  <h3 class="os-tl-title" data-i18n="exp_bendahara_t">Kepala Departemen Bendahara</h3>
+                  <p class="os-tl-sub" data-i18n="exp_bendahara_s">LDK IMIP Polimedia - Pengelolaan kas &amp; sistem laporan keuangan</p>
                 </div>
                 <div class="os-tl-item">
                   <div class="os-tl-top">
@@ -580,34 +580,34 @@
                 <div class="os-tl-item">
                   <div class="os-tl-top">
                     <span class="os-tl-period">2025 &amp; 2026</span>
-                    <span class="os-chip os-chip--amber">Kepanitiaan</span>
+                    <span class="os-chip os-chip--amber" data-i18n="badge_committee">Kepanitiaan</span>
                   </div>
-                  <h3 class="os-tl-title">Mentor PKKMB Polimedia</h3>
-                  <p class="os-tl-sub">Mendampingi mahasiswa baru selama 2 periode berturut-turut</p>
+                  <h3 class="os-tl-title" data-i18n="exp_mentor_t">Mentor PKKMB Polimedia</h3>
+                  <p class="os-tl-sub" data-i18n="exp_mentor_s">Mendampingi mahasiswa baru selama 2 periode berturut-turut</p>
                 </div>
                 <div class="os-tl-item">
                   <div class="os-tl-top">
                     <span class="os-tl-period">2025</span>
-                    <span class="os-chip">Kepanitiaan</span>
+                    <span class="os-chip" data-i18n="badge_committee">Kepanitiaan</span>
                   </div>
-                  <h3 class="os-tl-title">PJ Lomba Badminton - Olimpiade Polimedia</h3>
-                  <p class="os-tl-sub">Divisi Acara • Koordinasi teknis pertandingan</p>
+                  <h3 class="os-tl-title" data-i18n="exp_badminton_t">PJ Lomba Badminton - Olimpiade Polimedia</h3>
+                  <p class="os-tl-sub" data-i18n="exp_badminton_s">Divisi Acara - Koordinasi teknis pertandingan</p>
                 </div>
                 <div class="os-tl-item">
                   <div class="os-tl-top">
                     <span class="os-tl-period">2025</span>
-                    <span class="os-chip">Organisasi</span>
+                    <span class="os-chip" data-i18n="badge_org">Organisasi</span>
                   </div>
-                  <h3 class="os-tl-title">Anggota Divisi Kaderisasi - LDK IMIP</h3>
-                  <p class="os-tl-sub">Pembinaan dan regenerasi anggota</p>
+                  <h3 class="os-tl-title" data-i18n="exp_kader_t">Anggota Divisi Kaderisasi - LDK IMIP</h3>
+                  <p class="os-tl-sub" data-i18n="exp_kader_s">Pembinaan dan regenerasi anggota</p>
                 </div>
                 <div class="os-tl-item">
                   <div class="os-tl-top">
                     <span class="os-tl-period">2023</span>
-                    <span class="os-chip">PKL</span>
+                    <span class="os-chip" data-i18n="badge_pkl">PKL</span>
                   </div>
-                  <h3 class="os-tl-title">Praktik Kerja Lapangan - Ramayana</h3>
-                  <p class="os-tl-sub">Display &amp; pelayanan pelanggan selama 3 bulan</p>
+                  <h3 class="os-tl-title" data-i18n="exp_pkl_t">Praktik Kerja Lapangan - Ramayana</h3>
+                  <p class="os-tl-sub" data-i18n="exp_pkl_s">Display &amp; pelayanan pelanggan selama 3 bulan</p>
                 </div>
                 <div class="os-tl-item">
                   <div class="os-tl-top">
@@ -624,12 +624,12 @@
               <div class="os-specs-explorer">
                 <p class="os-specs-hint" data-i18n="notes_tool_hint">Klik tool untuk lihat pemakaian nyata di proyek:</p>
                 <div class="os-tool-chips" role="group" aria-label="Explorer teknologi">
-                  <button type="button" class="os-tool-chip is-active" data-tool-info="Dipakai di: SoleCare (React 18) & Web Polimedia Fasilitas (Next.js 16).">React &amp; Next.js</button>
-                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Divisi IT Pemira Polimedia (input & audit MySQL) & Polimedia Fasilitas (PostgreSQL).">MySQL &amp; PostgreSQL</button>
-                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Dana IMIP, PinjamIMIP (kompresi foto KTM ke Google Drive), & SoleCare.">Apps Script &amp; Sheets</button>
-                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Indo Nih - 3D Product Commercial (modeling botol, Cycles lighting, & Python staging).">Blender &amp; Python</button>
-                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Wonderland AR - 7 Keajaiban Dunia (Zappar WebAR, Unity 3D, narasi & kuis).">WebAR &amp; Unity 3D</button>
-                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Cluster 32 Serpens (27 bintang interaktif) & GenSurat (A4 live preview PWA).">Canvas &amp; PWA</button>
+                  <button type="button" class="os-tool-chip is-active" data-tool-info="Dipakai di: SoleCare (React 18) & Web Polimedia Fasilitas (Next.js 16)." data-tool-info-en="Used in: SoleCare (React 18) & Polimedia Facilities Portal (Next.js 16).">React &amp; Next.js</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Divisi IT Pemira Polimedia (input & audit MySQL) & Polimedia Fasilitas (PostgreSQL)." data-tool-info-en="Used in: Pemira Polimedia IT Division (MySQL input & audit) & Polimedia Facilities Portal (PostgreSQL).">MySQL &amp; PostgreSQL</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Dana IMIP, PinjamIMIP (kompresi foto KTM ke Google Drive), & SoleCare." data-tool-info-en="Used in: Dana IMIP, PinjamIMIP (Drive ID upload compression), & SoleCare.">Apps Script &amp; Sheets</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Indo Nih - 3D Product Commercial (modeling botol, Cycles lighting, & Python staging)." data-tool-info-en="Used in: Indo Nih - 3D Product Commercial (bottle modeling, Cycles lighting & Python staging).">Blender &amp; Python</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Wonderland AR - 7 Keajaiban Dunia (Zappar WebAR, Unity 3D, narasi & kuis)." data-tool-info-en="Used in: Wonderland AR - 7 Wonders of the World (Zappar WebAR, Unity 3D, narration & quiz).">WebAR &amp; Unity 3D</button>
+                  <button type="button" class="os-tool-chip" data-tool-info="Dipakai di: Cluster 32 Serpens (27 bintang interaktif) & GenSurat (A4 live preview PWA)." data-tool-info-en="Used in: Cluster 32 Serpens (27 interactive stars) & GenSurat (A4 live preview PWA).">Canvas &amp; PWA</button>
                 </div>
                 <div id="os-tool-readout" class="os-tool-readout" aria-live="polite">Dipakai di: SoleCare (React 18) &amp; Web Polimedia Fasilitas (Next.js 16).</div>
               </div>
@@ -701,7 +701,7 @@
         </div>
 
         <div class="os-services-grid" role="radiogroup" aria-label="Pilih paket layanan">
-          <article class="os-tier-card" role="radio" tabindex="0" aria-checked="false" data-tier-id="single" data-tier-name="Single Page" data-tier-price="Rp 100.000" data-tier-duration="1-2 minggu" data-tier-dp="Estimasi DP (40%): Rp 40.000">
+          <article class="os-tier-card" role="radio" tabindex="0" aria-checked="false" data-tier-id="single" data-tier-name="Single Page" data-tier-name-en="Single Page" data-tier-price="Rp 100.000" data-tier-duration="1-2 minggu" data-tier-duration-en="1-2 weeks" data-tier-dp="Estimasi DP (40%): Rp 40.000" data-tier-dp-en="Est. Deposit (40%): Rp 40,000">
             <span class="os-tier-code">01 // SINGLE_PAGE</span>
             <h3 class="os-tier-name">Single Page</h3>
             <p class="os-tier-desc" data-i18n="serv_1_desc">Cocok buat kamu yang butuh landing page untuk memperkenalkan produk, bisnis, acara, atau layanan dengan tampilan menarik dan informatif.</p>
@@ -717,7 +717,7 @@
             </ul>
           </article>
 
-          <article class="os-tier-card os-tier-card--featured is-selected" role="radio" tabindex="0" aria-checked="true" data-tier-id="full" data-tier-name="Full Build" data-tier-price="Rp 550.000" data-tier-duration="3-6 minggu" data-tier-dp="Estimasi DP (40%): Rp 220.000">
+          <article class="os-tier-card os-tier-card--featured is-selected" role="radio" tabindex="0" aria-checked="true" data-tier-id="full" data-tier-name="Full Build" data-tier-name-en="Full Build" data-tier-price="Rp 550.000" data-tier-duration="3-6 minggu" data-tier-duration-en="3-6 weeks" data-tier-dp="Estimasi DP (40%): Rp 220.000" data-tier-dp-en="Est. Deposit (40%): Rp 220,000">
             <span class="os-tier-badge" data-i18n="serv_2_badge">Paling Diminati</span>
             <span class="os-tier-code">02 // FULL_BUILD</span>
             <h3 class="os-tier-name">Full Build</h3>
@@ -734,7 +734,7 @@
             </ul>
           </article>
 
-          <article class="os-tier-card" role="radio" tabindex="0" aria-checked="false" data-tier-id="retainer" data-tier-name="Pendampingan Bulanan" data-tier-price="Rp 450.000/bulan" data-tier-duration="4 hari kerja/bln" data-tier-dp="Tagihan bulanan: Rp 450.000">
+          <article class="os-tier-card" role="radio" tabindex="0" aria-checked="false" data-tier-id="retainer" data-tier-name="Pendampingan Bulanan" data-tier-name-en="Monthly Support" data-tier-price="Rp 450.000/bulan" data-tier-duration="4 hari kerja/bln" data-tier-duration-en="4 working days/mo" data-tier-dp="Tagihan bulanan: Rp 450.000" data-tier-dp-en="Monthly fee: Rp 450,000">
             <span class="os-tier-code">03 // RETAINER</span>
             <h3 class="os-tier-name" data-i18n="serv_3_title">Pendampingan Bulanan</h3>
             <p class="os-tier-desc" data-i18n="serv_3_desc">Website sudah jadi, tapi masih butuh perawatan atau pengembangan rutin? Cocok untuk menjaga sistem tetap optimal.</p>
@@ -862,9 +862,9 @@
             </div>
 
             <div class="os-topic-chips" role="group" aria-label="Topik cepat">
-              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku tertarik diskusi soal peluang magang / kerja IT." data-i18n="chat_topic_intern">Magang / Kerja IT</button>
-              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau diskusi pembuatan website / aplikasi web." data-i18n="chat_topic_web">Bikin Website</button>
-              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau ngajak kolaborasi proyek bareng." data-i18n="chat_topic_collab">Kolaborasi Proyek</button>
+              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku tertarik diskusi soal peluang magang / kerja IT." data-topic-msg-en="Hi Riski, I'd like to discuss an IT internship or job opportunity." data-i18n="chat_topic_intern">Magang / Kerja IT</button>
+              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau diskusi pembuatan website / aplikasi web." data-topic-msg-en="Hi Riski, I'd like to discuss building a website or web app." data-i18n="chat_topic_web">Bikin Website</button>
+              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau ngajak kolaborasi proyek bareng." data-topic-msg-en="Hi Riski, I'd like to collaborate on a project together." data-i18n="chat_topic_collab">Kolaborasi Proyek</button>
             </div>
 
             <form id="os-contact-form" class="os-chat-composer" novalidate>
@@ -953,32 +953,32 @@
 
           <section class="os-pdf-sec">
             <h3 data-i18n="cv_edu_title">Pendidikan</h3>
-            <div class="os-pdf-row"><strong>Politeknik Negeri Media Kreatif (Polimedia)</strong><span>2024 - Sekarang</span></div>
-            <p>D4 Teknologi Rekayasa Multimedia | IPK 3.60 / 4.00</p>
-            <div class="os-pdf-row"><strong>SMK Perintis 1 Depok - BDP</strong><span>2021 - 2024</span></div>
+            <div class="os-pdf-row"><strong>Politeknik Negeri Media Kreatif (Polimedia)</strong><span data-i18n="edu_1_period">2024 - Sekarang</span></div>
+            <p data-i18n="cv_edu_1_d">D4 Teknologi Rekayasa Multimedia | IPK 3.60 / 4.00</p>
+            <div class="os-pdf-row"><strong data-i18n="cv_edu_2_t">SMK Perintis 1 Depok - BDP</strong><span>2021 - 2024</span></div>
           </section>
 
           <section class="os-pdf-sec">
             <h3 data-i18n="cv_proj_title">Proyek Teknologi Pilihan</h3>
             <ul class="os-pdf-list">
-              <li><strong>SoleCare</strong> - Manajemen laundry sepatu (React 18, jsPDF, Google Sheets).</li>
-              <li><strong>Web Polimedia Fasilitas</strong> - Platform peminjaman ruang kampus (Next.js, PostgreSQL, Zod).</li>
-              <li><strong>GenSurat</strong> - Generator surat resmi ormawa PWA (HTML5, CSS3, JavaScript).</li>
-              <li><strong>Dana IMIP &amp; PinjamIMIP</strong> - Sistem kas &amp; inventaris (Apps Script, Google Drive).</li>
-              <li><strong>Wonderland AR &amp; Indo Nih 3D</strong> - Aplikasi WebAR 7 Keajaiban Dunia &amp; iklan botol 3D Blender.</li>
-              <li><strong>Cluster 32 Serpens</strong> - Microsite rasi bintang interaktif (HTML5 Canvas &amp; Web Audio).</li>
+              <li data-i18n="cv_p1">SoleCare - Manajemen laundry sepatu (React 18, jsPDF, Google Sheets).</li>
+              <li data-i18n="cv_p2">Web Polimedia Fasilitas - Platform peminjaman ruang kampus (Next.js, PostgreSQL, Zod).</li>
+              <li data-i18n="cv_p3">GenSurat - Generator surat resmi ormawa PWA (HTML5, CSS3, JavaScript).</li>
+              <li data-i18n="cv_p4">Dana IMIP &amp; PinjamIMIP - Sistem kas &amp; inventaris (Apps Script, Google Drive).</li>
+              <li data-i18n="cv_p5">Wonderland AR &amp; Indo Nih 3D - Aplikasi WebAR 7 Keajaiban Dunia &amp; iklan botol 3D Blender.</li>
+              <li data-i18n="cv_p6">Cluster 32 Serpens - Microsite rasi bintang interaktif (HTML5 Canvas &amp; Web Audio).</li>
             </ul>
           </section>
 
           <section class="os-pdf-sec">
             <h3 data-i18n="cv_exp_title">Pengalaman &amp; Kepanitiaan</h3>
-            <div class="os-pdf-row"><strong>Anggota Divisi IT - Pemira Polimedia</strong><span>13 - 21 Des 2026</span></div>
-            <p>Input &amp; audit database pemilihan menggunakan MySQL.</p>
-            <div class="os-pdf-row"><strong>Kepala Departemen Bendahara - LDK IMIP</strong><span>2026 - Sekarang</span></div>
-            <div class="os-pdf-row"><strong>Mentor PKKMB Polimedia</strong><span>2025 &amp; 2026</span></div>
-            <div class="os-pdf-row"><strong>PJ Lomba Badminton - Olimpiade Polimedia</strong><span>2025</span></div>
-            <div class="os-pdf-row"><strong>Anggota Divisi Kaderisasi - LDK IMIP</strong><span>2025</span></div>
-            <div class="os-pdf-row"><strong>PKL Store Display &amp; SPG - Ramayana</strong><span>2023 (3 Bulan)</span></div>
+            <div class="os-pdf-row"><strong data-i18n="cv_e1">Anggota Divisi IT - Pemira Polimedia</strong><span>13 - 21 Des 2026</span></div>
+            <p data-i18n="cv_e1_sub">Input &amp; audit database pemilihan menggunakan MySQL.</p>
+            <div class="os-pdf-row"><strong data-i18n="cv_e2">Kepala Departemen Bendahara - LDK IMIP</strong><span data-i18n="edu_1_period">2026 - Sekarang</span></div>
+            <div class="os-pdf-row"><strong data-i18n="cv_e3">Mentor PKKMB Polimedia</strong><span>2025 &amp; 2026</span></div>
+            <div class="os-pdf-row"><strong data-i18n="cv_e4">PJ Lomba Badminton - Olimpiade Polimedia</strong><span>2025</span></div>
+            <div class="os-pdf-row"><strong data-i18n="cv_e5">Anggota Divisi Kaderisasi - LDK IMIP</strong><span>2025</span></div>
+            <div class="os-pdf-row"><strong data-i18n="cv_e6">PKL Store Display &amp; SPG - Ramayana</strong><span>2023 (3 Bulan)</span></div>
           </section>
 
           <section class="os-pdf-sec">
@@ -996,16 +996,16 @@
     <div id="os-marquee" class="os-marquee" hidden aria-hidden="true"></div>
 
     <div id="os-context-menu" class="os-context-menu" role="menu" aria-label="Menu Desktop" hidden>
-      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-projects">Buka Karya.app</button>
-      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-about">Buka Notes.app</button>
-      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-services">Buka Store.app</button>
-      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-contact">Buka Messenger</button>
-      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-cv">Buka CV.pdf</button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-projects" data-i18n="ctx_open_karya">Buka Karya.app</button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-about" data-i18n="ctx_open_notes">Buka Notes.app</button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-services" data-i18n="ctx_open_store">Buka Store.app</button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-contact" data-i18n="ctx_open_chat">Buka Messenger</button>
+      <button type="button" class="os-ctx-item" role="menuitem" data-open-window="win-cv" data-i18n="ctx_open_cv">Buka CV.pdf</button>
       <div class="os-ctx-sep" role="separator"></div>
-      <button type="button" class="os-ctx-item" role="menuitem" id="ctx-align-icons">Rapikan Ikon Desktop</button>
-      <button type="button" class="os-ctx-item" role="menuitem" id="ctx-reset-layout">Reset Tata Letak Jendela</button>
+      <button type="button" class="os-ctx-item" role="menuitem" id="ctx-align-icons" data-i18n="ctx_align">Rapikan Ikon Desktop</button>
+      <button type="button" class="os-ctx-item" role="menuitem" id="ctx-reset-layout" data-i18n="ctx_reset">Reset Tata Letak Jendela</button>
       <button type="button" class="os-ctx-item" role="menuitem" id="ctx-cycle-wallpaper">Ganti Wallpaper: Sage Hills</button>
-      <button type="button" class="os-ctx-item" role="menuitem" id="ctx-toggle-lang">Ganti Bahasa (ID / EN)</button>
+      <button type="button" class="os-ctx-item" role="menuitem" id="ctx-toggle-lang" data-i18n="ctx_lang">Ganti Bahasa (ID / EN)</button>
     </div>
 
   </main>
@@ -1066,7 +1066,7 @@
     </nav>
   </div>
 
-  <script src="js/i18n.js?v=os14"></script>
-  <script src="js/riskios-main.js?v=os14"></script>
+  <script src="js/i18n.js?v=os15"></script>
+  <script src="js/riskios-main.js?v=os15"></script>
 </body>
 </html>

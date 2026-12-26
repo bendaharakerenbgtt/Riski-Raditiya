@@ -4280,3 +4280,131 @@ body[data-wallpaper="midnight"] .os-wallpaper {
 #win-cv .os-mobile-sheet-homebar span {
   background: #9CA3AF;
 }
+
+/* ==========================================================================
+   V4: App Store-Style Project Detail Header (Responsive Desktop + Mobile)
+   ========================================================================== */
+.detail-app-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: nowrap;
+  margin-bottom: 14px;
+}
+
+.detail-project-logo,
+.detail-project-monogram {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  border: 2px solid var(--os-border);
+  box-shadow: var(--os-shadow-sm);
+  flex-shrink: 0;
+}
+
+.detail-project-logo {
+  object-fit: contain;
+  background: #FFFFFF;
+  padding: 5px;
+}
+
+.detail-project-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.detail-project-monogram--amber { background: #D97706; }
+.detail-project-monogram--violet { background: #6D28D9; }
+
+.detail-app-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.detail-app-type {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--os-accent);
+  background: var(--os-accent-soft);
+  border: 1px solid var(--os-accent);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-bottom: 5px;
+}
+
+.detail-app-meta .detail-main-title {
+  margin: 0 0 4px;
+  font-size: clamp(1.22rem, 2.8vw, 1.95rem);
+  line-height: 1.2;
+}
+
+.detail-app-meta .detail-lead-subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+  .detail-app-row {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .detail-project-logo,
+  .detail-project-monogram {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+  }
+
+  .detail-app-meta .detail-main-title {
+    font-size: 1.18rem;
+  }
+
+  .detail-app-meta .detail-lead-subtitle {
+    font-size: 0.8rem;
+    line-height: 1.42;
+  }
+
+  .detail-links-group {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .detail-links-group .detail-ext-link {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 9px 12px;
+    font-size: 0.8rem;
+  }
+
+  .detail-tags-wrap {
+    width: calc(100% + 28px);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -14px;
+    padding: 2px 14px 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .detail-tags-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .detail-tags-wrap .project-tag {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.68rem;
+    padding: 3px 9px;
+  }
+}
