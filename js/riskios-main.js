@@ -986,6 +986,204 @@
         window.location.href = `mailto:iqirrt@gmail.com?subject=${subject}&body=${body}`;
       });
     }
+
+    setupGuestbook();
+  }
+
+  /* ------------------------------------------------------------------------
+     Messenger Tab Switcher & Public Guestbook (Google Apps Script)
+     ------------------------------------------------------------------------ */
+  const GUESTBOOK_API_URL =
+    'https://script.google.com/macros/s/AKfycbzwbEXB4S1abszgZ2Ibam7IdMT-OMlliraayWn-0yhsJHL1r93aGwMnohfRJC79UAO1/exec';
+
+  function escapeGbText(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatGbTime(raw) {
+    if (!raw) return '';
+    const d = new Date(raw);
+    if (Number.isNaN(d.getTime())) return String(raw);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function setupGuestbook() {
+    const tabs = document.querySelectorAll('.os-msg-tab[data-msg-tab]');
+    const panelDirect = document.getElementById('os-msg-panel-direct');
+    const panelGb = document.getElementById('os-msg-panel-guestbook');
+    const list = document.getElementById('gb-list');
+    const countBadge = document.getElementById('gb-count-badge');
+    const refreshBtn = document.getElementById('gb-refresh-btn');
+    const form = document.getElementById('os-gb-form');
+    const submitBtn = document.getElementById('gb-submit-btn');
+    const status = document.getElementById('gb-status');
+
+    if (!tabs.length || !panelDirect || !panelGb || !list) return;
+
+    let loadedOnce = false;
+
+    function getText(key, fallback) {
+      const lang = getActiveLang();
+      const dict = window.RiskiI18n && window.RiskiI18n[lang];
+      return (dict && dict[key]) || fallback;
+    }
+
+    function setStateMessage(text) {
+      list.innerHTML = `<p class="os-gb-state">${escapeGbText(text)}</p>`;
+    }
+
+    function renderComments(items) {
+      const rows = Array.isArray(items) ? items : [];
+      if (countBadge) countBadge.textContent = String(rows.length);
+      if (!rows.length) {
+        setStateMessage(
+          getActiveLang() === 'en'
+            ? 'No comments yet. Be the first to leave a note!'
+            : 'Belum ada komentar. Jadilah yang pertama meninggalkan jejak!'
+        );
+        return;
+      }
+
+      list.innerHTML = rows
+        .map((item) => {
+          const name = escapeGbText(item.name || item.nama || 'Anonim');
+          const role = escapeGbText(item.role || item.peran || '');
+          const message = escapeGbText(item.message || item.pesan || '');
+          const time = escapeGbText(formatGbTime(item.timestamp || item.created_at || item.date));
+          const initial = name.trim().charAt(0).toUpperCase() || '?';
+          return `
+            <article class="os-gb-card">
+              <div class="os-gb-avatar" aria-hidden="true">${initial}</div>
+              <div class="os-gb-body">
+                <div class="os-gb-meta">
+                  <strong class="os-gb-name">${name}</strong>
+                  ${role ? `<span class="os-gb-role">${role}</span>` : ''}
+                  ${time ? `<span class="os-gb-time">${time}</span>` : ''}
+                </div>
+                <p class="os-gb-text">${message}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    async function loadComments(force) {
+      if (loadedOnce && !force) return;
+      loadedOnce = true;
+      setStateMessage(
+        getActiveLang() === 'en' ? 'Loading comments...' : 'Memuat komentar...'
+      );
+      try {
+        const res = await fetch(`${GUESTBOOK_API_URL}?action=list&_t=${Date.now()}`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error('non-json');
+        }
+        const items = Array.isArray(data) ? data : (data.comments || data.data || []);
+        renderComments(items);
+      } catch (err) {
+        if (countBadge) countBadge.textContent = '0';
+        setStateMessage(
+          getActiveLang() === 'en'
+            ? 'Could not load comments yet. Make sure Google Apps Script is deployed with doGet/doPost.'
+            : 'Komentar belum bisa dimuat sekarang. Pastikan Google Apps Script sudah di-deploy dengan fungsi doGet/doPost.'
+        );
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-msg-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        const isGb = target === 'guestbook';
+        panelDirect.hidden = isGb;
+        panelGb.hidden = !isGb;
+        if (isGb) loadComments(false);
+      });
+    });
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => loadComments(true));
+    }
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('gb-name');
+        const roleEl = document.getElementById('gb-role');
+        const msgEl = document.getElementById('gb-message');
+        const name = (nameEl?.value || '').trim();
+        const role = (roleEl?.value || '').trim();
+        const message = (msgEl?.value || '').trim();
+        const isEn = getActiveLang() === 'en';
+
+        if (!name || !message) {
+          if (status) {
+            status.textContent = isEn
+              ? 'Please enter your name and comment first.'
+              : 'Isi nama dan komentar dulu ya.';
+          }
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = isEn ? 'Posting...' : 'Mengirim...';
+        }
+        if (status) status.textContent = '';
+
+        try {
+          const res = await fetch(GUESTBOOK_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'add', name, role, message })
+          });
+          const text = await res.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (parseErr) {
+            throw new Error('non-json');
+          }
+          if (data && data.ok === false) {
+            throw new Error(data.error || 'failed');
+          }
+          form.reset();
+          if (status) {
+            status.textContent = isEn ? 'Comment posted!' : 'Komentar berhasil dikirim!';
+          }
+          await loadComments(true);
+        } catch (err) {
+          if (status) {
+            status.textContent = isEn
+              ? 'Failed to post. Make sure Apps Script doPost is deployed.'
+              : 'Gagal mengirim. Pastikan Apps Script doPost sudah di-deploy.';
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = isEn ? 'Post Comment' : 'Kirim Komentar';
+          }
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------

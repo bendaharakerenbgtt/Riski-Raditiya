@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/riskios-theme.css?v=os17">
+  <link rel="stylesheet" href="css/riskios-theme.css?v=os18">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231A1F24%22/><text x=%2250%25%22 y=%2265%25%22 font-family=%22monospace%22 font-size=%2244%22 font-weight=%22bold%22 fill=%22%23FAF8F3%22 text-anchor=%22middle%22>RR</text></svg>">
 </head>
 <body class="os-desktop-body">
@@ -917,46 +917,86 @@
             </div>
           </aside>
 
-          <!-- Chat Thread & Composer -->
+          <!-- Chat Thread & Guestbook Tabs -->
           <div class="os-chat-thread">
-            <div class="os-chat-messages" id="os-chat-messages">
-              <div class="os-bubble os-bubble--in">
-                <p data-i18n="chat_welcome">Halo! Mau ngobrol soal magang IT, bikin website, atau kolaborasi proyek? Pilih topik cepat di bawah atau langsung ketik pesanmu ya.</p>
-                <span class="os-bubble-time">Riski • Ready</span>
-              </div>
-              <div class="os-bubble os-bubble--out" id="os-bubble-preview" hidden>
-                <p id="os-bubble-preview-text"></p>
-                <span class="os-bubble-time">Draft</span>
-              </div>
+            <div class="os-msg-tabs" role="tablist" aria-label="Mode Messenger">
+              <button type="button" class="os-msg-tab is-active" role="tab" aria-selected="true" data-msg-tab="direct" data-i18n="chat_tab_direct">Pesan Pribadi</button>
+              <button type="button" class="os-msg-tab" role="tab" aria-selected="false" data-msg-tab="guestbook">
+                <span data-i18n="chat_tab_guestbook">Buku Tamu</span>
+                <span class="os-msg-tab-count" id="gb-count-badge">0</span>
+              </button>
             </div>
 
-            <div class="os-topic-chips" role="group" aria-label="Topik cepat">
-              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku tertarik diskusi soal peluang magang / kerja IT." data-topic-msg-en="Hi Riski, I'd like to discuss an IT internship or job opportunity." data-i18n="chat_topic_intern">Magang / Kerja IT</button>
-              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau diskusi pembuatan website / aplikasi web." data-topic-msg-en="Hi Riski, I'd like to discuss building a website or web app." data-i18n="chat_topic_web">Bikin Website</button>
-              <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau ngajak kolaborasi proyek bareng." data-topic-msg-en="Hi Riski, I'd like to collaborate on a project together." data-i18n="chat_topic_collab">Kolaborasi Proyek</button>
+            <!-- Panel 1: Direct Message (WA & Email) -->
+            <div class="os-msg-panel" id="os-msg-panel-direct" role="tabpanel">
+              <div class="os-chat-messages" id="os-chat-messages">
+                <div class="os-bubble os-bubble--in">
+                  <p data-i18n="chat_welcome">Halo! Mau ngobrol soal magang IT, bikin website, atau kolaborasi proyek? Pilih topik cepat di bawah atau langsung ketik pesanmu ya.</p>
+                  <span class="os-bubble-time">Riski • Ready</span>
+                </div>
+                <div class="os-bubble os-bubble--out" id="os-bubble-preview" hidden>
+                  <p id="os-bubble-preview-text"></p>
+                  <span class="os-bubble-time">Draft</span>
+                </div>
+              </div>
+
+              <div class="os-topic-chips" role="group" aria-label="Topik cepat">
+                <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku tertarik diskusi soal peluang magang / kerja IT." data-topic-msg-en="Hi Riski, I'd like to discuss an IT internship or job opportunity." data-i18n="chat_topic_intern">Magang / Kerja IT</button>
+                <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau diskusi pembuatan website / aplikasi web." data-topic-msg-en="Hi Riski, I'd like to discuss building a website or web app." data-i18n="chat_topic_web">Bikin Website</button>
+                <button type="button" class="os-topic-chip" data-topic-msg="Halo Riski, aku mau ngajak kolaborasi proyek bareng." data-topic-msg-en="Hi Riski, I'd like to collaborate on a project together." data-i18n="chat_topic_collab">Kolaborasi Proyek</button>
+              </div>
+
+              <form id="os-contact-form" class="os-chat-composer" novalidate>
+                <div class="os-composer-row">
+                  <div class="os-field">
+                    <label for="contact-name" class="sr-only" data-i18n="contact_form_name">Nama Lengkap</label>
+                    <input type="text" id="contact-name" name="name" autocomplete="name" data-i18n-placeholder="contact_form_name_ph" placeholder="Nama kamu..." required>
+                  </div>
+                  <div class="os-field">
+                    <label for="contact-email" class="sr-only" data-i18n="contact_form_email">Alamat Email</label>
+                    <input type="email" id="contact-email" name="email" autocomplete="email" spellcheck="false" data-i18n-placeholder="contact_form_email_ph" placeholder="email@domain.com..." required>
+                  </div>
+                </div>
+                <div class="os-field">
+                  <label for="contact-msg" class="sr-only" data-i18n="contact_form_msg">Pesan</label>
+                  <textarea id="contact-msg" name="message" rows="3" autocomplete="off" data-i18n-placeholder="contact_form_msg_ph" placeholder="Ceritakan sedikit tentang ide atau kebutuhan proyekmu..." required></textarea>
+                </div>
+                <div class="os-composer-actions">
+                  <button type="button" id="send-wa-btn" class="os-btn os-btn--wa os-btn--sm" data-i18n="chat_send_wa">Kirim via WhatsApp ↗</button>
+                  <button type="submit" class="os-btn os-btn--primary os-btn--sm" data-i18n="chat_send_email">Kirim via Email ↗</button>
+                </div>
+                <p id="os-form-status" class="os-form-status" role="status" aria-live="polite"></p>
+              </form>
             </div>
 
-            <form id="os-contact-form" class="os-chat-composer" novalidate>
-              <div class="os-composer-row">
-                <div class="os-field">
-                  <label for="contact-name" class="sr-only" data-i18n="contact_form_name">Nama Lengkap</label>
-                  <input type="text" id="contact-name" name="name" autocomplete="name" data-i18n-placeholder="contact_form_name_ph" placeholder="Nama kamu..." required>
+            <!-- Panel 2: Public Guestbook (Google Apps Script) -->
+            <div class="os-msg-panel os-gb-panel" id="os-msg-panel-guestbook" role="tabpanel" hidden>
+              <div class="os-gb-list" id="gb-list" aria-live="polite">
+                <p class="os-gb-state" id="gb-state" data-i18n="gb_loading">Memuat komentar...</p>
+              </div>
+
+              <form id="os-gb-form" class="os-gb-composer" novalidate>
+                <div class="os-composer-row">
+                  <div class="os-field">
+                    <label for="gb-name" class="sr-only" data-i18n="gb_name_label">Nama</label>
+                    <input type="text" id="gb-name" name="name" maxlength="50" autocomplete="name" data-i18n-placeholder="gb_name_ph" placeholder="Nama kamu..." required>
+                  </div>
+                  <div class="os-field">
+                    <label for="gb-role" class="sr-only" data-i18n="gb_role_label">Peran (opsional)</label>
+                    <input type="text" id="gb-role" name="role" maxlength="40" autocomplete="off" data-i18n-placeholder="gb_role_ph" placeholder="Teman / Recruiter / Klien (opsional)">
+                  </div>
                 </div>
                 <div class="os-field">
-                  <label for="contact-email" class="sr-only" data-i18n="contact_form_email">Alamat Email</label>
-                  <input type="email" id="contact-email" name="email" autocomplete="email" spellcheck="false" data-i18n-placeholder="contact_form_email_ph" placeholder="email@domain.com..." required>
+                  <label for="gb-message" class="sr-only" data-i18n="gb_msg_label">Komentar</label>
+                  <textarea id="gb-message" name="message" rows="2" maxlength="300" autocomplete="off" data-i18n-placeholder="gb_msg_ph" placeholder="Tulis pesan, sapaan, atau feedback kamu di sini..." required></textarea>
                 </div>
-              </div>
-              <div class="os-field">
-                <label for="contact-msg" class="sr-only" data-i18n="contact_form_msg">Pesan</label>
-                <textarea id="contact-msg" name="message" rows="3" autocomplete="off" data-i18n-placeholder="contact_form_msg_ph" placeholder="Ceritakan sedikit tentang ide atau kebutuhan proyekmu..." required></textarea>
-              </div>
-              <div class="os-composer-actions">
-                <button type="button" id="send-wa-btn" class="os-btn os-btn--wa os-btn--sm" data-i18n="chat_send_wa">Kirim via WhatsApp ↗</button>
-                <button type="submit" class="os-btn os-btn--primary os-btn--sm" data-i18n="chat_send_email">Kirim via Email ↗</button>
-              </div>
-              <p id="os-form-status" class="os-form-status" role="status" aria-live="polite"></p>
-            </form>
+                <div class="os-composer-actions os-gb-actions">
+                  <button type="button" id="gb-refresh-btn" class="os-btn os-btn--light os-btn--sm" data-i18n="gb_refresh">Muat Ulang</button>
+                  <button type="submit" id="gb-submit-btn" class="os-btn os-btn--wa os-btn--sm" data-i18n="gb_submit">Kirim Komentar</button>
+                </div>
+                <p id="gb-status" class="os-form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -1251,7 +1291,7 @@
     </nav>
   </div>
 
-  <script src="js/i18n.js?v=os17"></script>
-  <script src="js/riskios-main.js?v=os17"></script>
+  <script src="js/i18n.js?v=os18"></script>
+  <script src="js/riskios-main.js?v=os18"></script>
 </body>
 </html>
