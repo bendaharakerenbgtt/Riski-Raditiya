@@ -1,11 +1,11 @@
 /**
- * InLiveIq — Detail Page Dynamic Renderer
+ * InLiveIq - Detail Page Dynamic Renderer
  * Menerapkan Kerangka 5 Bagian Cerita (Portfolio Case Study Writer):
- * 01. Gambaran Besar — Apa yang aku buat?
- * 02. Why — Kenapa aku membuat ini?
- * 03. Development & Challenges — Pengembangan dan Masalah
- * 04. The Outcome — Hasil dan Penerimaan
- * 05. Reflection — Apa yang aku pelajari?
+ * 01. Gambaran Besar - Apa yang aku buat?
+ * 02. Why - Kenapa aku membuat ini?
+ * 03. Development & Challenges - Pengembangan dan Masalah
+ * 04. The Outcome - Hasil dan Penerimaan
+ * 05. Reflection - Apa yang aku pelajari?
  */
 
 (function () {
@@ -35,7 +35,7 @@
       return;
     }
 
-    document.title = `${project.title} — Studi Kasus Portofolio`;
+    document.title = `${project.title} - Studi Kasus Portofolio`;
 
     const c = project.content || {};
     const hasCustomStory = Boolean(project.customStory && Array.isArray(project.customStory.sections));
@@ -298,13 +298,13 @@
     container.innerHTML = `
       <article class="project-detail-article">
         <!-- Tombol Kembali -->
-        <div class="container" style="padding-top: 1.5rem; margin-bottom: 2rem;">
+        <div class="container detail-back-wrap" style="padding-top: 0.75rem; margin-bottom: 1.25rem;">
           <a href="index.html#projects" class="detail-back-link">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
-            <span>Kembali ke Beranda &amp; Karya</span>
+            <span>Kembali ke Karya</span>
           </a>
         </div>
 
@@ -338,7 +338,7 @@
                       <polyline points="15 3 21 3 21 9"></polyline>
                       <line x1="10" y1="14" x2="21" y2="3"></line>
                     </svg>
-                    <span>Buka Projek ↗</span>
+                    <span>Buka Web ↗</span>
                   </a>
                 ` : ''}
                 ${project.apkUrl ? `

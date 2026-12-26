@@ -646,9 +646,10 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Mobile sheet chrome (hidden on desktop) */
+/* Mobile sheet chrome & mobile detail back btn (hidden on desktop) */
 .os-mobile-sheet-bar,
-.os-mobile-sheet-homebar {
+.os-mobile-sheet-homebar,
+.os-detail-mobile-back {
   display: none;
 }
 
@@ -849,6 +850,8 @@ body[data-wallpaper="midnight"] .os-wallpaper {
    ========================================================================== */
 .os-app-intro {
   margin-bottom: 14px;
+  padding-bottom: 11px;
+  border-bottom: 1.5px solid var(--os-border-soft);
 }
 
 .os-app-title {
@@ -863,8 +866,11 @@ body[data-wallpaper="midnight"] .os-wallpaper {
 
 .os-app-sub {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: var(--os-muted);
+  max-width: 48ch;
+  text-wrap: pretty;
+  line-height: 1.45;
 }
 
 .os-filter-bar {
@@ -1565,8 +1571,9 @@ body[data-wallpaper="midnight"] .os-wallpaper {
 
 @media (max-width: 768px) {
   .os-desktop-body {
-    overflow-y: auto;
-    overflow-x: hidden;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
   }
 
   .os-topbar,
@@ -1577,6 +1584,11 @@ body[data-wallpaper="midnight"] .os-wallpaper {
     display: none !important;
   }
 
+  .os-detail-page {
+    padding-top: var(--os-topbar-h);
+    padding-bottom: 16px;
+  }
+
   .os-detail-page .os-topbar {
     display: flex !important;
     padding: 0 12px;
@@ -1585,26 +1597,125 @@ body[data-wallpaper="midnight"] .os-wallpaper {
 
   .os-detail-page .os-topbar .os-topbar-divider,
   .os-detail-page .os-topbar .os-menu-nav,
-  .os-detail-page .os-topbar .os-clock {
+  .os-detail-page .os-topbar .os-clock,
+  .os-detail-page .os-topbar .os-brand {
     display: none;
   }
 
-  .os-desktop {
-    height: auto;
-    min-height: 100dvh;
-    padding: 0;
-    overflow: visible;
+  .os-detail-mobile-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--os-surface);
+    border: 1.5px solid var(--os-border);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--os-ink);
+    box-shadow: 1.5px 1.5px 0 var(--os-border);
+    white-space: nowrap;
   }
 
-  /* iOS Home Screen */
+  .os-detail-page .container {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .os-detail-page .os-detail-window {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    box-shadow: none;
+    margin-bottom: 12px;
+  }
+
+  .os-detail-page .os-detail-window > .os-window-bar {
+    display: none;
+  }
+
+  .os-detail-page .detail-back-wrap {
+    display: none;
+  }
+
+  .os-detail-page .detail-header {
+    padding-top: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .os-detail-page .detail-lead-visual {
+    margin: 14px 0;
+    border-radius: 10px;
+  }
+
+  .os-detail-page .detail-content-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .os-detail-page .detail-sticky-toc,
+  .os-detail-page .detail-toc-box,
+  .os-detail-page .detail-article-body {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .os-detail-page .detail-toc-box {
+    padding: 8px;
+    overflow: hidden;
+  }
+
+  .os-detail-page .detail-toc-title {
+    display: none;
+  }
+
+  .os-detail-page .detail-toc-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    max-width: 100%;
+    gap: 6px;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .os-detail-page .detail-toc-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.74rem;
+    padding: 5px 10px;
+    background: var(--os-surface);
+    border: 1px solid var(--os-border-soft);
+  }
+
+  .os-detail-page .os-detail-footer {
+    width: calc(100% - 24px);
+    margin: 0 auto;
+    border-radius: 10px;
+  }
+
+  .os-desktop {
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* iOS Home Screen - Zero-Scroll Adaptive Fit */
   .ios-home {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
-    min-height: 100dvh;
-    padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px));
-    gap: 18px;
+    justify-content: space-between;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    padding: clamp(8px, 1.8dvh, 14px) 16px calc(clamp(10px, 2dvh, 18px) + env(safe-area-inset-bottom, 0px));
+    gap: clamp(10px, 2dvh, 18px);
   }
 
   .ios-statusbar {
@@ -1647,12 +1758,13 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   .ios-widget {
     background: var(--os-paper);
     border: 2px solid var(--os-border);
-    border-radius: 22px;
-    padding: 15px;
+    border-radius: 20px;
+    padding: clamp(11px, 1.8dvh, 15px);
     box-shadow: var(--os-shadow);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: clamp(8px, 1.3dvh, 12px);
+    flex-shrink: 0;
   }
 
   .ios-widget-top {
@@ -1662,9 +1774,9 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   }
 
   .ios-widget-avatar {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
+    width: clamp(54px, 7.2dvh, 64px);
+    height: clamp(54px, 7.2dvh, 64px);
+    border-radius: 15px;
     border: 2px solid var(--os-border);
     object-fit: cover;
     object-position: center 18%;
@@ -1675,14 +1787,14 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   .ios-widget-name {
     margin: 0 0 2px;
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: clamp(1.06rem, 2.2dvh, 1.2rem);
     font-weight: 700;
     line-height: 1.15;
   }
 
   .ios-widget-role {
     margin: 0 0 5px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--os-muted);
     font-weight: 600;
   }
@@ -1697,15 +1809,16 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   .ios-app-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px 10px;
-    padding: 4px 2px;
+    gap: clamp(10px, 2dvh, 18px) 8px;
+    padding: 2px;
+    flex-shrink: 0;
   }
 
   .ios-app-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     background: transparent;
     border: 0;
     padding: 2px;
@@ -1716,9 +1829,9 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   }
 
   .ios-app-icon {
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
+    width: clamp(50px, 6.8dvh, 58px);
+    height: clamp(50px, 6.8dvh, 58px);
+    border-radius: 15px;
     border: 2px solid var(--os-border);
     box-shadow: 2px 3px 0 var(--os-border);
     display: flex;
@@ -1746,23 +1859,24 @@ body[data-wallpaper="midnight"] .os-wallpaper {
 
   .ios-home-spacer {
     flex: 1;
-    min-height: 14px;
+    min-height: 0;
   }
 
   .ios-dock {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    padding: 10px 12px;
+    padding: clamp(8px, 1.2dvh, 10px) 12px;
     background: var(--os-paper);
     border: 2px solid var(--os-border);
-    border-radius: 24px;
+    border-radius: 22px;
     box-shadow: var(--os-shadow);
+    flex-shrink: 0;
   }
 
   .ios-dock .ios-app-icon {
-    width: 52px;
-    height: 52px;
+    width: clamp(46px, 6dvh, 52px);
+    height: clamp(46px, 6dvh, 52px);
     border-radius: 14px;
   }
 
@@ -1834,17 +1948,24 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   .os-mobile-back {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     background: var(--os-surface);
-    border: 1.5px solid var(--os-accent);
+    border: 1.5px solid var(--os-border);
     border-radius: 10px;
     padding: 8px 12px;
     font-family: var(--font-sans);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--os-accent);
+    color: var(--os-ink);
+    box-shadow: 1.5px 1.5px 0 var(--os-border);
     cursor: pointer;
-    min-height: 44px;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+
+  .os-mobile-back:active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
   }
 
   .os-mobile-sheet-title {
@@ -1963,7 +2084,7 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--os-ink);
@@ -1972,7 +2093,7 @@ body[data-wallpaper="midnight"] .os-wallpaper {
   border-radius: 7px;
   padding: 6px 12px;
   box-shadow: var(--os-shadow-sm);
-  margin-bottom: 16px;
+  margin-bottom: 4px;
 }
 
 .detail-back-link:hover {

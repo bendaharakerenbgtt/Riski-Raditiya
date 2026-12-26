@@ -1,11 +1,11 @@
 /**
- * InLiveIq — Basis Data Proyek & Studi Kasus Mendalam
+ * InLiveIq - Basis Data Proyek & Studi Kasus Mendalam
  * Menerapkan Kerangka 5 Pilar Cerita (Portfolio Case Study & Project Story Writer):
- * 01. Gambaran Besar — Apa yang aku buat?
- * 02. Why — Kenapa aku membuat ini?
- * 03. Development & Challenges — Pengembangan dan Masalah
- * 04. The Outcome — Hasil dan Penerimaan
- * 05. Reflection — Apa yang aku pelajari?
+ * 01. Gambaran Besar - Apa yang aku buat?
+ * 02. Why - Kenapa aku membuat ini?
+ * 03. Development & Challenges - Pengembangan dan Masalah
+ * 04. The Outcome - Hasil dan Penerimaan
+ * 05. Reflection - Apa yang aku pelajari?
  */
 
 const InLiveIqData = {
@@ -75,7 +75,7 @@ const InLiveIqData = {
             heading: "Kenapa Aku Membuatnya",
             paragraphs: [
               "Awalnya ini tugas dari mata kuliah Multimedia Masyarakat. Salah satu syaratnya, kami harus punya mitra, dan akhirnya kelompokku yang beranggotakan empat orang memilih Soleful Soaks! Shoes Care.",
-              "Sebelumnya, pencatatan di sana semuanya manual lewat WhatsApp. Pesanan masuk, dioper dari tangan ke tangan karyawan, lalu dibuatkan nota, sampai akhirnya dicatat sebagai transaksi. Semua itu dikerjakan dua karyawan yang juga harus mencuci sepatunya, dan pengerjaan satu pesanan butuh 3–4 hari. Dari rekap mitra bulan September 2026, rata-rata ada tiga pelanggan yang ditolak setiap minggu karena antrean penuh.",
+              "Sebelumnya, pencatatan di sana semuanya manual lewat WhatsApp. Pesanan masuk, dioper dari tangan ke tangan karyawan, lalu dibuatkan nota, sampai akhirnya dicatat sebagai transaksi. Semua itu dikerjakan dua karyawan yang juga harus mencuci sepatunya, dan pengerjaan satu pesanan butuh 3-4 hari. Dari rekap mitra bulan September 2026, rata-rata ada tiga pelanggan yang ditolak setiap minggu karena antrean penuh.",
               "Tujuan mata kuliah ini adalah membantu mitra sesuai program studi masing-masing. Karena aku dari Multimedia, aku melihat celah itu di sini, dan aku ingin membantunya lewat sebuah aplikasi."
             ]
           },
@@ -157,7 +157,7 @@ const InLiveIqData = {
             heading: "Refleksi",
             paragraphs: [
               "Akhirnya aku mengerti. Dari sekian banyak fitur yang aku buat dengan penuh niat, ternyata sedikit sekali yang mungkin benar-benar terpakai. Apalagi ini usaha kecil, sebuah kios kecil dengan dua karyawan.",
-              "Proyek ini mengubah caraku melihat sebuah produk. Dulu aku berpikir aplikasi yang bagus itu yang arsitekturnya paling canggih dan fiturnya paling lengkap. Sekarang aku sadar, teknologi terbaik buat mitra adalah teknologi yang paling sedikit bikin mereka mikir saat jam sibuk. Kalau mengulang proyek ini dari awal, aku tidak akan langsung menyusun stack rumit di atas kertas—aku bakal duduk di kiosnya dulu, melihat cara mereka mencatat satu pesanan, lalu membuat versi paling kecilnya untuk langsung dicoba hari itu juga."
+              "Proyek ini mengubah caraku melihat sebuah produk. Dulu aku berpikir aplikasi yang bagus itu yang arsitekturnya paling canggih dan fiturnya paling lengkap. Sekarang aku sadar, teknologi terbaik buat mitra adalah teknologi yang paling sedikit bikin mereka mikir saat jam sibuk. Kalau mengulang proyek ini dari awal, aku tidak akan langsung menyusun stack rumit di atas kertas-aku bakal duduk di kiosnya dulu, melihat cara mereka mencatat satu pesanan, lalu membuat versi paling kecilnya untuk langsung dicoba hari itu juga."
             ]
           },
           {
@@ -351,7 +351,7 @@ const InLiveIqData = {
             tocTitle: "Lihat Hasilnya",
             heading: "Lihat Hasilnya",
             paragraphs: [
-              "Dana IMIP — dibangun dari kebutuhan nyata, dikembangkan melalui proses, dan digunakan untuk membantu pekerjaan organisasi. Kunjungi repositori atau lihat pratinjau tampilannya di bawah ini."
+              "Dana IMIP - dibangun dari kebutuhan nyata, dikembangkan melalui proses, dan digunakan untuk membantu pekerjaan organisasi. Kunjungi repositori atau lihat pratinjau tampilannya di bawah ini."
             ],
             showMedia: true
           }
@@ -648,7 +648,7 @@ const InLiveIqData = {
             heading: "Refleksi",
             paragraphs: [
               "Aku memilih membangun GenSurat tanpa backend supaya aksesnya cepat, ringan, dan data draf surat tetap tersimpan aman di perangkat masing-masing pengguna. Tidak perlu login, tidak perlu server, dan tetap bisa dipakai meski koneksi internet sedang tidak stabil.",
-              "Permintaan penyesuaian yang paling menarik datang langsung dari kebiasaan sekretaris di lapangan—mulai dari detail kecil seperti opsi mengubah nama dan periode di tanda tangan BEM/MPM, sampai kebutuhan mengedit isi langsung dari tampilan pratinjau tanpa bolak-balik ke form.",
+              "Permintaan penyesuaian yang paling menarik datang langsung dari kebiasaan sekretaris di lapangan-mulai dari detail kecil seperti opsi mengubah nama dan periode di tanda tangan BEM/MPM, sampai kebutuhan mengedit isi langsung dari tampilan pratinjau tanpa bolak-balik ke form.",
               "Melihat sesuatu yang aku buat benar-benar dipakai oleh sekretaris untuk kebutuhan operasional sehari-hari rasanya memuaskan sekali. Dari situ aku makin paham bahwa aplikasi yang berguna bukan yang paling rumit arsitekturnya, tapi yang paling pas memotong pekerjaan berulang penggunanya."
             ]
           },
@@ -786,7 +786,7 @@ const InLiveIqData = {
             tocTitle: "Refleksi",
             heading: "Refleksi",
             paragraphs: [
-              "Mengerjakan proyek AR mengajarkanku banyak hal soal performa aset 3D di perangkat mobile—mulai dari optimasi ukuran model `.glb`, sinkronisasi audio dengan state React, sampai memastikan pengalaman pengguna tetap mulus meskipun kamera atau perangkat punya keterbatasan.",
+              "Mengerjakan proyek AR mengajarkanku banyak hal soal performa aset 3D di perangkat mobile-mulai dari optimasi ukuran model `.glb`, sinkronisasi audio dengan state React, sampai memastikan pengalaman pengguna tetap mulus meskipun kamera atau perangkat punya keterbatasan.",
               "Proyek ini juga membuktikan bahwa teknologi multimedia (3D, audio, animasi, dan web) bisa digabung jadi satu produk edukasi yang menyenangkan."
             ],
             showMedia: true
@@ -807,7 +807,7 @@ const InLiveIqData = {
       gallery: [
         {
           url: "assets/projects/pinjam-imip/01_katalog_pc.png",
-          caption: "Halaman katalog inventaris publik PinjamIMIP — pencarian real-time, filter kategori, dan status ketersediaan alat."
+          caption: "Halaman katalog inventaris publik PinjamIMIP - pencarian real-time, filter kategori, dan status ketersediaan alat."
         }
       ],
       metrics: [
@@ -834,7 +834,7 @@ const InLiveIqData = {
           ]
         },
         outcome: {
-          summary: "Seluruh alur utama—katalog publik, pengajuan pinjam, cek status lewat WhatsApp atau ID Pinjam, serta panel admin 1-klik ACC/Tolak/Kembalikan—berhasil dibangun siap pakai. Proyek ini saat ini berstatus prototipe yang belum digunakan secara penuh untuk operasional harian.",
+          summary: "Seluruh alur utama-katalog publik, pengajuan pinjam, cek status lewat WhatsApp atau ID Pinjam, serta panel admin 1-klik ACC/Tolak/Kembalikan-berhasil dibangun siap pakai. Proyek ini saat ini berstatus prototipe yang belum digunakan secara penuh untuk operasional harian.",
           features: [
             "Katalog inventaris interaktif dengan pencarian real-time, filter kategori, dan badge status ketersediaan.",
             "Formulir peminjaman lengkap dengan validasi jadwal serta kompresi & unggah foto KTM ke Google Drive.",
@@ -853,7 +853,7 @@ const InLiveIqData = {
     },
     {
       id: "indo-nih-3d",
-      title: "Indo Nih — 3D Product Commercial",
+      title: "Indo Nih - 3D Product Commercial",
       subtitle: "Visualisasi 3D produk minuman, studio lighting Cycles, dan animasi iklan komersial 15 detik yang dibangun dengan Blender dan Python scripting.",
       category: "3D & AR",
       year: "2026",
@@ -864,7 +864,7 @@ const InLiveIqData = {
       gallery: [
         {
           url: "assets/projects/indo-nih/poster_1080p.jpg",
-          caption: "Render poster 1080p Indo Nih — komposisi produk botol & studio lighting dramatis di Blender Cycles."
+          caption: "Render poster 1080p Indo Nih - komposisi produk botol & studio lighting dramatis di Blender Cycles."
         }
       ],
       metrics: [
@@ -874,7 +874,7 @@ const InLiveIqData = {
       ],
       content: {
         overview: "Indo Nih adalah proyek eksplorasi 3D product visualization dan iklan komersial singkat yang dibuat menggunakan Blender dengan bantuan Python scripting untuk membangun panggung, pencahayaan, dan pergerakan kamera secara terprogram.",
-        why: "Sebagai mahasiswa Teknologi Rekayasa Multimedia, aku ingin memahami alur produksi iklan produk 3D dari nol—mulai dari modeling botol dan tekstur label, pengaturan pencahayaan studio, sampai rendering animasi komersial yang sinkron dengan ritme audio.",
+        why: "Sebagai mahasiswa Teknologi Rekayasa Multimedia, aku ingin memahami alur produksi iklan produk 3D dari nol-mulai dari modeling botol dan tekstur label, pengaturan pencahayaan studio, sampai rendering animasi komersial yang sinkron dengan ritme audio.",
         development: {
           narrative: "Scene dibangun di Blender melalui kombinasi modeling manual dan script Python (membangun stage, material, keyframe kamera, serta komposisi poster) sehingga iterasi sudut pandang dan variasi iklan bisa diuji dengan cepat.",
           stackReason: "Blender Cycles dipilih karena hasil refleksi kaca/cairan dan bayangan studio yang realistis, sementara Python API membantu otomasi setup berulang.",
@@ -968,7 +968,7 @@ const InLiveIqData = {
     {
       id: "collectors-fallacy-synthesis",
       title: "Jebakan Kolektor dan Seni Sintesis Aktif",
-      subtitle: "Mengapa menimbun tautan bacaan dan menyorot paragraf memberi kita ilusi pemahaman—dan bagaimana beralih ke sintesis mandiri.",
+      subtitle: "Mengapa menimbun tautan bacaan dan menyorot paragraf memberi kita ilusi pemahaman-dan bagaimana beralih ke sintesis mandiri.",
       category: "Pembelajaran",
       date: "14 Oktober 2026",
       readTime: "5 menit baca",

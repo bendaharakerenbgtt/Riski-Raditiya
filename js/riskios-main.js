@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RiskiOS — Lightweight Window Manager, Desktop Icons, Marquee, Context Menu
+   RiskiOS - Lightweight Window Manager, Desktop Icons, Marquee, Context Menu
    & Mobile iOS Sheets. Zero WebGL, zero heavy blur, GPU translate3d only.
    ========================================================================== */
 (function () {
