@@ -32,7 +32,9 @@
     '#contact': 'win-contact',
     '#chat': 'win-contact',
     '#kontak': 'win-contact',
-    '#cv': 'win-cv'
+    '#cv': 'win-cv',
+    '#apps': 'win-apps',
+    '#aplikasi': 'win-apps'
   };
 
   const WALLPAPERS = [
@@ -47,7 +49,8 @@
     'win-about': { left: 794, top: 52, width: 500, height: 585, open: true },
     'win-services': { left: 155, top: 68, width: 830, height: 560, open: false },
     'win-contact': { left: 225, top: 74, width: 700, height: 525, open: false },
-    'win-cv': { left: 195, top: 60, width: 760, height: 575, open: false }
+    'win-cv': { left: 195, top: 60, width: 760, height: 575, open: false },
+    'win-apps': { left: 175, top: 62, width: 780, height: 550, open: false }
   };
 
   function getActiveLang() {
@@ -1091,6 +1094,30 @@
   /* ------------------------------------------------------------------------
      Init
      ------------------------------------------------------------------------ */
+  function initAppsLauncher() {
+    const win = document.getElementById('win-apps');
+    if (!win) return;
+    const chips = win.querySelectorAll('.lp-chip[data-app-filter]');
+    const cards = win.querySelectorAll('#lp-apps-grid .lp-app-card[data-app-type]');
+    if (!chips.length || !cards.length) return;
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-app-filter') || 'all';
+        chips.forEach((c) => {
+          const active = c === chip;
+          c.classList.toggle('is-active', active);
+          c.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        cards.forEach((card) => {
+          const type = card.getAttribute('data-app-type');
+          const show = filter === 'all' || type === filter;
+          card.hidden = !show;
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     updateClock();
     window.setInterval(updateClock, 15000);
@@ -1147,6 +1174,7 @@
       setupStoreCalculator();
       setupMessenger();
       setupCvReader();
+      initAppsLauncher();
 
       if (!isMobile()) {
         resetDesktopLayout();

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/riskios-theme.css?v=os16">
+  <link rel="stylesheet" href="css/riskios-theme.css?v=os17">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231A1F24%22/><text x=%2250%25%22 y=%2265%25%22 font-family=%22monospace%22 font-size=%2244%22 font-weight=%22bold%22 fill=%22%23FAF8F3%22 text-anchor=%22middle%22>RR</text></svg>">
 </head>
 <body class="os-desktop-body">
@@ -64,6 +64,16 @@
           <img src="assets/os/icons/icon-karya.webp" alt="" class="os-app-art" width="48" height="48" decoding="async">
         </span>
         <span class="os-icon-label">Karya.app</span>
+      </button>
+
+      <button type="button" class="os-icon-btn" data-open-window="win-apps" aria-label="Buka Apps.app">
+        <span class="os-icon-glyph os-folder-glyph" aria-hidden="true">
+          <img src="assets/projects/solecare/logo.webp" alt="" width="18" height="18" decoding="async">
+          <img src="assets/projects/dana-imip/logo.webp" alt="" width="18" height="18" decoding="async">
+          <img src="assets/projects/wonderland-ar/logo.webp" alt="" width="18" height="18" decoding="async">
+          <img src="assets/projects/pinjam-imip/logo.webp" alt="" width="18" height="18" decoding="async">
+        </span>
+        <span class="os-icon-label" data-i18n="nav_apps">Apps</span>
       </button>
 
       <button type="button" class="os-icon-btn" data-open-window="win-about" aria-label="Buka Notes.app">
@@ -194,6 +204,65 @@
           </span>
           <span class="ios-app-label">Instagram</span>
         </a>
+      </div>
+
+      <!-- Compact Installed Project Apps Shelf (iOS horizontal swipe) -->
+      <div class="ios-installed-shelf" aria-label="Aplikasi Karya">
+        <div class="ios-shelf-head">
+          <span class="ios-shelf-title" data-i18n="apps_shelf_title">Aplikasi Karya</span>
+          <button type="button" class="ios-shelf-all" data-open-window="win-apps" data-i18n="apps_shelf_all">Semua ↗</button>
+        </div>
+        <div class="ios-shelf-row">
+          <a href="project-detail.html?id=solecare" class="ios-shelf-app">
+            <span class="ios-shelf-icon">
+              <img src="assets/projects/solecare/logo.webp" alt="SoleCare" width="42" height="42" decoding="async">
+              <span class="ios-shelf-badge">WEB</span>
+            </span>
+            <span class="ios-shelf-label">SoleCare</span>
+          </a>
+          <a href="project-detail.html?id=bendahara-2026" class="ios-shelf-app">
+            <span class="ios-shelf-icon">
+              <img src="assets/projects/dana-imip/logo.webp" alt="Dana IMIP" width="42" height="42" decoding="async">
+              <span class="ios-shelf-badge">WEB</span>
+            </span>
+            <span class="ios-shelf-label">Dana IMIP</span>
+          </a>
+          <a href="project-detail.html?id=wonderland-ar" class="ios-shelf-app">
+            <span class="ios-shelf-icon">
+              <img src="assets/projects/wonderland-ar/logo.webp" alt="Wonderland AR" width="42" height="42" decoding="async">
+              <span class="ios-shelf-badge ios-shelf-badge--apk">APK</span>
+            </span>
+            <span class="ios-shelf-label">Wonderland</span>
+          </a>
+          <a href="project-detail.html?id=pinjam-imip" class="ios-shelf-app">
+            <span class="ios-shelf-icon">
+              <img src="assets/projects/pinjam-imip/logo.webp" alt="PinjamIMIP" width="42" height="42" decoding="async">
+              <span class="ios-shelf-badge">WEB</span>
+            </span>
+            <span class="ios-shelf-label">PinjamIMIP</span>
+          </a>
+          <a href="project-detail.html?id=universal-surat" class="ios-shelf-app">
+            <span class="ios-shelf-icon">
+              <img src="assets/projects/gensurat/logo.webp" alt="GenSurat" width="42" height="42" decoding="async">
+              <span class="ios-shelf-badge">WEB</span>
+            </span>
+            <span class="ios-shelf-label">GenSurat</span>
+          </a>
+          <a href="project-detail.html?id=polimedia-fasilitas" class="ios-shelf-app">
+            <span class="ios-shelf-icon">
+              <img src="assets/projects/polimedia-fasilitas/logo.svg" alt="Polimedia Fasilitas" width="42" height="42" decoding="async">
+              <span class="ios-shelf-badge">WEB</span>
+            </span>
+            <span class="ios-shelf-label">Polimedia</span>
+          </a>
+          <a href="project-detail.html?id=cluster-32-serpens" class="ios-shelf-app">
+            <span class="ios-shelf-icon ios-shelf-icon--mono">
+              <span class="ios-shelf-mono">32</span>
+              <span class="ios-shelf-badge">WEB</span>
+            </span>
+            <span class="ios-shelf-label">Serpens</span>
+          </a>
+        </div>
       </div>
 
       <div class="ios-home-spacer" aria-hidden="true"></div>
@@ -1008,6 +1077,111 @@
       <button type="button" class="os-ctx-item" role="menuitem" id="ctx-toggle-lang" data-i18n="ctx_lang">Ganti Bahasa (ID / EN)</button>
     </div>
 
+    <!-- ====================================================================
+         APP 6: Apps.app - Installed Project Apps Launchpad
+         ==================================================================== -->
+    <section class="os-window" id="win-apps" data-window="Apps.app" aria-labelledby="title-win-apps" hidden>
+      <div class="os-window-bar">
+        <div class="os-traffic-lights">
+          <button type="button" class="os-dot os-dot--close" data-close-window="win-apps" aria-label="Tutup Apps.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2.2" y1="2.2" x2="7.8" y2="7.8"/><line x1="7.8" y1="2.2" x2="2.2" y2="7.8"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--min" data-min-window="win-apps" aria-label="Sembunyikan Apps.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+          <button type="button" class="os-dot os-dot--max" data-max-window="win-apps" data-max-label="Apps.app" aria-label="Perbesar Apps.app"><span class="os-dot-sym" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="2" x2="5" y2="8"/><line x1="2" y1="5" x2="8" y2="5"/></svg></span></button>
+        </div>
+        <span class="os-window-title" id="title-win-apps">Apps.app</span>
+        <span class="os-window-badge">Apps</span>
+      </div>
+      <div class="os-mobile-sheet-bar">
+        <button type="button" class="os-mobile-back" data-close-window="win-apps" aria-label="Kembali ke Beranda">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+          <span data-i18n="mobile_home_btn">Beranda</span>
+        </button>
+        <span class="os-mobile-sheet-title">Apps.app</span>
+        <div class="os-lang-toggle" role="group" aria-label="Bahasa">
+          <button type="button" class="lang-opt active" data-lang="id">ID</button>
+          <button type="button" class="lang-opt" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="os-window-body lp-shell">
+        <div class="lp-header">
+          <div>
+            <h2 class="lp-title" data-i18n="apps_lp_title">Aplikasi &amp; Web Karya</h2>
+            <p class="lp-sub" data-i18n="apps_lp_sub">Klik ikon aplikasi untuk lihat detail, buka web, atau unduh APK.</p>
+          </div>
+          <div class="lp-filters" role="tablist" aria-label="Filter Aplikasi">
+            <button type="button" class="lp-chip is-active" data-app-filter="all" data-i18n="apps_filter_all">Semua (7)</button>
+            <button type="button" class="lp-chip" data-app-filter="web" data-i18n="apps_filter_web">Aplikasi Web (6)</button>
+            <button type="button" class="lp-chip" data-app-filter="mobile" data-i18n="apps_filter_mobile">Android &amp; WebAR (1)</button>
+          </div>
+        </div>
+
+        <div class="lp-grid" id="lp-apps-grid">
+          <a href="project-detail.html?id=solecare" class="lp-app-card" data-app-type="web">
+            <span class="lp-app-icon">
+              <img src="assets/projects/solecare/logo.webp" alt="SoleCare" width="64" height="64" decoding="async">
+              <span class="lp-app-badge">WEB</span>
+            </span>
+            <span class="lp-app-name">SoleCare</span>
+            <span class="lp-app-status" data-i18n="apps_status_live">Live Web</span>
+          </a>
+
+          <a href="project-detail.html?id=bendahara-2026" class="lp-app-card" data-app-type="web">
+            <span class="lp-app-icon">
+              <img src="assets/projects/dana-imip/logo.webp" alt="Dana IMIP" width="64" height="64" decoding="async">
+              <span class="lp-app-badge">WEB</span>
+            </span>
+            <span class="lp-app-name">Dana IMIP</span>
+            <span class="lp-app-status" data-i18n="apps_status_live">Live Web</span>
+          </a>
+
+          <a href="project-detail.html?id=wonderland-ar" class="lp-app-card" data-app-type="mobile">
+            <span class="lp-app-icon">
+              <img src="assets/projects/wonderland-ar/logo.webp" alt="Wonderland AR" width="64" height="64" decoding="async">
+              <span class="lp-app-badge lp-app-badge--apk">APK + AR</span>
+            </span>
+            <span class="lp-app-name">Wonderland AR</span>
+            <span class="lp-app-status" data-i18n="apps_status_apk">APK &amp; WebAR</span>
+          </a>
+
+          <a href="project-detail.html?id=pinjam-imip" class="lp-app-card" data-app-type="web">
+            <span class="lp-app-icon">
+              <img src="assets/projects/pinjam-imip/logo.webp" alt="PinjamIMIP" width="64" height="64" decoding="async">
+              <span class="lp-app-badge lp-app-badge--demo">DEMO</span>
+            </span>
+            <span class="lp-app-name">PinjamIMIP</span>
+            <span class="lp-app-status" data-i18n="apps_status_demo">Demo Live</span>
+          </a>
+
+          <a href="project-detail.html?id=universal-surat" class="lp-app-card" data-app-type="web">
+            <span class="lp-app-icon">
+              <img src="assets/projects/gensurat/logo.webp" alt="GenSurat" width="64" height="64" decoding="async">
+              <span class="lp-app-badge">WEB</span>
+            </span>
+            <span class="lp-app-name">GenSurat</span>
+            <span class="lp-app-status" data-i18n="apps_status_live">Live Web</span>
+          </a>
+
+          <a href="project-detail.html?id=polimedia-fasilitas" class="lp-app-card" data-app-type="web">
+            <span class="lp-app-icon">
+              <img src="assets/projects/polimedia-fasilitas/logo.svg" alt="Polimedia Fasilitas" width="64" height="64" decoding="async">
+              <span class="lp-app-badge">WEB</span>
+            </span>
+            <span class="lp-app-name">Polimedia Fasilitas</span>
+            <span class="lp-app-status" data-i18n="apps_status_live">Live Web</span>
+          </a>
+
+          <a href="project-detail.html?id=cluster-32-serpens" class="lp-app-card" data-app-type="web">
+            <span class="lp-app-icon lp-app-icon--mono">
+              <span class="lp-app-mono">32</span>
+              <span class="lp-app-badge lp-app-badge--demo">DEMO</span>
+            </span>
+            <span class="lp-app-name">Cluster 32 Serpens</span>
+            <span class="lp-app-status" data-i18n="apps_status_demo">Demo Live</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ======================================================================
@@ -1020,6 +1194,17 @@
           <img src="assets/os/icons/icon-karya.webp" alt="" class="os-app-art" width="38" height="38" decoding="async">
         </span>
         <span class="os-dock-text" data-i18n="nav_short_proj">Karya</span>
+        <span class="os-dock-dot" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" class="os-dock-item" data-open-window="win-apps" data-dock-for="win-apps" aria-label="Apps.app">
+        <span class="os-dock-glyph os-folder-glyph os-folder-glyph--sm" aria-hidden="true">
+          <img src="assets/projects/solecare/logo.webp" alt="" width="14" height="14" decoding="async">
+          <img src="assets/projects/dana-imip/logo.webp" alt="" width="14" height="14" decoding="async">
+          <img src="assets/projects/wonderland-ar/logo.webp" alt="" width="14" height="14" decoding="async">
+          <img src="assets/projects/pinjam-imip/logo.webp" alt="" width="14" height="14" decoding="async">
+        </span>
+        <span class="os-dock-text" data-i18n="nav_apps">Apps</span>
         <span class="os-dock-dot" aria-hidden="true"></span>
       </button>
 
@@ -1066,7 +1251,7 @@
     </nav>
   </div>
 
-  <script src="js/i18n.js?v=os16"></script>
-  <script src="js/riskios-main.js?v=os16"></script>
+  <script src="js/i18n.js?v=os17"></script>
+  <script src="js/riskios-main.js?v=os17"></script>
 </body>
 </html>

@@ -4408,3 +4408,422 @@ body[data-wallpaper="midnight"] .os-wallpaper {
     padding: 3px 9px;
   }
 }
+
+/* ==========================================================================
+   APPS LAUNCHPAD (Apps.app), FOLDER ICON & MOBILE INSTALLED APPS SHELF
+   ========================================================================== */
+
+/* 2x2 Mini-Grid Folder Icon (Desktop & Dock) */
+.os-folder-glyph {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 3px;
+  padding: 5px;
+  background: rgba(250, 248, 243, 0.94);
+  border: 2px solid var(--os-border);
+  border-radius: 13px;
+  box-shadow: 2px 3px 0 var(--os-border);
+  box-sizing: border-box;
+}
+
+.os-folder-glyph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  background: #FFFFFF;
+}
+
+.os-folder-glyph--sm {
+  gap: 2px;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.os-folder-glyph--sm img {
+  border-radius: 3px;
+}
+
+/* Mobile iOS Installed Apps Shelf (Compact Horizontal Swipe) */
+.ios-installed-shelf {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .ios-home {
+    gap: clamp(8px, 1.5dvh, 14px);
+  }
+
+  .ios-app-grid {
+    gap: clamp(8px, 1.5dvh, 14px) 8px;
+  }
+
+  .ios-installed-shelf {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+    background: rgba(250, 248, 243, 0.92);
+    border: 2px solid var(--os-border);
+    border-radius: 18px;
+    padding: 8px 10px 9px;
+    box-shadow: var(--os-shadow);
+    overflow: hidden;
+  }
+
+  .ios-shelf-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+  }
+
+  .ios-shelf-title {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--os-ink);
+    letter-spacing: 0.01em;
+  }
+
+  .ios-shelf-all {
+    background: #121629;
+    color: #F8FAFC;
+    border: 0;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+
+  .ios-shelf-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 2px 2px 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ios-shelf-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ios-shelf-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 54px;
+    text-decoration: none;
+    color: var(--os-ink);
+  }
+
+  .ios-shelf-icon {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.8px solid var(--os-border);
+    background: #FFFFFF;
+    box-shadow: 1.5px 2px 0 var(--os-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  .ios-shelf-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .ios-shelf-icon--mono {
+    background: linear-gradient(135deg, #1E1B4B, #312E81);
+    color: #E0E7FF;
+  }
+
+  .ios-shelf-mono {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .ios-shelf-badge {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 5px;
+    border: 1.5px solid #FAF8F3;
+    line-height: 1.1;
+  }
+
+  .ios-shelf-badge--apk {
+    background: #059669;
+  }
+
+  .ios-shelf-label {
+    font-size: 0.61rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    max-width: 56px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Apps.app Launchpad Window (Indigo-Slate theme) */
+#win-apps .os-window-bar {
+  background: #0D1020;
+  color: #F8FAFC;
+  border-bottom-color: #252B4A;
+}
+
+#win-apps .os-window-title {
+  color: #E2E8F0;
+}
+
+#win-apps .os-window-badge {
+  background: rgba(79, 70, 229, 0.35);
+  color: #E0E7FF;
+  border-color: rgba(129, 140, 248, 0.45);
+}
+
+#win-apps .os-mobile-sheet-bar {
+  background: #0D1020;
+  border-bottom-color: #252B4A;
+  color: #F8FAFC;
+}
+
+#win-apps .os-mobile-sheet-title {
+  color: #F8FAFC;
+}
+
+#win-apps .os-mobile-back {
+  background: #1E2440;
+  border-color: #363F6B;
+  color: #F8FAFC;
+  box-shadow: none;
+}
+
+#win-apps .lp-shell {
+  background: #121629;
+  color: #F1F5F9;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.lp-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.lp-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.lp-sub {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+}
+
+.lp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lp-chip {
+  appearance: none;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.65);
+  color: #E2E8F0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.lp-chip.is-active {
+  background: #4F46E5;
+  border-color: #818CF8;
+  color: #FFFFFF;
+}
+
+.lp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 14px;
+}
+
+.lp-app-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 14px 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.lp-app-card[hidden] {
+  display: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-app-card:hover {
+    background: rgba(79, 70, 229, 0.22);
+    border-color: #818CF8;
+  }
+
+  .lp-chip:hover:not(.is-active) {
+    background: rgba(51, 65, 85, 0.9);
+    border-color: rgba(199, 210, 254, 0.55);
+  }
+}
+
+.lp-app-icon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+.lp-app-icon--mono {
+  background: linear-gradient(135deg, #312E81, #4F46E5);
+  border-color: #818CF8;
+  color: #FFFFFF;
+}
+
+.lp-app-mono {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.lp-app-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 2px solid #121629;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.lp-app-badge--apk {
+  background: #059669;
+}
+
+.lp-app-badge--demo {
+  background: #D97706;
+}
+
+.lp-app-name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+.lp-app-status {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #94A3B8;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  #win-apps .lp-shell {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .lp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lp-app-card {
+    padding: 10px 6px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+
+  .lp-app-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+
+  .lp-app-icon img {
+    border-radius: 12px;
+  }
+
+  .lp-app-name {
+    font-size: 0.72rem;
+  }
+
+  .lp-app-status {
+    font-size: 0.6rem;
+  }
+}
