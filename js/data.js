@@ -803,6 +803,8 @@ const InLiveIqData = {
       year: "2026",
       role: "System Designer & Developer",
       tags: ["HTML5/CSS3", "JavaScript", "Google Apps Script", "Google Drive", "Vercel"],
+      githubUrl: "https://github.com/bendaharakerenbgtt/pinjam-demo",
+      liveUrl: "https://bendaharakerenbgtt.github.io/pinjam-demo/",
       heroImage: "assets/projects/pinjam-imip/01_katalog_pc.webp",
       gallery: [
         {
