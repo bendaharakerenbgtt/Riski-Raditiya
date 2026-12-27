@@ -993,7 +993,7 @@
           return;
         }
 
-        const subject = encodeURIComponent(`[RiskiOS Portfolio] Pesan dari ${name}`);
+        const subject = encodeURIComponent(`[iqos Portfolio] Pesan dari ${name}`);
         const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\n${msg}`);
         if (status) {
           status.textContent = lang === 'en'
@@ -1020,8 +1020,8 @@
       en: 'Leave a greeting or note in this portfolio.'
     },
     'feedback': {
-      id: 'Saran tampilan, UX, atau ide fitur untuk RiskiOS.',
-      en: 'Share UI, UX, or feature ideas for RiskiOS.'
+      id: 'Saran tampilan, UX, atau ide fitur untuk iqos.',
+      en: 'Share UI, UX, or feature ideas for iqos.'
     },
     'perkenalan': {
       id: 'Kenalan singkat? Tulis nama & asalmu di sini!',
