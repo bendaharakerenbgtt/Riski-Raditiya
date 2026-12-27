@@ -1060,6 +1060,8 @@
     return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
+  const GB_CACHE_KEY = 'riskios_gb_cache_v1';
+
   function setupGuestbook() {
     const list = document.getElementById('gb-list');
     const countBadge = document.getElementById('dc-count-badge');
@@ -1078,6 +1080,19 @@
     let allComments = [];
     let loadedOnce = false;
     let loadFailed = false;
+    let isFetching = false;
+    let hasCache = false;
+
+    try {
+      const cachedRaw = localStorage.getItem(GB_CACHE_KEY);
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          allComments = parsed;
+          hasCache = true;
+        }
+      }
+    } catch (e) {}
 
     function setStateMessage(text) {
       list.innerHTML = `<p class="dc-state">${escapeGbText(text)}</p>`;
@@ -1159,15 +1174,38 @@
       list.innerHTML = welcomeHtml + msgsHtml;
     }
 
+    function setRefreshState(busy) {
+      if (!refreshBtn) return;
+      const isEn = getActiveLang() === 'en';
+      refreshBtn.disabled = busy;
+      refreshBtn.textContent = busy
+        ? (isEn ? 'Syncing...' : 'Memuat...')
+        : (isEn ? 'Refresh' : 'Muat Ulang');
+    }
+
     async function loadComments(force) {
+      if (isFetching) return;
       if (loadedOnce && !force) return;
-      loadedOnce = true;
+      isFetching = true;
       loadFailed = false;
-      setStateMessage(getActiveLang() === 'en' ? 'Loading messages...' : 'Memuat pesan...');
+      const isEn = getActiveLang() === 'en';
+
+      // Show cached messages immediately instead of blanking out
+      if (hasCache && !loadedOnce) {
+        renderComments();
+      } else if (!allComments.length) {
+        setStateMessage(isEn ? 'Loading messages...' : 'Memuat pesan...');
+      }
+      setRefreshState(true);
+
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = controller ? window.setTimeout(() => controller.abort(), 12000) : null;
+
       try {
         const res = await fetch(`${GUESTBOOK_API_URL}?action=list&_t=${Date.now()}`, {
           method: 'GET',
-          cache: 'no-store'
+          cache: 'no-store',
+          signal: controller ? controller.signal : undefined
         });
         const text = await res.text();
         let data;
@@ -1176,12 +1214,24 @@
         } catch (parseErr) {
           throw new Error('non-json');
         }
-        allComments = Array.isArray(data) ? data : (data.comments || data.data || []);
+        const items = Array.isArray(data) ? data : (data.comments || data.data || []);
+        allComments = items;
+        hasCache = items.length > 0;
+        loadedOnce = true;
+        try {
+          localStorage.setItem(GB_CACHE_KEY, JSON.stringify(items.slice(0, 100)));
+        } catch (err) {}
         renderComments();
       } catch (err) {
-        loadFailed = true;
-        if (countBadge) countBadge.textContent = '0';
+        if (!hasCache) {
+          loadFailed = true;
+          if (countBadge) countBadge.textContent = '0';
+        }
         renderComments();
+      } finally {
+        if (timeoutId) window.clearTimeout(timeoutId);
+        isFetching = false;
+        setRefreshState(false);
       }
     }
 
@@ -1194,7 +1244,7 @@
         activeChannel = ch;
         channelBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
         updateChannelHeader();
-        if (loadedOnce) renderComments();
+        if (loadedOnce || hasCache) renderComments();
       });
     });
 
@@ -1299,6 +1349,12 @@
     }
 
     updateChannelHeader();
+    if (hasCache) renderComments();
+
+    // Warm up Google Apps Script in background so opening Obrolan.app feels instant
+    window.setTimeout(() => {
+      if (!loadedOnce) loadComments(false);
+    }, 1200);
   }
 
   /* ------------------------------------------------------------------------
