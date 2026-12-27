@@ -191,7 +191,10 @@
 
     const activeLabel = document.getElementById('os-active-app');
     if (activeLabel) {
-      activeLabel.textContent = frontWin ? (frontWin.getAttribute('data-window') || 'Desktop') : 'Desktop';
+      const sheetTitle = frontWin && frontWin.querySelector('.os-mobile-sheet-title');
+      activeLabel.textContent = frontWin
+        ? ((sheetTitle && sheetTitle.textContent.trim()) || frontWin.getAttribute('data-window') || 'Desktop')
+        : 'Desktop';
     }
   }
 
